@@ -10,9 +10,7 @@ import androidx.compose.ui.unit.sp
 private val MontserratFontFamily
     @Composable
     get() =
-        FontFamily(
-
-        )
+        FontFamily.Default
 
 val Typography: Typography
     @Composable

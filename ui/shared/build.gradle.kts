@@ -20,6 +20,10 @@ kotlin {
 
                 api(projects.data.core)
 
+
+                api(projects.ui.home)
+
+
                 implementation(libs.circuitx.gestureNavigation)
                 implementation(libs.circuit.serialization)
             }
