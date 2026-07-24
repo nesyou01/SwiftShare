@@ -1,0 +1,71 @@
+package com.nesyou.swiftshare.gradle.conventions
+
+import com.nesyou.swiftshare.gradle.conventions.utils.configureJava
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
+import java.io.FileInputStream
+
+class KotlinMultiplatformConventionPlugin : Plugin<Project> {
+    override fun apply(target: Project) = with(target) {
+        with(pluginManager) {
+            apply("org.jetbrains.kotlin.multiplatform")
+        }
+
+        if (keys.isEmpty) {
+            val keysFile = rootProject.file("keys.properties")
+
+            if (keysFile.exists())
+                FileInputStream(keysFile).use(keys::load)
+        }
+
+        extensions.configure<KotlinMultiplatformExtension> {
+            listOf(
+                iosArm64(),
+                iosSimulatorArm64()
+            ).forEach { iosTarget ->
+                iosTarget.binaries.framework {
+                    baseName = "ComposeApp"
+                    isStatic = true
+                }
+            }
+
+            configureJava()
+
+            targets.configureEach {
+                compilations.configureEach {
+                    compileTaskProvider.configure {
+                        compilerOptions {
+                            freeCompilerArgs.add("-Xexpect-actual-classes")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+fun Project.addKspDependencyForAllTargets(dependencyNotation: Any) {
+    val kmpExtension = extensions.getByType<KotlinMultiplatformExtension>()
+    dependencies {
+        kmpExtension.targets
+            .asSequence()
+            .filter { target ->
+                target.platformType != KotlinPlatformType.common
+            }
+            .forEach { target ->
+                add(
+                    "ksp${
+                        target.targetName
+                            .replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+                    }",
+                    dependencyNotation,
+                )
+            }
+    }
+}

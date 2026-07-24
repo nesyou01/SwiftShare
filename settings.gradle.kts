@@ -1,6 +1,8 @@
 rootProject.name = "SwiftShare"
 
 pluginManagement {
+    includeBuild("gradle/build-logic")
+
     repositories {
         google {
             mavenContent {
