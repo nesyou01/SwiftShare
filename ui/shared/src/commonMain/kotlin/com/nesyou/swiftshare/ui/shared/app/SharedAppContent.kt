@@ -1,15 +1,45 @@
 package com.nesyou.swiftshare.ui.shared.app
 
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import com.appxup.swiftshare.ui.core.theme.AppTheme
+import com.nesyou.swiftshare.ui.navigation.MainScreen
+import com.nesyou.swiftshare.ui.shared.utils.rememberCircuitNavigator
+import com.slack.circuit.backstack.rememberSaveableBackStack
+import com.slack.circuit.foundation.Circuit
+import com.slack.circuit.foundation.CircuitCompositionLocals
+import com.slack.circuit.foundation.NavigableCircuitContent
+import com.slack.circuit.overlay.ContentWithOverlays
+import com.slack.circuitx.gesturenavigation.GestureNavigationDecorationFactory
 import me.tatarka.inject.annotations.Inject
 
 @Inject
 class SharedAppContent(
+    private val circuit: Circuit
 ) : AppContent {
 
     @Composable
     override operator fun invoke() {
+        val backStack = rememberSaveableBackStack(MainScreen)
+        val navigator = rememberCircuitNavigator(backStack)
+        val decoratorFactory = remember(navigator) {
+            GestureNavigationDecorationFactory()
+        }
 
+        AppTheme {
+            Surface {
+                ContentWithOverlays {
+                    CircuitCompositionLocals(circuit) {
+                        NavigableCircuitContent(
+                            navigator = navigator,
+                            backStack = backStack,
+                            decoratorFactory = decoratorFactory,
+                        )
+                    }
+                }
+            }
+        }
     }
 
 }

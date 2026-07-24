@@ -18,6 +18,11 @@ kotlin {
                 api(libs.compose.components.resources)
                 api(libs.compose.uiToolingPreview)
 
+                api(libs.circuit.foundation)
+                api(libs.circuit.overlay)
+
+                api(projects.ui.navigation)
+
                 api(libs.androidx.lifecycle.runtimeCompose)
             }
         }
