@@ -1,8 +1,11 @@
+import com.nesyou.swiftshare.gradle.conventions.addKspDependencyForAllTargets
 
 plugins {
     id("com.nesyou.kmp")
     id("com.nesyou.kmp.library")
     id("com.nesyou.compose")
+
+    alias(libs.plugins.ksp)
 }
 
 kotlin {
@@ -14,7 +17,16 @@ kotlin {
         commonMain {
             dependencies {
                 api(projects.ui.core)
+
+                implementation(projects.data.core)
             }
         }
     }
+}
+
+
+addKspDependencyForAllTargets(libs.kotlininject.compiler)
+
+ksp {
+    arg("me.tatarka.inject.generateCompanionExtensions", "true")
 }

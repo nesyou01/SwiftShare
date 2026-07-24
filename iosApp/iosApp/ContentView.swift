@@ -3,16 +3,31 @@ import SwiftUI
 import Shared
 
 struct ComposeView: UIViewControllerRepresentable {
-    func makeUIViewController(context: Self.Context) -> UIViewController {
-        MainViewControllerKt.MainViewController()
+    private let component: IosActivityUiComponent
+
+    init(_ component: IosActivityUiComponent) {
+        self.component = component
     }
 
-    func updateUIViewController(_ uiViewController: UIViewController, context: Self.Context) {}
+    func makeUIViewController(context: Context) -> UIViewController {
+        return self.component.iosContent.controller()
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+    }
 }
 
 struct ContentView: View {
+    private let component: IosActivityUiComponent
+
+    init(_ component: IosActivityUiComponent) {
+        self.component = component
+    }
+
     var body: some View {
-        ComposeView()
+        ComposeView(component)
             .ignoresSafeArea()
     }
 }
+
+
