@@ -18,22 +18,22 @@ dependencies {
 gradlePlugin {
     plugins {
         register("kotlinMultiplatform") {
-            id = "com.appxup.kmp"
+            id = "com.nesyou.kmp"
             implementationClass = "com.nesyou.swiftshare.gradle.conventions.KotlinMultiplatformConventionPlugin"
         }
 
         register("kotlinMultiplatformLibrary") {
-            id = "com.appxup.kmp.library"
+            id = "com.nesyou.kmp.library"
             implementationClass = "com.nesyou.swiftshare.gradle.conventions.KotlinMultiplatformLibraryPlugin"
         }
 
         register("AndroidApp") {
-            id = "com.appxup.android.app"
+            id = "com.nesyou.android.app"
             implementationClass = "com.nesyou.swiftshare.gradle.conventions.AndroidApplicationConventionPlugin"
         }
 
         register("Compose") {
-            id = "com.appxup.compose"
+            id = "com.nesyou.compose"
             implementationClass = "com.nesyou.swiftshare.gradle.conventions.ComposeConventionPlugin"
         }
     }

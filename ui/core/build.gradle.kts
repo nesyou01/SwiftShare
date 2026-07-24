@@ -1,0 +1,25 @@
+plugins {
+    id("com.nesyou.kmp")
+    id("com.nesyou.kmp.library")
+    id("com.nesyou.compose")
+}
+
+kotlin {
+    android {
+        namespace = "com.nesyou.swiftshare.ui.core"
+    }
+
+    sourceSets {
+        commonMain {
+            dependencies {
+                api(libs.compose.runtime)
+                api(libs.compose.foundation)
+                api(libs.compose.material3)
+                api(libs.compose.components.resources)
+                api(libs.compose.uiToolingPreview)
+
+                api(libs.androidx.lifecycle.runtimeCompose)
+            }
+        }
+    }
+}

@@ -1,5 +1,7 @@
 rootProject.name = "SwiftShare"
 
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 pluginManagement {
     includeBuild("gradle/build-logic")
 
@@ -30,4 +32,5 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
-include(":shared")
+include(":ui:shared")
+include(":ui:core")
