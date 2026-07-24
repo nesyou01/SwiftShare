@@ -3,6 +3,8 @@ import com.nesyou.swiftshare.gradle.conventions.utils.application
 plugins {
     id("com.nesyou.android.app")
     id("com.nesyou.compose")
+
+    alias(libs.plugins.ksp)
 }
 
 application {
@@ -33,4 +35,10 @@ dependencies {
     implementation(libs.androidx.activity.compose)
 
     implementation(projects.ui.shared)
+
+    ksp(libs.kotlininject.compiler)
+}
+
+ksp {
+    arg("me.tatarka.inject.generateCompanionExtensions", "true")
 }
