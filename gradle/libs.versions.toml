@@ -59,6 +59,10 @@ kotlinx-serialization = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0
 kotlininject-compiler = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp", version.ref = "kotlininject" }
 kotlininject-runtime = { module = "me.tatarka.inject:kotlin-inject-runtime", version.ref = "kotlininject" }
 
+haze-blur = "dev.chrisbanes.haze:haze-blur:2.0.0-alpha03"
+
+
+kotlinx-collections = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1"
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

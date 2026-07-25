@@ -1,0 +1,8 @@
+<resources>
+
+    <string name="home">Home</string>
+    <string name="transfer">Transfer</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+
+</resources>

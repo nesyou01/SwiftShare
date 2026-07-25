@@ -16,6 +16,9 @@ kotlin {
                 api(projects.ui.core)
 
                 implementation(projects.data.core)
+
+
+                implementation(libs.haze.blur)
             }
         }
     }

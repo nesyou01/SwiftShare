@@ -1,11 +1,14 @@
 package com.appxup.swiftshare.ui.core.theme
 
+import androidx.compose.material3.ExperimentalMaterial3ComponentOverrideApi
+import androidx.compose.material3.LocalNavigationBarOverride
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import com.appxup.swiftshare.ui.core.components.DefaultNavigationBarOverride
 
 private val LightColorScheme = lightColorScheme(
 )
@@ -14,7 +17,7 @@ private val LightColorScheme = lightColorScheme(
 val DarkColorScheme = darkColorScheme(
     primary = Color(0xFF007AFF),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF00468F),
+    primaryContainer = Color(0xFF152C51),
     onPrimaryContainer = Color(0xFFD3E4FF),
 
     secondary = Color(0xFFC4C6CE),
@@ -38,7 +41,7 @@ val DarkColorScheme = darkColorScheme(
     surface = Color(0xFF081425),
     onSurface = Color(0xFFE3E2E6),
     surfaceVariant = Color(0xFF1E293B),
-    onSurfaceVariant = Color(0xFFC3C6CF),
+    onSurfaceVariant = Color(0xFF8991A2),
 
     surfaceContainer = Color(0xFF181B22),
     surfaceContainerHigh = Color(0xFF20242C),
@@ -46,8 +49,10 @@ val DarkColorScheme = darkColorScheme(
     surfaceContainerLow = Color(0xFF12151B),
     surfaceContainerLowest = Color(0xFF08090C),
 
+    surfaceDim = Color(0xFFADC6FF),
+
     outline = Color(0xFF3A4457),
-    outlineVariant = Color(0xFF1E293B),
+    outlineVariant = Color(0xFF212C3B),
 
     inverseSurface = Color(0xFFE3E2E6),
     inverseOnSurface = Color(0xFF1B1B1F),
@@ -56,6 +61,7 @@ val DarkColorScheme = darkColorScheme(
 )
 
 
+@OptIn(ExperimentalMaterial3ComponentOverrideApi::class)
 @Composable
 fun AppTheme(
     content: @Composable () -> Unit
@@ -63,7 +69,9 @@ fun AppTheme(
     val isDark = true
     val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
 
-    CompositionLocalProvider {
+    CompositionLocalProvider(
+        LocalNavigationBarOverride provides DefaultNavigationBarOverride
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,

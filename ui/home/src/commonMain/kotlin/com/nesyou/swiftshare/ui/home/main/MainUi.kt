@@ -1,32 +1,44 @@
 package com.nesyou.swiftshare.ui.home.main
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.appxup.swiftshare.ui.core.components.AppNavigationBarItem
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.history
+import com.nesyou.swiftshare.common.resources.home
 import com.nesyou.swiftshare.common.resources.ic_container
+import com.nesyou.swiftshare.common.resources.ic_container_filled
+import com.nesyou.swiftshare.common.resources.ic_settings
+import com.nesyou.swiftshare.common.resources.ic_settings_filled
+import com.nesyou.swiftshare.common.resources.ic_time
+import com.nesyou.swiftshare.common.resources.ic_transfer
+import com.nesyou.swiftshare.common.resources.settings
+import com.nesyou.swiftshare.common.resources.transfer
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.blurEffect
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.rememberHazeState
+import kotlinx.collections.immutable.persistentListOf
 import me.tatarka.inject.annotations.Inject
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Inject
 class MainUiFactory : Ui.Factory {
@@ -44,67 +56,77 @@ class MainUiFactory : Ui.Factory {
 
 @Composable
 fun MainUi(state: MainState, modifier: Modifier = Modifier) {
+    val hazeState = rememberHazeState()
 
     Scaffold(
         modifier = modifier,
         bottomBar = {
-            NexusShareBottomBar()
+            MainBottomBar(
+                hazeState = hazeState
+            )
         }
-    ) { padding ->
+    ) {
 
-        Column(
-            modifier = Modifier.padding(padding)
-        ) {
-            Text("Main")
-        }
+
 
     }
 
 }
 
 
-data class BottomNavItem(
-    val label: String,
-    val icon: DrawableResource
-)
-
-val bottomNavItems = listOf(
-    BottomNavItem("Home", Res.drawable.ic_container),
-    BottomNavItem("Transfer", Res.drawable.ic_container),
-    BottomNavItem("History", Res.drawable.ic_container),
-    BottomNavItem("Settings", Res.drawable.ic_container)
-)
-
 @Composable
-fun NexusShareBottomBar() {
+private fun MainBottomBar(hazeState: HazeState) {
     var selectedIndex by remember { mutableIntStateOf(0) }
+    val containerColor = MaterialTheme.colorScheme.background
 
     NavigationBar(
-        modifier = Modifier.height(72.dp),
-        containerColor = MaterialTheme.colorScheme.background,
-        tonalElevation = 0.dp
-    ) {
-        bottomNavItems.forEachIndexed { index, item ->
-            NavigationBarItem(
-                selected = selectedIndex == index,
-                onClick = { selectedIndex = index },
-                icon = {
-                    Icon(
-                        painter = painterResource(item.icon),
-                        contentDescription = item.label
-                    )
-                },
-                label = {
-                    Text(text = item.label)
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+        containerColor = Color.Transparent,
+        modifier = Modifier.hazeEffect(state = hazeState) {
+            blurEffect {
+                blurRadius = 24.0.dp
+                colorEffects = listOf(
+                    HazeColorEffect.tint(containerColor.copy(alpha = 0.8f))
                 )
+            }
+        }
+    ) {
+        BottomNavItems.forEachIndexed { index, item ->
+            val selected = selectedIndex == index
+
+            AppNavigationBarItem(
+                selected = selected,
+                onClick = { selectedIndex = index },
+                icon = painterResource(if (selected) (item.activeIcon ?: item.icon) else item.icon),
+                label = stringResource(item.label)
             )
         }
     }
 }
+
+private data class BottomNavItem(
+    val label: StringResource,
+    val activeIcon: DrawableResource? = null,
+    val icon: DrawableResource,
+)
+
+
+private val BottomNavItems = persistentListOf(
+    BottomNavItem(
+        label = Res.string.home,
+        activeIcon = Res.drawable.ic_container_filled,
+        icon = Res.drawable.ic_container,
+    ),
+    BottomNavItem(
+        label = Res.string.transfer,
+        icon = Res.drawable.ic_transfer
+    ),
+    BottomNavItem(
+        label = Res.string.history,
+        icon = Res.drawable.ic_time
+    ),
+    BottomNavItem(
+        label = Res.string.settings,
+        icon = Res.drawable.ic_settings,
+        activeIcon = Res.drawable.ic_settings_filled,
+    )
+)

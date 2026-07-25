@@ -4,6 +4,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import swiftshare.ui.core.generated.resources.Res
 import swiftshare.ui.core.generated.resources.inter_medium
@@ -27,6 +28,9 @@ val Typography: Typography
             fontFamily = MontserratFontFamily
         ).run {
             copy(
+                labelMedium = labelMedium.copy(
+                    fontSize = 13.0.sp
+                )
             )
         }
     }

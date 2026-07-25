@@ -26,6 +26,8 @@ kotlin {
 
                 api(libs.androidx.lifecycle.runtimeCompose)
 
+                api(libs.kotlinx.collections)
+
                 implementation(libs.compose.components.resources)
             }
         }
