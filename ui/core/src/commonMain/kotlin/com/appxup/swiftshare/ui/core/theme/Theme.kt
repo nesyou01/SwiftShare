@@ -10,49 +10,49 @@ import androidx.compose.ui.graphics.Color
 private val LightColorScheme = lightColorScheme(
 )
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFFF0050),
-    primaryContainer = Color(0xFF230C20),
-    onPrimary = Color.White,
 
-    secondary = Color(0xFF00EEFC),
-    onSecondary = Color(0xFF0A0E1A),
-    secondaryContainer = Color(0xFF1A1F2F),
+val DarkColorScheme = darkColorScheme(
+    primary = Color(0xFF007AFF),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFF00468F),
+    onPrimaryContainer = Color(0xFFD3E4FF),
 
-    tertiary = Color(0xFFFF8B9B),
-    onTertiary = Color(0xFF63001F),
+    secondary = Color(0xFFC4C6CE),
+    onSecondary = Color(0xFF121212),
+    secondaryContainer = Color(0xFF2A2D34),
+    onSecondaryContainer = Color(0xFFE2E2E6),
 
-    background = Color(0xFF0A0E1A),
-    onBackground = Color.White,
+    tertiary = Color(0xFF00F2EA),
+    onTertiary = Color(0xFF00382F),
+    tertiaryContainer = Color(0xFF00504A),
+    onTertiaryContainer = Color(0xFF6FFFF3),
 
-    surface = Color(0xFF0A0E1A),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
 
-    onSecondaryFixed = Color(0xFFA7AABB),
+    background = Color(0xFF081425),
+    onBackground = Color(0xFFE3E2E6),
 
-    tertiaryFixed = Color(0xFF00C47D),
-    onTertiaryFixed = Color.White,
+    surface = Color(0xFF081425),
+    onSurface = Color(0xFFE3E2E6),
+    surfaceVariant = Color(0xFF1E293B),
+    onSurfaceVariant = Color(0xFFC3C6CF),
 
-    error = Color(0xFFFF716C),
+    surfaceContainer = Color(0xFF181B22),
+    surfaceContainerHigh = Color(0xFF20242C),
+    surfaceContainerHighest = Color(0xFF2A2E37),
+    surfaceContainerLow = Color(0xFF12151B),
+    surfaceContainerLowest = Color(0xFF08090C),
 
-    outlineVariant = Color(0xFF1E2744),
+    outline = Color(0xFF3A4457),
+    outlineVariant = Color(0xFF1E293B),
 
-    surfaceVariant = Color(0xFF0E1320),
-    onSurfaceVariant = Color(0xFFA8ABBC),
-
-
-    surfaceContainerLow = Color(0xFF131826),
-
-    surfaceBright = Color(0xFF1D1034),
-
-    inverseOnSurface = Color(0xFF0A0E1A),
-
-    outline = Color(0xFF1B3277),
-
-    onPrimaryFixedVariant = Color(0xFF9CB4D7),
-
-    onSurface = Color.White,
-
-    surfaceContainer = Color(0xFF0A0E1A),
+    inverseSurface = Color(0xFFE3E2E6),
+    inverseOnSurface = Color(0xFF1B1B1F),
+    inversePrimary = Color(0xFF0064D6),
+    scrim = Color(0xFF000000),
 )
 
 
@@ -62,7 +62,6 @@ fun AppTheme(
 ) {
     val isDark = true
     val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
-
 
     CompositionLocalProvider {
         MaterialTheme(

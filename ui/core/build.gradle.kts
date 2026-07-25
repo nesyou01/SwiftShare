@@ -17,6 +17,7 @@ kotlin {
                 api(libs.compose.material3)
                 api(libs.compose.components.resources)
                 api(libs.compose.uiToolingPreview)
+                api(projects.common.resources)
 
                 api(libs.circuit.foundation)
                 api(libs.circuit.overlay)
@@ -24,6 +25,8 @@ kotlin {
                 api(projects.ui.navigation)
 
                 api(libs.androidx.lifecycle.runtimeCompose)
+
+                implementation(libs.compose.components.resources)
             }
         }
     }
