@@ -4,10 +4,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -23,7 +19,10 @@ import com.nesyou.swiftshare.common.resources.ic_time
 import com.nesyou.swiftshare.common.resources.ic_transfer
 import com.nesyou.swiftshare.common.resources.settings
 import com.nesyou.swiftshare.common.resources.transfer
+import com.nesyou.swiftshare.ui.navigation.AppScreen
+import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.nesyou.swiftshare.ui.navigation.MainScreen
+import com.slack.circuit.foundation.CircuitContent
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
@@ -42,6 +41,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Inject
 class MainUiFactory : Ui.Factory {
+
     override fun create(screen: Screen, context: CircuitContext): Ui<*>? = when (screen) {
         is MainScreen -> ui<MainState> { state, modifier ->
             MainUi(
@@ -52,31 +52,41 @@ class MainUiFactory : Ui.Factory {
 
         else -> null
     }
+
 }
 
 @Composable
 fun MainUi(state: MainState, modifier: Modifier = Modifier) {
     val hazeState = rememberHazeState()
+    val eventSink = state.eventSink
+    val currentScreen = BottomNavItems[state.selectedIndex].screen
 
     Scaffold(
         modifier = modifier,
         bottomBar = {
             MainBottomBar(
-                hazeState = hazeState
+                hazeState = hazeState,
+                selectedIndex = state.selectedIndex,
+                onIndexChanged = { eventSink(MainEvent.ChangeNavIndex(it)) }
             )
         }
     ) {
 
-
+        CircuitContent(
+            screen = currentScreen,
+            onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) }
+        )
 
     }
-
 }
 
 
 @Composable
-private fun MainBottomBar(hazeState: HazeState) {
-    var selectedIndex by remember { mutableIntStateOf(0) }
+private fun MainBottomBar(
+    hazeState: HazeState,
+    selectedIndex: Int,
+    onIndexChanged: (Int) -> Unit
+) {
     val containerColor = MaterialTheme.colorScheme.background
 
     NavigationBar(
@@ -95,7 +105,7 @@ private fun MainBottomBar(hazeState: HazeState) {
 
             AppNavigationBarItem(
                 selected = selected,
-                onClick = { selectedIndex = index },
+                onClick = { onIndexChanged(index) },
                 icon = painterResource(if (selected) (item.activeIcon ?: item.icon) else item.icon),
                 label = stringResource(item.label)
             )
@@ -107,6 +117,7 @@ private data class BottomNavItem(
     val label: StringResource,
     val activeIcon: DrawableResource? = null,
     val icon: DrawableResource,
+    val screen: AppScreen
 )
 
 
@@ -115,18 +126,22 @@ private val BottomNavItems = persistentListOf(
         label = Res.string.home,
         activeIcon = Res.drawable.ic_container_filled,
         icon = Res.drawable.ic_container,
+        screen = HomeScreen
     ),
     BottomNavItem(
         label = Res.string.transfer,
-        icon = Res.drawable.ic_transfer
+        icon = Res.drawable.ic_transfer,
+        screen = HomeScreen
     ),
     BottomNavItem(
         label = Res.string.history,
-        icon = Res.drawable.ic_time
+        icon = Res.drawable.ic_time,
+        screen = HomeScreen
     ),
     BottomNavItem(
         label = Res.string.settings,
         icon = Res.drawable.ic_settings,
         activeIcon = Res.drawable.ic_settings_filled,
+        screen = HomeScreen
     )
 )

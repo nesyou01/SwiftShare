@@ -6,10 +6,10 @@ import androidx.compose.runtime.remember
 import com.appxup.swiftshare.ui.core.theme.AppTheme
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.nesyou.swiftshare.ui.shared.utils.rememberCircuitNavigator
-import com.slack.circuit.backstack.rememberSaveableBackStack
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
 import com.slack.circuit.foundation.NavigableCircuitContent
+import com.slack.circuit.foundation.navstack.rememberSaveableNavStack
 import com.slack.circuit.overlay.ContentWithOverlays
 import com.slack.circuitx.gesturenavigation.GestureNavigationDecorationFactory
 import me.tatarka.inject.annotations.Inject
@@ -21,8 +21,8 @@ class SharedAppContent(
 
     @Composable
     override operator fun invoke() {
-        val backStack = rememberSaveableBackStack(MainScreen)
-        val navigator = rememberCircuitNavigator(backStack)
+        val navStack = rememberSaveableNavStack(MainScreen)
+        val navigator = rememberCircuitNavigator(navStack)
         val decoratorFactory = remember(navigator) {
             GestureNavigationDecorationFactory()
         }
@@ -33,7 +33,7 @@ class SharedAppContent(
                     CircuitCompositionLocals(circuit) {
                         NavigableCircuitContent(
                             navigator = navigator,
-                            backStack = backStack,
+                            navStack = navStack,
                             decoratorFactory = decoratorFactory,
                         )
                     }

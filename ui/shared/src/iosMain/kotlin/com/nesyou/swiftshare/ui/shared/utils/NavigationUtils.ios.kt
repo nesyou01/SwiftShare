@@ -1,9 +1,9 @@
 package com.nesyou.swiftshare.ui.shared.utils
 
 import androidx.compose.runtime.Composable
-import com.slack.circuit.backstack.BackStack
 import com.slack.circuit.runtime.Navigator
+import com.slack.circuit.runtime.navigation.NavStack
 
 @Composable
-actual fun rememberCircuitNavigator(backStack: BackStack<out BackStack.Record>): Navigator =
-    com.slack.circuit.foundation.rememberCircuitNavigator(backStack) {}
+actual fun rememberCircuitNavigator(navStack: NavStack<out NavStack.Record>): Navigator =
+    com.slack.circuit.foundation.rememberCircuitNavigator(navStack) {}

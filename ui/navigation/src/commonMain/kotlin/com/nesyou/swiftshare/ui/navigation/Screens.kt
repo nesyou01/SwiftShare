@@ -7,3 +7,7 @@ import kotlinx.serialization.Serializable
 @Parcelize
 data object MainScreen : AppScreen
 
+
+@Serializable
+@Parcelize
+data object HomeScreen : AppScreen

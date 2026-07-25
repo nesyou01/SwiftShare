@@ -36,7 +36,7 @@ object DefaultNavigationBarOverride : NavigationBarOverride {
             ) {
                 Row(
                     modifier = Modifier
-                        .padding(horizontal = 20.0.dp)
+                        .padding(horizontal = 15.0.dp)
                         .fillMaxWidth()
                         .windowInsetsPadding(windowInsets)
                         .defaultMinSize(minHeight = 85.0.dp)
