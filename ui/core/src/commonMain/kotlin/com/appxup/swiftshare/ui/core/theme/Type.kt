@@ -30,6 +30,10 @@ val Typography: Typography
             copy(
                 labelMedium = labelMedium.copy(
                     fontSize = 13.0.sp
+                ),
+                titleLarge = titleLarge.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.4.sp
                 )
             )
         }

@@ -2,6 +2,7 @@ package com.appxup.swiftshare.ui.core.theme
 
 import androidx.compose.material3.ExperimentalMaterial3ComponentOverrideApi
 import androidx.compose.material3.LocalNavigationBarOverride
+import androidx.compose.material3.LocalSingleRowTopAppBarOverride
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -9,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import com.appxup.swiftshare.ui.core.components.DefaultNavigationBarOverride
+import com.appxup.swiftshare.ui.core.components.DefaultSingleRowTopAppBarOverride
 
 private val LightColorScheme = lightColorScheme(
 )
@@ -70,7 +72,8 @@ fun AppTheme(
     val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
 
     CompositionLocalProvider(
-        LocalNavigationBarOverride provides DefaultNavigationBarOverride
+        LocalNavigationBarOverride provides DefaultNavigationBarOverride,
+        LocalSingleRowTopAppBarOverride provides DefaultSingleRowTopAppBarOverride
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

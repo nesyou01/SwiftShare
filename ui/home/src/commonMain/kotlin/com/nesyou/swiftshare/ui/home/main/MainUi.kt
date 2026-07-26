@@ -1,18 +1,27 @@
 package com.nesyou.swiftshare.ui.home.main
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppNavigationBarItem
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.app_name
 import com.nesyou.swiftshare.common.resources.history
 import com.nesyou.swiftshare.common.resources.home
 import com.nesyou.swiftshare.common.resources.ic_container
 import com.nesyou.swiftshare.common.resources.ic_container_filled
+import com.nesyou.swiftshare.common.resources.ic_network
 import com.nesyou.swiftshare.common.resources.ic_settings
 import com.nesyou.swiftshare.common.resources.ic_settings_filled
 import com.nesyou.swiftshare.common.resources.ic_time
@@ -69,15 +78,36 @@ fun MainUi(state: MainState, modifier: Modifier = Modifier) {
                 selectedIndex = state.selectedIndex,
                 onIndexChanged = { eventSink(MainEvent.ChangeNavIndex(it)) }
             )
-        }
-    ) {
-
+        },
+        topBar = {
+            MainTopBar()
+        },
+        contentWindowInsets = WindowInsets.statusBars
+    ) { padding ->
         CircuitContent(
             screen = currentScreen,
-            onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) }
+            onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) },
+            modifier = Modifier.padding(padding)
         )
-
     }
+}
+
+
+@Composable
+private fun MainTopBar(modifier: Modifier = Modifier) {
+    TopAppBar(
+        navigationIcon = {
+            Icon(
+                painter = painterResource(Res.drawable.ic_network),
+                contentDescription = null,
+                modifier = Modifier.size(26.0.dp)
+            )
+        },
+        title = {
+            Text(stringResource(Res.string.app_name))
+        },
+        modifier = modifier
+    )
 }
 
 
