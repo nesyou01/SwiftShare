@@ -8,6 +8,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.appxup.swiftshare.ui.core.components.DefaultNavigationBarOverride
 import com.appxup.swiftshare.ui.core.components.DefaultSingleRowTopAppBarOverride
@@ -43,11 +44,11 @@ val DarkColorScheme = darkColorScheme(
     surface = Color(0xFF081425),
     onSurface = Color(0xFFE3E2E6),
     surfaceVariant = Color(0xFF1E293B),
-    onSurfaceVariant = Color(0xFF8991A2),
+    onSurfaceVariant = Color(0xFFC1C6D7),
 
     surfaceContainer = Color(0xFF181B22),
     surfaceContainerHigh = Color(0xFF20242C),
-    surfaceContainerHighest = Color(0xFF2A2E37),
+    surfaceContainerHighest = Color(0xFF152132),
     surfaceContainerLow = Color(0xFF12151B),
     surfaceContainerLowest = Color(0xFF08090C),
 
@@ -60,6 +61,13 @@ val DarkColorScheme = darkColorScheme(
     inverseOnSurface = Color(0xFF1B1B1F),
     inversePrimary = Color(0xFF0064D6),
     scrim = Color(0xFF000000),
+)
+
+val PRIMARY_BRUSH = Brush.linearGradient(
+    listOf(
+        Color(0xFF4B8EFF),
+        Color(0xFF005BC1)
+    )
 )
 
 
