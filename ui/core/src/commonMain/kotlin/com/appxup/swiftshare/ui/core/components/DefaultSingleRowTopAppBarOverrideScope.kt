@@ -183,7 +183,7 @@ object DefaultSingleRowTopAppBarOverride : SingleRowTopAppBarOverride {
                 )
 
                 HorizontalDivider(
-                    thickness = 2.0.dp
+                    thickness = 1.5.dp
                 )
             }
         }
@@ -569,6 +569,6 @@ private suspend fun settleAppBar(
 }
 
 
-private val TopAppBarStartPadding = 14.0.dp
-private val TopAppBarHorizontalPadding = 10.0.dp
+private val TopAppBarStartPadding = 16.0.dp
+private val TopAppBarHorizontalPadding = 12.0.dp
 private val TopAppBarTitleInset = 16.0.dp - TopAppBarHorizontalPadding

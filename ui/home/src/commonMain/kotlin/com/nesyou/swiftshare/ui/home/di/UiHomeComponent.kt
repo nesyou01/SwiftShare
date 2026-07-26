@@ -1,6 +1,8 @@
 package com.nesyou.swiftshare.ui.home.di
 
 import com.nesyou.swiftshare.data.core.scopes.ActivityScope
+import com.nesyou.swiftshare.ui.home.home.HomePresenterFactory
+import com.nesyou.swiftshare.ui.home.home.HomeUiFactory
 import com.nesyou.swiftshare.ui.home.main.MainPresenterFactory
 import com.nesyou.swiftshare.ui.home.main.MainUiFactory
 import com.slack.circuit.runtime.presenter.Presenter
@@ -21,6 +23,18 @@ interface UiHomeComponent {
     @IntoSet
     @ActivityScope
     fun providesMainPresenterFactory(impl: MainPresenterFactory): Presenter.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesHomeUiFactory(impl: HomeUiFactory): Ui.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesHomePresenterFactory(impl: HomePresenterFactory): Presenter.Factory = impl
 
 
 }

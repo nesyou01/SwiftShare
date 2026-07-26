@@ -1,9 +1,7 @@
 package com.nesyou.swiftshare.ui.home.main
 
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -11,10 +9,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppNavigationBarItem
+import com.appxup.swiftshare.ui.core.components.LocalBottomBarHeight
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.app_name
 import com.nesyou.swiftshare.common.resources.history
@@ -40,6 +40,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.blurEffect
 import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.collections.immutable.persistentListOf
 import me.tatarka.inject.annotations.Inject
@@ -81,14 +82,17 @@ fun MainUi(state: MainState, modifier: Modifier = Modifier) {
         },
         topBar = {
             MainTopBar()
-        },
-        contentWindowInsets = WindowInsets.statusBars
+        }
     ) { padding ->
-        CircuitContent(
-            screen = currentScreen,
-            onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) },
-            modifier = Modifier.padding(padding)
-        )
+        CompositionLocalProvider(LocalBottomBarHeight provides padding.calculateBottomPadding()) {
+            CircuitContent(
+                screen = currentScreen,
+                onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) },
+                modifier = Modifier
+                    .padding(top = padding.calculateTopPadding())
+                    .hazeSource(hazeState)
+            )
+        }
     }
 }
 
@@ -100,7 +104,7 @@ private fun MainTopBar(modifier: Modifier = Modifier) {
             Icon(
                 painter = painterResource(Res.drawable.ic_network),
                 contentDescription = null,
-                modifier = Modifier.size(26.0.dp)
+                modifier = Modifier.size(24.0.dp)
             )
         },
         title = {
