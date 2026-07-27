@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import swiftshare.ui.core.generated.resources.Res
+import swiftshare.ui.core.generated.resources.inter_bold
 import swiftshare.ui.core.generated.resources.inter_medium
 import swiftshare.ui.core.generated.resources.inter_regular
 import swiftshare.ui.core.generated.resources.inter_semibold
@@ -19,6 +20,7 @@ private val MontserratFontFamily
             Font(Res.font.inter_regular, FontWeight.Normal),
             Font(Res.font.inter_medium, FontWeight.Medium),
             Font(Res.font.inter_semibold, FontWeight.SemiBold),
+            Font(Res.font.inter_bold, FontWeight.Bold),
         )
 
 val Typography: Typography
@@ -45,7 +47,8 @@ val Typography: Typography
                     letterSpacing = 0.2.sp,
                 ),
                 labelLarge = labelLarge.copy(
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp
                 )
             )
         }

@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -41,14 +42,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.appxup.swiftshare.ui.core.components.AppButton
 import com.appxup.swiftshare.ui.core.components.AppCheckBox
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.files_picker
+import com.nesyou.swiftshare.common.resources.grant_access
 import com.nesyou.swiftshare.common.resources.ic_arrow_next
 import com.nesyou.swiftshare.common.resources.ic_network
+import com.nesyou.swiftshare.common.resources.ic_shield_check
 import com.nesyou.swiftshare.common.resources.next
+import com.nesyou.swiftshare.ui.filepicker.components.PermissionBadge
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -143,6 +149,54 @@ private fun FilesPickerTopBar(
 
 @Composable
 private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(padding)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 28.dp, vertical = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(Modifier.weight(0.4F))
+
+        PermissionBadge()
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Text(
+            text = "Storage Access Required",
+            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "Nexus Share needs file and media permissions to help you browse, select, and send data at lightning speed. Your privacy remains our absolute priority.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+
+        Spacer(modifier = Modifier.height(36.dp))
+
+        AppButton(
+            onClick = {},
+            content = {
+                Icon(
+                    painter = painterResource(Res.drawable.ic_shield_check),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+
+                Text(stringResource(Res.string.grant_access))
+            }
+        )
+
+        Spacer(Modifier.weight(0.6F))
+    }
 }
 
 
