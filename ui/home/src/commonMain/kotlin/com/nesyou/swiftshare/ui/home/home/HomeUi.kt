@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -22,7 +23,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -37,22 +37,35 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import com.appxup.swiftshare.ui.core.components.LocalBottomBarHeight
+import com.appxup.swiftshare.ui.core.theme.PREMIUM_BRUSH
 import com.appxup.swiftshare.ui.core.theme.PRIMARY_BRUSH
 import com.appxup.swiftshare.ui.core.theme.ScreenDefaultPaddingValues
 import com.appxup.swiftshare.ui.core.utils.EmptyWindowInsets
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.go_premium_text
+import com.nesyou.swiftshare.common.resources.go_pro_to_remove_ads
 import com.nesyou.swiftshare.common.resources.ic_arrows_left_right
+import com.nesyou.swiftshare.common.resources.ic_badge_premium
+import com.nesyou.swiftshare.common.resources.ic_check
 import com.nesyou.swiftshare.common.resources.ic_check_filled
 import com.nesyou.swiftshare.common.resources.ic_download_filled
+import com.nesyou.swiftshare.common.resources.ic_nearby
 import com.nesyou.swiftshare.common.resources.ic_network
-import com.nesyou.swiftshare.common.resources.ic_transfer
+import com.nesyou.swiftshare.common.resources.ic_qr_code
+import com.nesyou.swiftshare.common.resources.ic_time
 import com.nesyou.swiftshare.common.resources.ic_upload_filled
 import com.nesyou.swiftshare.common.resources.ic_wifi
+import com.nesyou.swiftshare.common.resources.nearby_discovery
 import com.nesyou.swiftshare.common.resources.receive_files
+import com.nesyou.swiftshare.common.resources.recent_transfers
+import com.nesyou.swiftshare.common.resources.scan_qr_code
 import com.nesyou.swiftshare.common.resources.send_files
+import com.nesyou.swiftshare.common.resources.upgrade
+import com.nesyou.swiftshare.common.resources.view_history
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -124,16 +137,16 @@ fun HomeUi(state: HomeState, modifier: Modifier = Modifier) {
             ) {
                 SecondaryPillButton(
                     modifier = Modifier.weight(1f),
-                    label = "Scan QR Code",
-                    icon = Res.drawable.ic_network,
+                    label = stringResource(Res.string.scan_qr_code),
+                    icon = Res.drawable.ic_qr_code,
                 )
 
                 Spacer(Modifier.width(16.0.dp))
 
                 SecondaryPillButton(
                     modifier = Modifier.weight(1f),
-                    label = "Nearby Discovery",
-                    icon = Res.drawable.ic_network,
+                    label = stringResource(Res.string.nearby_discovery),
+                    icon = Res.drawable.ic_nearby,
                 )
             }
 
@@ -143,7 +156,6 @@ fun HomeUi(state: HomeState, modifier: Modifier = Modifier) {
                 TransferRow(it)
             }
 
-            GoProBanner()
             GoProBanner()
         }
     }
@@ -324,12 +336,13 @@ private fun SecondaryPillButton(
 ) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        onClick = { /* TODO: hook up action */ },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        border = BorderStroke(2.0.dp, MaterialTheme.colorScheme.outlineVariant),
+        onClick = { },
     ) {
         Row(
-            modifier = Modifier.padding(vertical = 14.dp, horizontal = 12.dp),
+            modifier = Modifier.padding(vertical = 18.dp, horizontal = 12.dp),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -337,9 +350,11 @@ private fun SecondaryPillButton(
                 painter = painterResource(icon),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(20.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+
+            Spacer(modifier = Modifier.width(10.dp))
+
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
@@ -352,25 +367,23 @@ private fun SecondaryPillButton(
 @Composable
 private fun RecentTransfersHeader() {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .padding(top = 12.0.dp, bottom = 5.dp)
+            .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Recent Transfers",
+            text = stringResource(Res.string.recent_transfers),
             style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
         )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.clickable { /* TODO: navigate to history */ }
-        ) {
-            Text(
-                text = "View History",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
+
+        Text(
+            text = stringResource(Res.string.view_history),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.surfaceDim,
+            modifier = Modifier.clickable { }
+        )
     }
 }
 
@@ -379,11 +392,11 @@ private fun TransferRow(item: TransferItem) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp)
         ) {
             Surface(
                 shape = MaterialTheme.shapes.small,
@@ -406,8 +419,12 @@ private fun TransferRow(item: TransferItem) {
                     text = item.name,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
+
+                Spacer(Modifier.height(2.dp))
+
                 Text(
                     text = item.meta,
                     style = MaterialTheme.typography.bodySmall,
@@ -415,28 +432,28 @@ private fun TransferRow(item: TransferItem) {
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(horizontalAlignment = Alignment.End) {
                 if (item.isDone) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            painter = painterResource(Res.drawable.ic_transfer),
+                            painter = painterResource(Res.drawable.ic_check),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary,
+                            tint = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = item.status,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.secondary,
+                            color = MaterialTheme.colorScheme.tertiary,
                         )
                     }
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            painter = painterResource(Res.drawable.ic_transfer),
+                            painter = painterResource(Res.drawable.ic_time),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp)
@@ -449,7 +466,11 @@ private fun TransferRow(item: TransferItem) {
                         )
                     }
                 }
+
+
                 if (item.time.isNotEmpty()) {
+                    Spacer(Modifier.height(2.dp))
+
                     Text(
                         text = item.time,
                         style = MaterialTheme.typography.labelSmall,
@@ -463,45 +484,59 @@ private fun TransferRow(item: TransferItem) {
 
 @Composable
 private fun GoProBanner() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(PREMIUM_BRUSH, MaterialTheme.shapes.large),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_transfer),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.size(28.dp)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
+            Surface(
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+                shape = MaterialTheme.shapes.small
+            ) {
+                Box(
+                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_badge_premium),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(14.dp))
+
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Go Pro to Remove Ads",
+                    text = stringResource(Res.string.go_pro_to_remove_ads),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.SemiBold
                 )
+
+                Spacer(Modifier.height(2.dp))
+
                 Text(
-                    text = "Enjoy unlimited speed & storage",
-                    style = MaterialTheme.typography.bodySmall,
+                    text = stringResource(Res.string.go_premium_text),
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+
             Button(
-                onClick = { /* TODO: navigate to upgrade flow */ },
+                onClick = { },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary,
+                    containerColor = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary,
                 ),
-                shape = MaterialTheme.shapes.extraLarge,
+                contentPadding = PaddingValues(horizontal = 22.dp, vertical = 0.dp)
             ) {
                 Text(
-                    text = "Upgrade",
-                    style = MaterialTheme.typography.labelLarge,
+                    text = stringResource(Res.string.upgrade),
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }

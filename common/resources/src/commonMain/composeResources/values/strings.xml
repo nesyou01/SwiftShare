@@ -7,5 +7,12 @@
     <string name="transfer">Transfer</string>
     <string name="history">History</string>
     <string name="settings">Settings</string>
+    <string name="upgrade">Upgrade</string>
+    <string name="go_pro_to_remove_ads">Go Pro to Remove Ads</string>
+    <string name="go_premium_text">Enjoy unlimited speed without ads</string>
+    <string name="view_history">View History</string>
+    <string name="recent_transfers">Recent Transfers</string>
+    <string name="scan_qr_code">Scan QR Code</string>
+    <string name="nearby_discovery">Nearby Discovery</string>
 
 </resources>

@@ -29,9 +29,9 @@ val DarkColorScheme = darkColorScheme(
     onSecondaryContainer = Color(0xFFE2E2E6),
 
     tertiary = Color(0xFF00F2EA),
-    onTertiary = Color(0xFF00382F),
-    tertiaryContainer = Color(0xFF00504A),
-    onTertiaryContainer = Color(0xFF6FFFF3),
+    onTertiary = Color(0xFF003735),
+    tertiaryContainer = Color(0xFF215663),
+    onTertiaryContainer = Color(0xFF00F2EA),
 
     error = Color(0xFFFFB4AB),
     onError = Color(0xFF690005),
@@ -67,6 +67,13 @@ val PRIMARY_BRUSH = Brush.linearGradient(
     listOf(
         Color(0xFF4B8EFF),
         Color(0xFF005BC1)
+    )
+)
+
+val PREMIUM_BRUSH = Brush.linearGradient(
+    listOf(
+        Color(0xFF2A3548),
+        Color(0xFF1F2A3C)
     )
 )
 
