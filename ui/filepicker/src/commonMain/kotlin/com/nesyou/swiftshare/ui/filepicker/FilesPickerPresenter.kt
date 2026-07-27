@@ -1,11 +1,22 @@
 package com.nesyou.swiftshare.ui.filepicker
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
+import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
+import dev.icerock.moko.permissions.compose.BindEffect
+import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
+import dev.icerock.moko.permissions.storage.StoragePermission
+import kotlinx.coroutines.launch
 import me.tatarka.inject.annotations.Assisted
 import me.tatarka.inject.annotations.Inject
 
@@ -16,8 +27,24 @@ class FilesPickerPresenter(
 
     @Composable
     override fun present(): FilesPickerState {
+        val factory = rememberPermissionsControllerFactory()
+        val permissionsController =
+            remember(factory) { factory.createPermissionsController() }
+        var isPermissionsGranted by rememberSaveable { mutableStateOf<Boolean?>(null) }
+        val scope = rememberStableCoroutineScope()
+
+        BindEffect(permissionsController)
+
+        LifecycleResumeEffect(Unit) {
+            scope.launch {
+                isPermissionsGranted = permissionsController.isPermissionGranted(StoragePermission)
+            }
+            onPauseOrDispose { }
+        }
+
 
         return FilesPickerState(
+            isPermissionsGranted = isPermissionsGranted
         ) { event ->
             when (event) {
                 FilesPickerEvent.PopBackStack -> navigator.pop()

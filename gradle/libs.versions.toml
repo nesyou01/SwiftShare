@@ -17,7 +17,7 @@ jetbrainsKotlinJvm = "2.4.10"
 kotlininject = "0.9.0"
 ksp = "2.3.9"
 circuit = "0.35.1"
-
+mokoPermissions = "0.20.1"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -58,6 +58,10 @@ kotlinx-serialization = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0
 
 kotlininject-compiler = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp", version.ref = "kotlininject" }
 kotlininject-runtime = { module = "me.tatarka.inject:kotlin-inject-runtime", version.ref = "kotlininject" }
+
+moko-permissions = { module = "dev.icerock.moko:permissions", version.ref = "mokoPermissions" }
+moko-permissions-compose = { module = "dev.icerock.moko:permissions-compose", version.ref = "mokoPermissions" }
+moko-permissions-storage = { module = "dev.icerock.moko:permissions-storage", version.ref = "mokoPermissions" }
 
 haze-blur = "dev.chrisbanes.haze:haze-blur:2.0.0-alpha03"
 

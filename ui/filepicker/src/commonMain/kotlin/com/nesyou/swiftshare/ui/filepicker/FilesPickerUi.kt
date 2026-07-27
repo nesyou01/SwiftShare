@@ -84,7 +84,6 @@ class FilesPickerUiFactory : Ui.Factory {
 @Composable
 fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
     val eventSink = state.eventSink
-    val visibleFiles = sampleFiles()
     val hazeState = rememberHazeState()
 
     Scaffold(
@@ -95,46 +94,31 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
             )
         },
         bottomBar = {
-            SelectionBar(
-                count = 3,
-                onNext = {},
-                totalSizeLabel = "9.9",
-                hazeState = hazeState
-            )
+            if (state.isPermissionsGranted == true) {
+                SelectionBar(
+                    count = 3,
+                    onNext = {},
+                    totalSizeLabel = "9.9",
+                    hazeState = hazeState
+                )
+            }
         },
     ) { padding ->
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                top = 16.dp,
-                end = 16.dp,
-                bottom = 20.dp + padding.calculateBottomPadding()
-            ),
-            modifier = Modifier
-                .padding(top = padding.calculateTopPadding())
-                .hazeSource(hazeState)
-        ) {
-            item(
-                span = { GridItemSpan(maxLineSpan) }
-            ) {
-                CategoryTabs(
-                    selected = FileCategory.ALL,
-                    onSelect = { }
+        when (state.isPermissionsGranted) {
+            true -> {
+                FilesPickerUiPermissionsGranted(
+                    padding = padding,
+                    hazeState = hazeState
                 )
             }
 
-            items(visibleFiles) { file ->
-                FileTile(
-                    file = file,
-                    isSelected = false,
-                    onToggle = {
-
-                    }
+            false -> {
+                FilesPickerUiPermissionsNotGranted(
+                    padding = padding,
                 )
             }
+
+            else -> Unit
         }
     }
 }
@@ -154,7 +138,54 @@ private fun FilesPickerTopBar(
         },
         modifier = modifier
     )
+}
 
+
+@Composable
+private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
+}
+
+
+@Composable
+private fun FilesPickerUiPermissionsGranted(
+    padding: PaddingValues,
+    hazeState: HazeState
+) {
+    val visibleFiles = sampleFiles()
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            top = 16.dp,
+            end = 16.dp,
+            bottom = 20.dp + padding.calculateBottomPadding()
+        ),
+        modifier = Modifier
+            .padding(top = padding.calculateTopPadding())
+            .hazeSource(hazeState)
+    ) {
+        item(
+            span = { GridItemSpan(maxLineSpan) }
+        ) {
+            CategoryTabs(
+                selected = FileCategory.ALL,
+                onSelect = { }
+            )
+        }
+
+        items(visibleFiles) { file ->
+            FileTile(
+                file = file,
+                isSelected = false,
+                onToggle = {
+
+                }
+            )
+        }
+    }
 }
 
 
@@ -249,7 +280,9 @@ private fun FileTile(
     onToggle: () -> Unit,
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(0.8f),
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(
             2.dp,
@@ -261,7 +294,7 @@ private fun FileTile(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(0.95f)
+                    .weight(1F)
             ) {
                 if (file.thumbnail != null) {
                     Image(

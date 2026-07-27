@@ -7,6 +7,7 @@ import com.slack.circuit.runtime.CircuitUiState
 
 @Stable
 data class FilesPickerState(
+    val isPermissionsGranted: Boolean?,
     val eventSink: (FilesPickerEvent) -> Unit,
 ) : CircuitUiState
 
