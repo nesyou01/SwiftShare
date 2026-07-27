@@ -43,6 +43,9 @@ val Typography: Typography
                 headlineSmall = headlineSmall.copy(
                     fontSize = 23.0.sp,
                     letterSpacing = 0.2.sp,
+                ),
+                labelLarge = labelLarge.copy(
+                    fontWeight = FontWeight.Medium
                 )
             )
         }

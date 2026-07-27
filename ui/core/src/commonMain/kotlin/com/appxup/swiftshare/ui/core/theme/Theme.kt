@@ -52,13 +52,16 @@ val DarkColorScheme = darkColorScheme(
     surfaceContainerLow = Color(0xFF12151B),
     surfaceContainerLowest = Color(0xFF08090C),
 
+
+    surfaceTint = Color(0xFF2A3548),
+
     surfaceDim = Color(0xFFADC6FF),
 
-    outline = Color(0xFF3A4457),
+    outline = Color(0xFF47515F),
     outlineVariant = Color(0xFF212C3B),
 
     inverseSurface = Color(0xFFE3E2E6),
-    inverseOnSurface = Color(0xFF1B1B1F),
+    inverseOnSurface = Color(0xFF002E69),
     inversePrimary = Color(0xFF0064D6),
     scrim = Color(0xFF000000),
 )

@@ -4,7 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.appxup.swiftshare.ui.core.theme.AppTheme
-import com.nesyou.swiftshare.ui.navigation.MainScreen
+import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.nesyou.swiftshare.ui.shared.utils.rememberCircuitNavigator
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
@@ -21,7 +21,7 @@ class SharedAppContent(
 
     @Composable
     override operator fun invoke() {
-        val navStack = rememberSaveableNavStack(MainScreen)
+        val navStack = rememberSaveableNavStack(FilesPickerScreen)
         val navigator = rememberCircuitNavigator(navStack)
         val decoratorFactory = remember(navigator) {
             GestureNavigationDecorationFactory()

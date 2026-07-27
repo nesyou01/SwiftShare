@@ -569,6 +569,6 @@ private suspend fun settleAppBar(
 }
 
 
-private val TopAppBarStartPadding = 16.0.dp
-private val TopAppBarHorizontalPadding = 12.0.dp
+private val TopAppBarStartPadding = 10.0.dp
+private val TopAppBarHorizontalPadding = 8.0.dp
 private val TopAppBarTitleInset = 16.0.dp - TopAppBarHorizontalPadding

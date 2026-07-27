@@ -22,6 +22,7 @@ kotlin {
 
 
                 api(projects.ui.home)
+                api(projects.ui.filepicker)
 
 
                 implementation(libs.circuitx.gestureNavigation)
