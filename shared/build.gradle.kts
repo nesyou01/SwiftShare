@@ -22,6 +22,7 @@ kotlin {
                 implementation(projects.data.media)
 
                 implementation(libs.androidx.room.runtime)
+                implementation(libs.androidx.room.paging)
                 implementation(libs.androidx.sqlite.bundled)
             }
         }

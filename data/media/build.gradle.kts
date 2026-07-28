@@ -16,6 +16,8 @@ kotlin {
                 api(projects.data.core)
 
                 implementation(libs.androidx.room.runtime)
+
+                implementation(libs.paging.common)
             }
         }
     }

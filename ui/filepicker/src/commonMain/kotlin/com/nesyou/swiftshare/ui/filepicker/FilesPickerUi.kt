@@ -1,7 +1,6 @@
 package com.nesyou.swiftshare.ui.filepicker
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -39,15 +37,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.paging.compose.itemKey
 import com.appxup.swiftshare.ui.core.components.AppButton
 import com.appxup.swiftshare.ui.core.components.AppCheckBox
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.domain.models.FileType
+import com.nesyou.swiftshare.common.domain.models.Media
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.grant_access
 import com.nesyou.swiftshare.common.resources.ic_arrow_next
@@ -70,7 +68,6 @@ import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import me.tatarka.inject.annotations.Inject
-import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -117,7 +114,8 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
             true -> {
                 FilesPickerUiPermissionsGranted(
                     padding = padding,
-                    hazeState = hazeState
+                    hazeState = hazeState,
+                    state = state
                 )
             }
 
@@ -210,9 +208,10 @@ private fun FilesPickerUiPermissionsNotGranted(
 @Composable
 private fun FilesPickerUiPermissionsGranted(
     padding: PaddingValues,
-    hazeState: HazeState
+    hazeState: HazeState,
+    state: FilesPickerState
 ) {
-    val visibleFiles = sampleFiles()
+    val data = state.media
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -237,62 +236,21 @@ private fun FilesPickerUiPermissionsGranted(
             )
         }
 
-        items(visibleFiles) { file ->
-            FileTile(
-                file = file,
-                isSelected = false,
-                onToggle = {
+        items(data.itemCount, key = data.itemKey { it.id }) { i ->
+            val file = data[i]
 
-                }
-            )
+            if (file != null) {
+                FileTile(
+                    file = file,
+                    isSelected = false,
+                    onToggle = {
+
+                    }
+                )
+            }
         }
     }
 }
-
-
-
-data class PickerFile(
-    val name: String,
-    val sizeLabel: String,
-    val category: FileType,
-    val thumbnail: Painter? = null,
-    val placeholderIcon: DrawableResource = Res.drawable.ic_network,
-    val selected: Boolean = false,
-)
-
-private fun sampleFiles() = listOf(
-    PickerFile(
-        name = "city_skyline_2049.j...",
-        sizeLabel = "4.2 MB",
-        category = FileType.PHOTOS,
-        selected = true
-    ),
-    PickerFile(
-        name = "Project_Nexus_v2.p...",
-        sizeLabel = "12.8 MB",
-        category = FileType.ALL,
-        placeholderIcon = Res.drawable.ic_network
-    ),
-    PickerFile(
-        name = "data_visualization_...",
-        sizeLabel = "2.1 MB",
-        category = FileType.PHOTOS,
-        selected = true
-    ),
-    PickerFile(
-        name = "Product_Demo.mp4",
-        sizeLabel = "145.3 MB",
-        category = FileType.VIDEOS,
-        placeholderIcon = Res.drawable.ic_network
-    ),
-    PickerFile(
-        name = "Ambient_Focus.mp3",
-        sizeLabel = "8.4 MB",
-        category = FileType.Audio,
-        placeholderIcon = Res.drawable.ic_network
-    ),
-    PickerFile(name = "structure_ref.jpg", sizeLabel = "3.7 MB", category = FileType.PHOTOS),
-)
 
 
 @Composable
@@ -335,7 +293,7 @@ private fun CategoryTabs(
 
 @Composable
 private fun FileTile(
-    file: PickerFile,
+    file: Media,
     isSelected: Boolean,
     onToggle: () -> Unit,
 ) {
@@ -356,32 +314,32 @@ private fun FileTile(
                     .fillMaxWidth()
                     .weight(1F)
             ) {
-                if (file.thumbnail != null) {
-                    Image(
-                        painter = file.thumbnail,
+//                if (file.thumbnail != null) {
+//                    Image(
+//                        painter = file.thumbnail,
+//                        contentDescription = file.name,
+//                        contentScale = ContentScale.Crop,
+//                        modifier = Modifier.fillMaxSize(),
+//                    )
+//                } else {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(start = 9.dp, top = 9.dp, end = 9.dp)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceTint,
+                            MaterialTheme.shapes.medium
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_network),
                         contentDescription = file.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(36.dp),
                     )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(start = 9.dp, top = 9.dp, end = 9.dp)
-                            .background(
-                                MaterialTheme.colorScheme.surfaceTint,
-                                MaterialTheme.shapes.medium
-                            ),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            painter = painterResource(file.placeholderIcon),
-                            contentDescription = file.name,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(36.dp),
-                        )
-                    }
                 }
+//                }
 
                 AppCheckBox(
                     modifier = Modifier
@@ -399,7 +357,7 @@ private fun FileTile(
                     maxLines = 1,
                 )
                 Text(
-                    text = file.sizeLabel,
+                    text = "2.1 MB",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

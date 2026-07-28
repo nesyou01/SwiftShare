@@ -7,6 +7,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.paging.cachedIn
+import androidx.paging.compose.collectAsLazyPagingItems
+import com.nesyou.swiftshare.common.domain.models.FileType
+import com.nesyou.swiftshare.data.media.repositories.MediaRepository
 import com.nesyou.swiftshare.ui.filepicker.utils.StoragePermission
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
@@ -23,7 +27,8 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class FilesPickerPresenter(
-    @Assisted private val navigator: Navigator
+    @Assisted private val navigator: Navigator,
+    private val mediaRepository: MediaRepository
 ) : Presenter<FilesPickerState> {
 
     @Composable
@@ -33,6 +38,9 @@ class FilesPickerPresenter(
             remember(factory) { factory.createPermissionsController() }
         var isPermissionsGranted by rememberSaveable { mutableStateOf<Boolean?>(null) }
         val scope = rememberStableCoroutineScope()
+        val media =
+            remember { mediaRepository.getMediaByType(FileType.ALL).cachedIn(scope) }
+                .collectAsLazyPagingItems()
 
         BindEffect(permissionsController)
 
@@ -44,7 +52,8 @@ class FilesPickerPresenter(
         }
 
         return FilesPickerState(
-            isPermissionsGranted = isPermissionsGranted
+            isPermissionsGranted = isPermissionsGranted,
+            media = media
         ) { event ->
             when (event) {
                 FilesPickerEvent.PopBackStack -> navigator.pop()

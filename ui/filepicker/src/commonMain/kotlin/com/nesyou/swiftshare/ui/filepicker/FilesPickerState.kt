@@ -2,11 +2,14 @@ package com.nesyou.swiftshare.ui.filepicker
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
+import androidx.paging.compose.LazyPagingItems
+import com.nesyou.swiftshare.data.media.local.entities.MediaEntity
 import com.slack.circuit.runtime.CircuitUiEvent
 import com.slack.circuit.runtime.CircuitUiState
 
 @Stable
 data class FilesPickerState(
+    val media: LazyPagingItems<MediaEntity>,
     val isPermissionsGranted: Boolean?,
     val eventSink: (FilesPickerEvent) -> Unit,
 ) : CircuitUiState
