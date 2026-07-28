@@ -19,7 +19,6 @@ kotlin {
 
                 implementation(libs.moko.permissions)
                 implementation(libs.moko.permissions.compose)
-                implementation(libs.moko.permissions.storage)
 
                 implementation(libs.haze.blur)
             }

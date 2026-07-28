@@ -1,12 +1,16 @@
 package com.nesyou.swiftshare.ui.filepicker
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.nesyou.swiftshare.common.domain.models.FileType
+import com.nesyou.swiftshare.data.media.providers.MediaProvider
+import com.nesyou.swiftshare.ui.filepicker.utils.StoragePermission
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -16,14 +20,14 @@ import com.slack.circuit.runtime.screen.Screen
 import dev.icerock.moko.permissions.DeniedAlwaysException
 import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
-import dev.icerock.moko.permissions.storage.StoragePermission
 import kotlinx.coroutines.launch
 import me.tatarka.inject.annotations.Assisted
 import me.tatarka.inject.annotations.Inject
 
 @Inject
 class FilesPickerPresenter(
-    @Assisted private val navigator: Navigator
+    @Assisted private val navigator: Navigator,
+    private val mediaProvider: MediaProvider
 ) : Presenter<FilesPickerState> {
 
     @Composable
@@ -35,6 +39,10 @@ class FilesPickerPresenter(
         val scope = rememberStableCoroutineScope()
 
         BindEffect(permissionsController)
+
+        LaunchedEffect(Unit) {
+            println("UNESS " + mediaProvider.getMediaByType(FileType.ALL).toString())
+        }
 
         LifecycleResumeEffect(Unit) {
             scope.launch {
