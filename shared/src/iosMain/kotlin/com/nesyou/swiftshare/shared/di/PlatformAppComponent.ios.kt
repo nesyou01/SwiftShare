@@ -1,0 +1,21 @@
+package com.nesyou.swiftshare.shared.di
+
+import androidx.room.Room
+import com.nesyou.swiftshare.data.core.scopes.Singleton
+import com.nesyou.swiftshare.shared.db.AppDatabase
+import com.nesyou.swiftshare.shared.db.AppDatabase.Companion.DATABASE_NAME
+import com.nesyou.swiftshare.shared.utils.documentDirectory
+import me.tatarka.inject.annotations.Provides
+
+actual interface PlatformAppComponent {
+
+    @Singleton
+    @Provides
+    fun provideAppDatabase(): AppDatabase {
+        val dbFilePath = documentDirectory() + "/" + DATABASE_NAME
+        return Room.databaseBuilder<AppDatabase>(
+            name = dbFilePath,
+        ).build()
+    }
+
+}

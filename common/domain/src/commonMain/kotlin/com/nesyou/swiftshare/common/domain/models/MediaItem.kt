@@ -1,12 +1,12 @@
 package com.nesyou.swiftshare.common.domain.models
 
 data class MediaItem(
-    val id: Long,
-    val uri: String,
-    val mediaType: FileType,
-    val name: String,
-    val dateAdded: Long,
-    val durationMs: Long?,
-    val width: Int,
-    val height: Int
-)
+    override val id: Long,
+    override val uri: String,
+    override val mediaType: FileType,
+    override val name: String,
+    override val dateAdded: Long,
+    override val durationMs: Long?,
+    override val width: Int,
+    override val height: Int
+) : Media

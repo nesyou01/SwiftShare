@@ -32,7 +32,7 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
-include(":ui:shared")
+include(":ui:root")
 include(":ui:core")
 include(":data:core")
 include(":ui:navigation")
@@ -41,4 +41,4 @@ include(":common:resources")
 include(":ui:filepicker")
 include(":data:media")
 include(":common:domain")
-include(":data:db")
+include(":shared")

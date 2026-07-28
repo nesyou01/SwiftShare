@@ -34,7 +34,7 @@ application {
 dependencies {
     implementation(libs.androidx.activity.compose)
 
-    implementation(projects.ui.shared)
+    implementation(projects.ui.root)
 
     ksp(libs.kotlininject.compiler)
 }

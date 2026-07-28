@@ -12,7 +12,9 @@ import com.nesyou.swiftshare.di.create
 
 class MainActivity : ComponentActivity() {
     private val component: AndroidActivityUiComponent by lazy {
-        AndroidActivityUiComponent.create(AndroidApplicationComponent.from(this), this)
+        AndroidActivityUiComponent.create(
+            AndroidApplicationComponent.from(this), this
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
