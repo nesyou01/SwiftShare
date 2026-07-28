@@ -12,6 +12,7 @@ kotlin {
         commonMain {
             dependencies {
                 api(libs.kotlininject.runtime)
+                api(projects.common.domain)
             }
         }
     }

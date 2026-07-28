@@ -24,6 +24,7 @@ kotlin {
                 api(projects.ui.home)
                 api(projects.ui.filepicker)
 
+                implementation(projects.data.db)
 
                 implementation(libs.circuitx.gestureNavigation)
                 implementation(libs.circuit.serialization)

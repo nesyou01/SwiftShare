@@ -1,0 +1,32 @@
+import com.nesyou.swiftshare.gradle.conventions.addKspDependencyForAllTargets
+
+plugins {
+    id("com.nesyou.kmp")
+    id("com.nesyou.kmp.library")
+
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room)
+}
+
+kotlin {
+    android {
+        namespace = "com.nesyou.swiftshare.data.db"
+    }
+
+    sourceSets {
+        commonMain {
+            dependencies {
+                api(projects.data.core)
+
+                implementation(libs.androidx.room.runtime)
+                implementation(libs.androidx.sqlite.bundled)
+            }
+        }
+    }
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
+}
+
+addKspDependencyForAllTargets(libs.androidx.room.compiler)
