@@ -16,6 +16,8 @@ actual interface PlatformAppComponent {
         Room.databaseBuilder<AppDatabase>(
             context = context,
             name = DATABASE_NAME
-        ).build()
+        )
+            .fallbackToDestructiveMigration(dropAllTables = true)
+            .build()
 
 }

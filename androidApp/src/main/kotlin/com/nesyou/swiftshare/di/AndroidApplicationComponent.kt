@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.nesyou.swiftshare.SwiftShareApp
 import com.nesyou.swiftshare.data.core.scopes.Singleton
-import com.nesyou.swiftshare.ui.shared.di.SharedAppComponent
+import com.nesyou.swiftshare.shared.di.SharedAppComponent
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
