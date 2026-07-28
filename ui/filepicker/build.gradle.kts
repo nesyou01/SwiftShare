@@ -15,7 +15,7 @@ kotlin {
             dependencies {
                 api(projects.ui.core)
 
-                implementation(projects.data.media)
+                api(projects.data.media)
 
                 implementation(libs.moko.permissions)
                 implementation(libs.moko.permissions.compose)

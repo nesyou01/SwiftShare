@@ -47,13 +47,14 @@ import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppButton
 import com.appxup.swiftshare.ui.core.components.AppCheckBox
 import com.appxup.swiftshare.ui.core.components.BackIconButton
+import com.nesyou.swiftshare.common.domain.models.FileType
 import com.nesyou.swiftshare.common.resources.Res
-import com.nesyou.swiftshare.common.resources.files_picker
 import com.nesyou.swiftshare.common.resources.grant_access
 import com.nesyou.swiftshare.common.resources.ic_arrow_next
 import com.nesyou.swiftshare.common.resources.ic_network
 import com.nesyou.swiftshare.common.resources.ic_shield_check
 import com.nesyou.swiftshare.common.resources.next
+import com.nesyou.swiftshare.common.resources.send
 import com.nesyou.swiftshare.common.resources.storage_access_required
 import com.nesyou.swiftshare.common.resources.storage_access_required_text
 import com.nesyou.swiftshare.ui.filepicker.components.PermissionBadge
@@ -139,7 +140,7 @@ private fun FilesPickerTopBar(
 ) {
 
     TopAppBar(
-        title = { Text(stringResource(Res.string.files_picker)) },
+        title = { Text(stringResource(Res.string.send)) },
         navigationIcon = {
             BackIconButton(
                 onClick = onBackClicked
@@ -231,7 +232,7 @@ private fun FilesPickerUiPermissionsGranted(
             span = { GridItemSpan(maxLineSpan) }
         ) {
             CategoryTabs(
-                selected = FileCategory.ALL,
+                selected = FileType.ALL,
                 onSelect = { }
             )
         }
@@ -249,12 +250,11 @@ private fun FilesPickerUiPermissionsGranted(
 }
 
 
-enum class FileCategory { ALL, PHOTOS, VIDEOS, MUSIC }
 
 data class PickerFile(
     val name: String,
     val sizeLabel: String,
-    val category: FileCategory,
+    val category: FileType,
     val thumbnail: Painter? = null,
     val placeholderIcon: DrawableResource = Res.drawable.ic_network,
     val selected: Boolean = false,
@@ -264,47 +264,47 @@ private fun sampleFiles() = listOf(
     PickerFile(
         name = "city_skyline_2049.j...",
         sizeLabel = "4.2 MB",
-        category = FileCategory.PHOTOS,
+        category = FileType.PHOTOS,
         selected = true
     ),
     PickerFile(
         name = "Project_Nexus_v2.p...",
         sizeLabel = "12.8 MB",
-        category = FileCategory.ALL,
+        category = FileType.ALL,
         placeholderIcon = Res.drawable.ic_network
     ),
     PickerFile(
         name = "data_visualization_...",
         sizeLabel = "2.1 MB",
-        category = FileCategory.PHOTOS,
+        category = FileType.PHOTOS,
         selected = true
     ),
     PickerFile(
         name = "Product_Demo.mp4",
         sizeLabel = "145.3 MB",
-        category = FileCategory.VIDEOS,
+        category = FileType.VIDEOS,
         placeholderIcon = Res.drawable.ic_network
     ),
     PickerFile(
         name = "Ambient_Focus.mp3",
         sizeLabel = "8.4 MB",
-        category = FileCategory.MUSIC,
+        category = FileType.Audio,
         placeholderIcon = Res.drawable.ic_network
     ),
-    PickerFile(name = "structure_ref.jpg", sizeLabel = "3.7 MB", category = FileCategory.PHOTOS),
+    PickerFile(name = "structure_ref.jpg", sizeLabel = "3.7 MB", category = FileType.PHOTOS),
 )
 
 
 @Composable
 private fun CategoryTabs(
-    selected: FileCategory,
-    onSelect: (FileCategory) -> Unit
+    selected: FileType,
+    onSelect: (FileType) -> Unit
 ) {
     val tabs = listOf(
-        FileCategory.ALL to "All",
-        FileCategory.PHOTOS to "Photos",
-        FileCategory.VIDEOS to "Videos",
-        FileCategory.MUSIC to "Music",
+        FileType.ALL to "All",
+        FileType.PHOTOS to "Photos",
+        FileType.VIDEOS to "Videos",
+        FileType.Audio to "Music",
     )
 
     Row(
@@ -323,7 +323,7 @@ private fun CategoryTabs(
             ) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier
                         .widthIn(min = 60.dp)
                         .padding(horizontal = 24.dp, vertical = 8.dp),

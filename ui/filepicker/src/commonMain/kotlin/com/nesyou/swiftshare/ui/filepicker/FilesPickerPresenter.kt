@@ -23,7 +23,7 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class FilesPickerPresenter(
-    @Assisted private val navigator: Navigator,
+    @Assisted private val navigator: Navigator
 ) : Presenter<FilesPickerState> {
 
     @Composable

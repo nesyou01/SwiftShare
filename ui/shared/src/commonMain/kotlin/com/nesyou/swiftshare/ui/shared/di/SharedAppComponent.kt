@@ -1,5 +1,8 @@
 package com.nesyou.swiftshare.ui.shared.di
 
-interface SharedAppComponent {
+import com.nesyou.swiftshare.data.media.di.DataMediaComponent
+
+interface SharedAppComponent
+    : DataMediaComponent {
 
 }

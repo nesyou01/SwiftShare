@@ -11,6 +11,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                api(projects.common.domain)
                 api(projects.data.core)
             }
         }
