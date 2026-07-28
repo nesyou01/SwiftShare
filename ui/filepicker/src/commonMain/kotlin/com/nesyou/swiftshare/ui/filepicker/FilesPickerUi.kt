@@ -54,6 +54,8 @@ import com.nesyou.swiftshare.common.resources.ic_arrow_next
 import com.nesyou.swiftshare.common.resources.ic_network
 import com.nesyou.swiftshare.common.resources.ic_shield_check
 import com.nesyou.swiftshare.common.resources.next
+import com.nesyou.swiftshare.common.resources.storage_access_required
+import com.nesyou.swiftshare.common.resources.storage_access_required_text
 import com.nesyou.swiftshare.ui.filepicker.components.PermissionBadge
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
@@ -121,6 +123,7 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
             false -> {
                 FilesPickerUiPermissionsNotGranted(
                     padding = padding,
+                    onGrantPermissionClicked = { eventSink(FilesPickerEvent.GrantPermissions) }
                 )
             }
 
@@ -148,7 +151,10 @@ private fun FilesPickerTopBar(
 
 
 @Composable
-private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
+private fun FilesPickerUiPermissionsNotGranted(
+    padding: PaddingValues,
+    onGrantPermissionClicked: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -164,7 +170,7 @@ private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
-            text = "Storage Access Required",
+            text = stringResource(Res.string.storage_access_required),
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
@@ -173,7 +179,7 @@ private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "Nexus Share needs file and media permissions to help you browse, select, and send data at lightning speed. Your privacy remains our absolute priority.",
+            text = stringResource(Res.string.storage_access_required_text),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -183,7 +189,7 @@ private fun FilesPickerUiPermissionsNotGranted(padding: PaddingValues) {
         Spacer(modifier = Modifier.height(36.dp))
 
         AppButton(
-            onClick = {},
+            onClick = onGrantPermissionClicked,
             content = {
                 Icon(
                     painter = painterResource(Res.drawable.ic_shield_check),

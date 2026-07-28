@@ -13,6 +13,7 @@ import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
+import dev.icerock.moko.permissions.DeniedAlwaysException
 import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
 import dev.icerock.moko.permissions.storage.StoragePermission
@@ -42,12 +43,21 @@ class FilesPickerPresenter(
             onPauseOrDispose { }
         }
 
-
         return FilesPickerState(
             isPermissionsGranted = isPermissionsGranted
         ) { event ->
             when (event) {
                 FilesPickerEvent.PopBackStack -> navigator.pop()
+                FilesPickerEvent.GrantPermissions -> scope.launch {
+                    isPermissionsGranted = try {
+                        permissionsController.providePermission(StoragePermission)
+                        true
+                    } catch (e: Exception) {
+                        if (e is DeniedAlwaysException)
+                            permissionsController.openAppSettings()
+                        false
+                    }
+                }
             }
         }
     }

@@ -15,5 +15,6 @@ data class FilesPickerState(
 sealed interface FilesPickerEvent : CircuitUiEvent {
 
     data object PopBackStack : FilesPickerEvent
+    data object GrantPermissions : FilesPickerEvent
 
 }
