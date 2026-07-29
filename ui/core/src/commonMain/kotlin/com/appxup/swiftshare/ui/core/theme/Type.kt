@@ -36,6 +36,7 @@ val Typography: Typography
                 titleLarge = titleLarge.copy(
                     fontWeight = FontWeight.Medium,
                     letterSpacing = 0.4.sp,
+                    fontSize = 21.sp
                 ),
                 titleMedium = titleMedium.copy(
                     fontWeight = FontWeight.Medium,

@@ -3,13 +3,14 @@ package com.nesyou.swiftshare.ui.send.di
 import com.nesyou.swiftshare.data.core.scopes.ActivityScope
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerPresenterFactory
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerUiFactory
+import com.nesyou.swiftshare.ui.send.select_receiver.SelectReceiverPresenterFactory
+import com.nesyou.swiftshare.ui.send.select_receiver.SelectReceiverUiFactory
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.ui.Ui
 import me.tatarka.inject.annotations.IntoSet
 import me.tatarka.inject.annotations.Provides
 
-interface UiFilePickerComponent {
-
+interface UiSendComponent {
 
     @Provides
     @IntoSet
@@ -21,5 +22,17 @@ interface UiFilePickerComponent {
     @IntoSet
     @ActivityScope
     fun providesFilesPickerPresenterFactory(impl: FilesPickerPresenterFactory): Presenter.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesSelectReceiverUiFactory(impl: SelectReceiverUiFactory): Ui.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesSelectReceiverPresenterFactory(impl: SelectReceiverPresenterFactory): Presenter.Factory = impl
 
 }

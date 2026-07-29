@@ -16,3 +16,8 @@ data object HomeScreen : AppScreen
 @Serializable
 @Parcelize
 data object FilesPickerScreen : AppScreen
+
+
+@Serializable
+@Parcelize
+data object SelectReceiverScreen : AppScreen

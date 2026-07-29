@@ -1,0 +1,44 @@
+package com.nesyou.swiftshare.ui.send.select_receiver
+
+import androidx.compose.runtime.Composable
+import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
+import com.slack.circuit.runtime.CircuitContext
+import com.slack.circuit.runtime.Navigator
+import com.slack.circuit.runtime.presenter.Presenter
+import com.slack.circuit.runtime.screen.Screen
+import me.tatarka.inject.annotations.Assisted
+import me.tatarka.inject.annotations.Inject
+
+@Inject
+class SelectReceiverPresenter(
+    @Assisted private val navigator: Navigator,
+) : Presenter<SelectReceiverState> {
+
+    @Composable
+    override fun present(): SelectReceiverState {
+
+        return SelectReceiverState(
+        ) { event ->
+            when (event) {
+                SelectReceiverEvent.PopBackStack -> navigator.pop()
+            }
+        }
+    }
+}
+
+
+@Inject
+class SelectReceiverPresenterFactory(
+    private val mainPresenter: (Navigator) -> SelectReceiverPresenter,
+) : Presenter.Factory {
+
+    override fun create(
+        screen: Screen,
+        navigator: Navigator,
+        context: CircuitContext
+    ): Presenter<*>? = when (screen) {
+        is SelectReceiverScreen -> mainPresenter(navigator)
+        else -> null
+    }
+
+}
