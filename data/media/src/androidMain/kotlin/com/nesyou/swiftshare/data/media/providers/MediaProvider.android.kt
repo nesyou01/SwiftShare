@@ -33,6 +33,7 @@ class PlatformMediaProvider(
             val durCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DURATION)
             val wCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.WIDTH)
             val hCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.HEIGHT)
+            val hSize = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE)
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idCol)
@@ -54,7 +55,8 @@ class PlatformMediaProvider(
                     dateAdded = cursor.getLong(dateCol),
                     durationMs = cursor.getLong(durCol),
                     width = cursor.getInt(wCol),
-                    height = cursor.getInt(hCol)
+                    height = cursor.getInt(hCol),
+                    size = cursor.getLong(hSize)
                 )
             }
         }
@@ -97,7 +99,8 @@ class PlatformMediaProvider(
             MediaStore.Files.FileColumns.DATE_ADDED,
             MediaStore.Files.FileColumns.DURATION,
             MediaStore.Files.FileColumns.WIDTH,
-            MediaStore.Files.FileColumns.HEIGHT
+            MediaStore.Files.FileColumns.HEIGHT,
+            MediaStore.Files.FileColumns.SIZE,
         )
     }
 }

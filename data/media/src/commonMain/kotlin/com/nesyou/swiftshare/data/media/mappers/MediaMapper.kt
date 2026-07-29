@@ -12,5 +12,7 @@ fun Media.toMediaEntity(): MediaEntity =
         dateAdded = dateAdded,
         durationMs = durationMs,
         width = width,
-        height = height
+        height = height,
+        size = size,
+        formattedSize = formattedSize
     )

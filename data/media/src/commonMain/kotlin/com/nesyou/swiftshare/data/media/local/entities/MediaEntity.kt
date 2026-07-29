@@ -20,5 +20,7 @@ data class MediaEntity(
     override val dateAdded: Long,
     override val durationMs: Long?,
     override val width: Int,
-    override val height: Int
+    override val height: Int,
+    override val size: Long,
+    override val formattedSize: String
 ) : Media

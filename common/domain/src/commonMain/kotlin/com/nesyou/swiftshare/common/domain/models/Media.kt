@@ -11,4 +11,8 @@ interface Media {
     val width: Int
     val height: Int
 
+    val size: Long
+
+    val formattedSize: String
+
 }

@@ -10,7 +10,7 @@ import com.nesyou.swiftshare.data.media.local.entities.MediaEntity
     entities = [
         MediaEntity::class
     ],
-    version = 2
+    version = 4
 )
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
