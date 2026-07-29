@@ -6,6 +6,7 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import com.nesyou.swiftshare.data.core.AppDispatchers
 import com.nesyou.swiftshare.data.core.scopes.Singleton
 import com.nesyou.swiftshare.data.media.di.DataMediaComponent
+import com.nesyou.swiftshare.shared.utils.platformImageLoaderConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import me.tatarka.inject.annotations.Provides
@@ -27,13 +28,17 @@ interface SharedAppComponent
 
     @Provides
     @Singleton
-    fun provideImageLoader(platformContext: PlatformContext): ImageLoader =
+    fun provideImageLoader(
+        platformContext: PlatformContext,
+        appDispatchers: AppDispatchers
+    ): ImageLoader =
         ImageLoader
             .Builder(platformContext)
+            .coroutineContext(appDispatchers.io)
             .components {
                 add(KtorNetworkFetcherFactory())
-
             }
+            .apply { platformImageLoaderConfig() }
             .build()
 
 }

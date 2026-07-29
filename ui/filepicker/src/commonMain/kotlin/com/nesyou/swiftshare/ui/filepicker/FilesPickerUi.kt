@@ -228,7 +228,6 @@ private fun FilesPickerUiPermissionsGranted(
                     media = file,
                     isSelected = false,
                     onToggle = {
-
                     },
                     modifier = Modifier.animateItem()
                 )

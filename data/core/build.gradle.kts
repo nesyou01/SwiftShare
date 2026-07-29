@@ -12,9 +12,10 @@ kotlin {
         commonMain {
             dependencies {
                 api(libs.kotlininject.runtime)
+                api(libs.coroutines.core)
+
                 api(projects.common.domain)
 
-                implementation(libs.androidx.core.ktx)
                 implementation(libs.kermit)
             }
         }

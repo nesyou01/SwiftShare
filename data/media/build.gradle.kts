@@ -18,6 +18,8 @@ kotlin {
                 implementation(libs.androidx.room.runtime)
 
                 implementation(libs.paging.common)
+
+                implementation(libs.filekit)
             }
         }
     }

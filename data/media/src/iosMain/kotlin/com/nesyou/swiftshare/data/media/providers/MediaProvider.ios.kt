@@ -2,15 +2,18 @@ package com.nesyou.swiftshare.data.media.providers
 
 import com.nesyou.swiftshare.common.domain.models.FileType
 import com.nesyou.swiftshare.common.domain.models.MediaItem
+import com.nesyou.swiftshare.data.media.constants.MediaConstants
 import kotlinx.cinterop.ExperimentalForeignApi
 import me.tatarka.inject.annotations.Inject
 import platform.Foundation.NSSortDescriptor
 import platform.Foundation.timeIntervalSince1970
+import platform.Foundation.valueForKey
 import platform.Photos.PHAsset
 import platform.Photos.PHAssetMediaType
 import platform.Photos.PHAssetMediaTypeAudio
 import platform.Photos.PHAssetMediaTypeImage
 import platform.Photos.PHAssetMediaTypeVideo
+import platform.Photos.PHAssetResource
 import platform.Photos.PHFetchOptions
 
 @Inject
@@ -48,16 +51,23 @@ class PlatformMediaProvider : MediaProvider {
             PHAssetMediaTypeAudio -> FileType.AUDIO
             else -> FileType.PHOTOS
         }
+
+        val resources = PHAssetResource.assetResourcesForAsset(this)
+        val resource = resources.firstOrNull() as? PHAssetResource
+
+        val fileName = resource?.originalFilename ?: ""
+        val fileSize = resource?.valueForKey("fileSize") as? Long ?: 0L
+
         return MediaItem(
             id = localIdentifier.hashCode().toLong(),
-            uri = localIdentifier,
+            uri = "${MediaConstants.PHASSEt_PREFIX}$localIdentifier",
             mediaType = type,
-            name = "",
+            name = fileName,
             dateAdded = creationDate?.timeIntervalSince1970?.toLong() ?: 0L,
             durationMs = (duration * 1000).toLong(),
             width = pixelWidth.toInt(),
-            height = pixelHeight.toInt()
+            height = pixelHeight.toInt(),
+            size = fileSize
         )
     }
-
 }
