@@ -21,7 +21,12 @@ class MediaRepositoryImpl(
     @OptIn(ExperimentalPagingApi::class)
     override fun getMediaByType(type: FileType): Flow<PagingData<MediaEntity>> =
         Pager(
-            pagingSourceFactory = { mediaDao.getByTypePagingSource(type) },
+            pagingSourceFactory = {
+                if (type == FileType.ALL)
+                    mediaDao.getAllPagingSource()
+                else
+                    mediaDao.getByTypePagingSource(type)
+            },
             remoteMediator = mediaRemoteMediator(type),
             config = PagingConfig(24)
         ).flow

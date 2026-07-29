@@ -1,6 +1,7 @@
 package com.nesyou.swiftshare.shared.di
 
 import androidx.room.Room
+import coil3.PlatformContext
 import com.nesyou.swiftshare.data.core.scopes.Singleton
 import com.nesyou.swiftshare.shared.db.AppDatabase
 import com.nesyou.swiftshare.shared.db.AppDatabase.Companion.DATABASE_NAME
@@ -18,4 +19,7 @@ actual interface PlatformAppComponent {
         ).build()
     }
 
+    @Singleton
+    @Provides
+    fun providesPlatformContext(): PlatformContext = PlatformContext.INSTANCE
 }

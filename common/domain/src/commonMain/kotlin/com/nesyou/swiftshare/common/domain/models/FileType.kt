@@ -4,5 +4,5 @@ enum class FileType {
     ALL,
     PHOTOS,
     VIDEOS,
-    Audio
+    AUDIO
 }

@@ -49,7 +49,7 @@ class PlatformMediaProvider(
                 items += MediaItem(
                     id = id,
                     uri = uri.toString(),
-                    mediaType = FileType.ALL,
+                    mediaType = mediaType.toFileType(),
                     name = cursor.getString(nameCol) ?: "",
                     dateAdded = cursor.getLong(dateCol),
                     durationMs = cursor.getLong(durCol),
@@ -63,6 +63,14 @@ class PlatformMediaProvider(
     }
 
 
+    private fun Int.toFileType() =
+        when(this) {
+            MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO -> FileType.VIDEOS
+            MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE -> FileType.PHOTOS
+            MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO -> FileType.AUDIO
+            else -> error("Unknown file type $this")
+        }
+
     private fun FileType.toSelection(): String = when (this) {
         FileType.ALL -> return ""
         else -> "${MediaStore.Files.FileColumns.MEDIA_TYPE} = ?"
@@ -73,7 +81,7 @@ class PlatformMediaProvider(
             FileType.ALL -> return emptyArray()
             FileType.PHOTOS -> MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE.toString()
             FileType.VIDEOS -> MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO.toString()
-            FileType.Audio -> MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO.toString()
+            FileType.AUDIO -> MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO.toString()
         }
 
         return arrayOf(item)

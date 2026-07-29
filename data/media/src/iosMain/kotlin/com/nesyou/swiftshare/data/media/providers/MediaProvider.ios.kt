@@ -39,13 +39,13 @@ class PlatformMediaProvider : MediaProvider {
         FileType.ALL -> null
         FileType.PHOTOS -> PHAssetMediaTypeImage
         FileType.VIDEOS -> PHAssetMediaTypeVideo
-        FileType.Audio -> PHAssetMediaTypeAudio
+        FileType.AUDIO -> PHAssetMediaTypeAudio
     }
 
     private fun PHAsset.toMediaItem(): MediaItem {
         val type = when (mediaType) {
             PHAssetMediaTypeVideo -> FileType.VIDEOS
-            PHAssetMediaTypeAudio -> FileType.Audio
+            PHAssetMediaTypeAudio -> FileType.AUDIO
             else -> FileType.PHOTOS
         }
         return MediaItem(

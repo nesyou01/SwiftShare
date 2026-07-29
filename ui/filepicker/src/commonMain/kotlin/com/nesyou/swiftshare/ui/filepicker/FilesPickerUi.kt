@@ -1,70 +1,48 @@
 package com.nesyou.swiftshare.ui.filepicker
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.itemKey
 import com.appxup.swiftshare.ui.core.components.AppButton
-import com.appxup.swiftshare.ui.core.components.AppCheckBox
 import com.appxup.swiftshare.ui.core.components.BackIconButton
-import com.nesyou.swiftshare.common.domain.models.FileType
-import com.nesyou.swiftshare.common.domain.models.Media
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.grant_access
-import com.nesyou.swiftshare.common.resources.ic_arrow_next
-import com.nesyou.swiftshare.common.resources.ic_network
 import com.nesyou.swiftshare.common.resources.ic_shield_check
-import com.nesyou.swiftshare.common.resources.next
 import com.nesyou.swiftshare.common.resources.send
 import com.nesyou.swiftshare.common.resources.storage_access_required
 import com.nesyou.swiftshare.common.resources.storage_access_required_text
+import com.nesyou.swiftshare.ui.filepicker.components.CategoryTabs
+import com.nesyou.swiftshare.ui.filepicker.components.MediaTile
 import com.nesyou.swiftshare.ui.filepicker.components.PermissionBadge
+import com.nesyou.swiftshare.ui.filepicker.components.SelectionBar
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.HazeColorEffect
-import dev.chrisbanes.haze.blur.blurEffect
-import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import me.tatarka.inject.annotations.Inject
@@ -115,7 +93,8 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
                 FilesPickerUiPermissionsGranted(
                     padding = padding,
                     hazeState = hazeState,
-                    state = state
+                    state = state,
+                    eventSink = eventSink
                 )
             }
 
@@ -209,7 +188,8 @@ private fun FilesPickerUiPermissionsNotGranted(
 private fun FilesPickerUiPermissionsGranted(
     padding: PaddingValues,
     hazeState: HazeState,
-    state: FilesPickerState
+    state: FilesPickerState,
+    eventSink: (FilesPickerEvent) -> Unit
 ) {
     val data = state.media
 
@@ -228,215 +208,29 @@ private fun FilesPickerUiPermissionsGranted(
             .hazeSource(hazeState)
     ) {
         item(
-            span = { GridItemSpan(maxLineSpan) }
+            span = { GridItemSpan(maxLineSpan) },
+            key = "TABS"
         ) {
             CategoryTabs(
-                selected = FileType.ALL,
-                onSelect = { }
+                selected = state.selectedFileType,
+                onSelect = { eventSink(FilesPickerEvent.ChangeFileType(it)) }
             )
         }
 
-        items(data.itemCount, key = data.itemKey { it.id }) { i ->
+        items(
+            data.itemCount,
+            key = data.itemKey { it.id }
+        ) { i ->
             val file = data[i]
 
             if (file != null) {
-                FileTile(
-                    file = file,
+                MediaTile(
+                    media = file,
                     isSelected = false,
                     onToggle = {
 
-                    }
-                )
-            }
-        }
-    }
-}
-
-
-@Composable
-private fun CategoryTabs(
-    selected: FileType,
-    onSelect: (FileType) -> Unit
-) {
-    val tabs = listOf(
-        FileType.ALL to "All",
-        FileType.PHOTOS to "Photos",
-        FileType.VIDEOS to "Videos",
-        FileType.Audio to "Music",
-    )
-
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier
-            .horizontalScroll(rememberScrollState())
-    ) {
-        tabs.forEach { (category, label) ->
-            val isSelected = category == selected
-
-            Surface(
-                shape = MaterialTheme.shapes.extraLarge,
-                color = if (isSelected) MaterialTheme.colorScheme.surfaceDim else MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = if (isSelected) MaterialTheme.colorScheme.inverseOnSurface else MaterialTheme.colorScheme.onSurface,
-                onClick = { onSelect(category) },
-            ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier
-                        .widthIn(min = 60.dp)
-                        .padding(horizontal = 24.dp, vertical = 8.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun FileTile(
-    file: Media,
-    isSelected: Boolean,
-    onToggle: () -> Unit,
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(0.8f),
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(
-            2.dp,
-            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-        ),
-        onClick = onToggle,
-    ) {
-        Column {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1F)
-            ) {
-//                if (file.thumbnail != null) {
-//                    Image(
-//                        painter = file.thumbnail,
-//                        contentDescription = file.name,
-//                        contentScale = ContentScale.Crop,
-//                        modifier = Modifier.fillMaxSize(),
-//                    )
-//                } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(start = 9.dp, top = 9.dp, end = 9.dp)
-                        .background(
-                            MaterialTheme.colorScheme.surfaceTint,
-                            MaterialTheme.shapes.medium
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_network),
-                        contentDescription = file.name,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(36.dp),
-                    )
-                }
-//                }
-
-                AppCheckBox(
-                    modifier = Modifier
-                        .padding(20.dp)
-                        .align(Alignment.TopEnd),
-                    isSelected = false
-                )
-            }
-
-            Column(modifier = Modifier.padding(10.dp)) {
-                Text(
-                    text = file.name,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                )
-                Text(
-                    text = "2.1 MB",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SelectionBar(
-    count: Int,
-    totalSizeLabel: String,
-    onNext: () -> Unit,
-    hazeState: HazeState,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
-) {
-    Surface(
-        color = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outlineVariant),
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier
-            .navigationBarsPadding()
-            .fillMaxWidth()
-            .padding(start = 25.dp, end = 25.dp, bottom = 10.dp)
-            .clip(MaterialTheme.shapes.large)
-            .hazeEffect(state = hazeState) {
-                blurEffect {
-                    blurRadius = 24.0.dp
-                    colorEffects = listOf(
-                        HazeColorEffect.tint(containerColor.copy(0.8F))
-                    )
-                }
-            },
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column {
-                Text(
-                    text = "$count files selected",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-
-                Spacer(Modifier.height(2.dp))
-
-                Text(
-                    text = "$totalSizeLabel total size",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Button(
-                onClick = onNext,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary,
-                ),
-                shape = MaterialTheme.shapes.medium,
-                contentPadding = PaddingValues(horizontal = 30.dp, vertical = 13.dp)
-            ) {
-                Text(
-                    text = stringResource(Res.string.next),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold
-                )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Icon(
-                    painter = painterResource(Res.drawable.ic_arrow_next),
-                    contentDescription = null,
-                    modifier = Modifier.size(14.dp),
+                    },
+                    modifier = Modifier.animateItem()
                 )
             }
         }

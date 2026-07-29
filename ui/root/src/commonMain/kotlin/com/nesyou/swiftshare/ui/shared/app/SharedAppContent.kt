@@ -3,6 +3,8 @@ package com.nesyou.swiftshare.ui.shared.app
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
 import com.appxup.swiftshare.ui.core.theme.AppTheme
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.nesyou.swiftshare.ui.shared.utils.rememberCircuitNavigator
@@ -16,7 +18,8 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class SharedAppContent(
-    private val circuit: Circuit
+    private val circuit: Circuit,
+    private val imageLoader: ImageLoader
 ) : AppContent {
 
     @Composable
@@ -26,6 +29,8 @@ class SharedAppContent(
         val decoratorFactory = remember(navigator) {
             GestureNavigationDecorationFactory()
         }
+
+        setSingletonImageLoaderFactory { imageLoader }
 
         AppTheme {
             Surface {

@@ -38,8 +38,11 @@ class FilesPickerPresenter(
             remember(factory) { factory.createPermissionsController() }
         var isPermissionsGranted by rememberSaveable { mutableStateOf<Boolean?>(null) }
         val scope = rememberStableCoroutineScope()
+        var selectedFileType by remember { mutableStateOf(FileType.ALL) }
         val media =
-            remember { mediaRepository.getMediaByType(FileType.ALL).cachedIn(scope) }
+            remember(selectedFileType) {
+                mediaRepository.getMediaByType(selectedFileType).cachedIn(scope)
+            }
                 .collectAsLazyPagingItems()
 
         BindEffect(permissionsController)
@@ -53,10 +56,13 @@ class FilesPickerPresenter(
 
         return FilesPickerState(
             isPermissionsGranted = isPermissionsGranted,
+            selectedFileType = selectedFileType,
             media = media
         ) { event ->
             when (event) {
                 FilesPickerEvent.PopBackStack -> navigator.pop()
+                is FilesPickerEvent.ChangeFileType -> selectedFileType = event.type
+
                 FilesPickerEvent.GrantPermissions -> scope.launch {
                     isPermissionsGranted = try {
                         permissionsController.providePermission(StoragePermission)

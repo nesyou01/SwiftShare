@@ -14,12 +14,20 @@ kotlin {
     }
 
     sourceSets {
+        androidMain {
+            dependencies {
+                implementation(libs.coil.video)
+            }
+        }
+        
         commonMain {
             dependencies {
                 api(projects.common.domain)
                 api(projects.data.core)
 
                 implementation(projects.data.media)
+
+                implementation(libs.coil.network)
 
                 implementation(libs.androidx.room.runtime)
                 implementation(libs.androidx.room.paging)

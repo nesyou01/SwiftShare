@@ -20,4 +20,8 @@ interface MediaDao {
     fun getByTypePagingSource(type: FileType): PagingSource<Int, MediaEntity>
 
 
+    @Query("SELECT * FROM media ORDER BY dateAdded DESC")
+    fun getAllPagingSource(): PagingSource<Int, MediaEntity>
+
+
 }
