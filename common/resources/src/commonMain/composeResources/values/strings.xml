@@ -24,5 +24,10 @@
     <string name="recent_transfers">Recent Transfers</string>
     <string name="scan_qr_code">Scan QR Code</string>
     <string name="nearby_discovery">Nearby Discovery</string>
+    <string name="total_size">%1$s total size</string>
 
+    <plurals name="files_selected">
+        <item quantity="one">1 file selected</item>
+        <item quantity="other">%1$d files selected</item>
+    </plurals>
 </resources>

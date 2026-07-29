@@ -1,0 +1,25 @@
+package com.nesyou.swiftshare.ui.send.di
+
+import com.nesyou.swiftshare.data.core.scopes.ActivityScope
+import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerPresenterFactory
+import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerUiFactory
+import com.slack.circuit.runtime.presenter.Presenter
+import com.slack.circuit.runtime.ui.Ui
+import me.tatarka.inject.annotations.IntoSet
+import me.tatarka.inject.annotations.Provides
+
+interface UiFilePickerComponent {
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesFilesPickerUiFactory(impl: FilesPickerUiFactory): Ui.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesFilesPickerPresenterFactory(impl: FilesPickerPresenterFactory): Presenter.Factory = impl
+
+}

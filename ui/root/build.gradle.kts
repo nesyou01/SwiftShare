@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.nesyou.swiftshare.ui.shared"
+        namespace = "com.nesyou.swiftshare.ui.root"
     }
 
     sourceSets {
@@ -22,7 +22,7 @@ kotlin {
 
 
                 api(projects.ui.home)
-                api(projects.ui.filepicker)
+                api(projects.ui.send)
 
 
                 implementation(libs.circuitx.gestureNavigation)

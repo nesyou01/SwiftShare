@@ -2,8 +2,8 @@ package com.nesyou.swiftshare.di
 
 import android.app.Activity
 import com.nesyou.swiftshare.data.core.scopes.ActivityScope
-import com.nesyou.swiftshare.ui.shared.app.AppContent
-import com.nesyou.swiftshare.ui.shared.di.SharedUiComponent
+import com.nesyou.swiftshare.ui.root.app.AppContent
+import com.nesyou.swiftshare.ui.root.di.SharedUiComponent
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
