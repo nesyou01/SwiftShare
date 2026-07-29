@@ -19,12 +19,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.nesyou.swiftshare.common.domain.utils.FileUtils
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.ic_arrow_next
 import com.nesyou.swiftshare.common.resources.next
@@ -38,11 +40,13 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SelectionBar(
     count: Int,
-    totalSizeLabel: String,
+    totalSize: () -> Long,
     onNext: () -> Unit,
     hazeState: HazeState,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
 ) {
+    val sizeLabel = remember(count, totalSize) { FileUtils.formatBytes(totalSize()) }
+
     Surface(
         color = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
@@ -79,7 +83,7 @@ internal fun SelectionBar(
                 Spacer(Modifier.height(2.dp))
 
                 Text(
-                    text = "$totalSizeLabel total size",
+                    text = "$sizeLabel total size",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

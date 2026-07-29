@@ -2,6 +2,7 @@ package com.nesyou.swiftshare.ui.filepicker
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -9,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.nesyou.swiftshare.common.domain.models.FileType
+import com.nesyou.swiftshare.common.domain.models.Media
 import com.nesyou.swiftshare.data.media.repositories.MediaRepository
 import com.nesyou.swiftshare.ui.filepicker.utils.StoragePermission
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
@@ -42,6 +44,7 @@ class FilesPickerPresenter(
             remember(selectedFileType) {
                 mediaRepository.getMediaByType(selectedFileType)
             }.collectAsLazyPagingItems()
+        val selectedMedia = remember { mutableStateListOf<Media>() }
 
         BindEffect(permissionsController)
 
@@ -55,6 +58,7 @@ class FilesPickerPresenter(
         return FilesPickerState(
             isPermissionsGranted = isPermissionsGranted,
             selectedFileType = selectedFileType,
+            selectedMedia = selectedMedia,
             media = media
         ) { event ->
             when (event) {
@@ -70,6 +74,15 @@ class FilesPickerPresenter(
                             permissionsController.openAppSettings()
                         false
                     }
+                }
+
+                is FilesPickerEvent.ToggleMediaSelect -> {
+                    val index = selectedMedia.indexOfFirst { it.id == event.media.id }
+
+                    if (index == -1)
+                        selectedMedia.add(event.media)
+                    else
+                        selectedMedia.removeAt(index)
                 }
             }
         }

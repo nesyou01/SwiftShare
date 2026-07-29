@@ -42,11 +42,11 @@ internal fun MediaTile(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(0.8f),
+            .aspectRatio(0.75f),
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(
             2.dp,
-            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+            if (isSelected) MaterialTheme.colorScheme.surfaceDim else MaterialTheme.colorScheme.outlineVariant
         ),
         onClick = onToggle,
     ) {
@@ -83,7 +83,7 @@ internal fun MediaTile(
                     modifier = Modifier
                         .padding(10.dp)
                         .align(Alignment.TopEnd),
-                    isSelected = false
+                    isSelected = isSelected
                 )
             }
 

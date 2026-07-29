@@ -13,9 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.nesyou.swiftshare.common.resources.Res
-import com.nesyou.swiftshare.common.resources.ic_network
+import com.nesyou.swiftshare.common.resources.ic_check
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -25,7 +28,7 @@ fun AppCheckBox(
     isSelected: Boolean
 ) {
     val color = animateColorAsState(
-        if (isSelected) MaterialTheme.colorScheme.primary
+        if (isSelected) MaterialTheme.colorScheme.surfaceDim
         else MaterialTheme.colorScheme.surfaceContainerHighest
     )
 
@@ -38,6 +41,9 @@ fun AppCheckBox(
                     color = color.value
                 )
             }
+            .semantics {
+                role = Role.Checkbox
+            }
             .then(
                 if (!isSelected) Modifier.border(
                     1.dp,
@@ -49,8 +55,8 @@ fun AppCheckBox(
     ) {
         if (isSelected) {
             Icon(
-                painter = painterResource(Res.drawable.ic_network),
-                contentDescription = "Selected",
+                painter = painterResource(Res.drawable.ic_check),
+                contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(14.dp),
             )

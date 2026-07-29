@@ -50,7 +50,7 @@ import com.nesyou.swiftshare.common.resources.go_premium_text
 import com.nesyou.swiftshare.common.resources.go_pro_to_remove_ads
 import com.nesyou.swiftshare.common.resources.ic_arrows_left_right
 import com.nesyou.swiftshare.common.resources.ic_badge_premium
-import com.nesyou.swiftshare.common.resources.ic_check
+import com.nesyou.swiftshare.common.resources.ic_check_circle
 import com.nesyou.swiftshare.common.resources.ic_check_filled
 import com.nesyou.swiftshare.common.resources.ic_download_filled
 import com.nesyou.swiftshare.common.resources.ic_nearby
@@ -438,7 +438,7 @@ private fun TransferRow(item: TransferItem) {
                 if (item.isDone) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            painter = painterResource(Res.drawable.ic_check),
+                            painter = painterResource(Res.drawable.ic_check_circle),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.size(14.dp)

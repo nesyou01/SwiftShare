@@ -69,6 +69,7 @@ class FilesPickerUiFactory : Ui.Factory {
 fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
     val eventSink = state.eventSink
     val hazeState = rememberHazeState()
+    val selectedMediaSize = state.selectedMedia.size
 
     Scaffold(
         modifier = modifier,
@@ -78,11 +79,13 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
             )
         },
         bottomBar = {
-            if (state.isPermissionsGranted == true) {
+            if (state.isPermissionsGranted == true &&
+                selectedMediaSize > 0
+            ) {
                 SelectionBar(
-                    count = 3,
+                    count = selectedMediaSize,
                     onNext = {},
-                    totalSizeLabel = "9.9",
+                    totalSize = { state.selectedMedia.sumOf { it.size } },
                     hazeState = hazeState
                 )
             }
@@ -221,14 +224,13 @@ private fun FilesPickerUiPermissionsGranted(
             data.itemCount,
             key = data.itemKey { it.id }
         ) { i ->
-            val file = data[i]
+            val media = data[i]
 
-            if (file != null) {
+            if (media != null) {
                 MediaTile(
-                    media = file,
-                    isSelected = false,
-                    onToggle = {
-                    },
+                    media = media,
+                    isSelected = media in state.selectedMedia,
+                    onToggle = { eventSink(FilesPickerEvent.ToggleMediaSelect(media)) },
                     modifier = Modifier.animateItem()
                 )
             }
