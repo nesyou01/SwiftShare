@@ -21,7 +21,7 @@ val DarkColorScheme = darkColorScheme(
     primary = Color(0xFF007AFF),
     onPrimary = Color(0xFF00285C),
     primaryContainer = Color(0xFF152C51),
-    onPrimaryContainer = Color(0xFFD3E4FF),
+    onPrimaryContainer = Color(0xFFADC6FF),
 
     secondary = Color(0xFFC4C6CE),
     onSecondary = Color(0xFF121212),

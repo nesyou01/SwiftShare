@@ -29,7 +29,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -50,8 +49,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.connect
+import com.nesyou.swiftshare.common.resources.current
+import com.nesyou.swiftshare.common.resources.ensure_bluetooth_and_wifi_enabled
+import com.nesyou.swiftshare.common.resources.ic_devices
 import com.nesyou.swiftshare.common.resources.ic_phone
 import com.nesyou.swiftshare.common.resources.ic_time
+import com.nesyou.swiftshare.common.resources.nearby_devices
+import com.nesyou.swiftshare.common.resources.searching_for_nearby_devices
 import com.nesyou.swiftshare.common.resources.select_receiver
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
@@ -94,30 +99,13 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-            contentPadding = PaddingValues(20.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 30.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             item { RadarView() }
 
             item {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = "Searching for others...",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Ensure Bluetooth and Wi-Fi are enabled on both devices.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                SearchingForOthersText()
             }
 
             item { ThisDeviceCard() }
@@ -148,6 +136,34 @@ private fun SelectReceiverTopBar(
         },
         modifier = modifier
     )
+}
+
+
+@Composable
+private fun SearchingForOthersText() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp, horizontal = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = stringResource(Res.string.searching_for_nearby_devices),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        Text(
+            text = stringResource(Res.string.ensure_bluetooth_and_wifi_enabled),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = 450.dp)
+        )
+    }
 }
 
 enum class SignalStrength(val label: String, val bars: Int) {
@@ -205,8 +221,8 @@ private fun RadarView() {
 
     Box(
         modifier = Modifier
-            .widthIn(max = 500.dp)
-            .padding(horizontal = 20.dp)
+            .widthIn(max = 460.dp)
+            .padding(horizontal = 30.dp)
             .fillMaxWidth()
             .aspectRatio(1f),
         contentAlignment = Alignment.Center,
@@ -282,11 +298,10 @@ private fun RadarView() {
 private fun ThisDeviceCard() {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = MaterialTheme.shapes.medium
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
@@ -294,38 +309,45 @@ private fun ThisDeviceCard() {
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.size(44.dp),
             ) {
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.fillMaxSize()
+                ) {
                     Icon(
-                        painter = painterResource(Res.drawable.ic_time),
+                        painter = painterResource(Res.drawable.ic_devices),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Nexus-Alpha (This Device)",
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
+
+                Spacer(Modifier.height(2.dp))
+
                 Text(
                     text = "Electric Blue • Active",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
+            Spacer(modifier = Modifier.width(8.dp))
+
             Surface(
-                shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = MaterialTheme.shapes.extraSmall,
+                color = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Text(
-                    text = "Current",
+                    text = stringResource(Res.string.current),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                 )
             }
@@ -336,15 +358,18 @@ private fun ThisDeviceCard() {
 @Composable
 private fun NearbyDevicesHeader() {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Nearby Devices",
+            text = stringResource(Res.string.nearby_devices),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             Surface(
                 shape = CircleShape,
@@ -366,27 +391,36 @@ private fun NearbyDeviceRow(device: NearbyDevice, onConnect: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Spacer(Modifier.width(9.dp))
+
             Icon(
                 painter = painterResource(Res.drawable.ic_time),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier
+                    .size(26.dp),
             )
 
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(Modifier.width(22.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
                 Text(
                     text = device.name,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium
                 )
+
+                Spacer(Modifier.height(2.dp))
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SignalBars(bars = device.signal.bars)
                     Spacer(modifier = Modifier.width(6.dp))
@@ -401,16 +435,14 @@ private fun NearbyDeviceRow(device: NearbyDevice, onConnect: () -> Unit) {
             Button(
                 onClick = onConnect,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    containerColor = MaterialTheme.colorScheme.surfaceDim,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
-                shape = MaterialTheme.shapes.extraLarge,
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
             ) {
                 Text(
-                    text = "Connect",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
+                    text = stringResource(Res.string.connect),
+                    fontWeight = FontWeight.Medium,
                 )
             }
         }
