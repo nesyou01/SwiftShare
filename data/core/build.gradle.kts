@@ -13,6 +13,9 @@ kotlin {
             dependencies {
                 api(libs.kotlininject.runtime)
                 api(projects.common.domain)
+
+                implementation(libs.androidx.core.ktx)
+                implementation(libs.kermit)
             }
         }
     }
