@@ -1,6 +1,8 @@
 package com.nesyou.swiftshare.ui.send.select_receiver
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import com.nesyou.swiftshare.data.connection.nsd.ShareDiscovery
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -12,10 +14,15 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class SelectReceiverPresenter(
     @Assisted private val navigator: Navigator,
+    private val shareDiscovery: ShareDiscovery
 ) : Presenter<SelectReceiverState> {
 
     @Composable
     override fun present(): SelectReceiverState {
+
+        LaunchedEffect(Unit) {
+            shareDiscovery.start()
+        }
 
         return SelectReceiverState(
         ) { event ->

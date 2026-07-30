@@ -1,6 +1,8 @@
 package com.nesyou.swiftshare.ui.receive.pair
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import com.nesyou.swiftshare.data.connection.nsd.ShareBroadcast
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -12,10 +14,15 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class PairPresenter(
     @Assisted private val navigator: Navigator,
+    private val shareBroadcast: ShareBroadcast
 ) : Presenter<PairState> {
 
     @Composable
     override fun present(): PairState {
+
+        LaunchedEffect(Unit) {
+            shareBroadcast.start(8000)
+        }
 
         return PairState(
         ) { event ->

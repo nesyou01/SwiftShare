@@ -26,6 +26,7 @@ kotlin {
                 api(projects.data.core)
 
                 implementation(projects.data.media)
+                implementation(projects.data.connection)
 
                 implementation(libs.coil.network)
 

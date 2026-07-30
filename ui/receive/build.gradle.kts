@@ -15,7 +15,7 @@ kotlin {
             dependencies {
                 api(projects.ui.core)
 
-                implementation(projects.data.core)
+                api(projects.data.connection)
             }
         }
     }
