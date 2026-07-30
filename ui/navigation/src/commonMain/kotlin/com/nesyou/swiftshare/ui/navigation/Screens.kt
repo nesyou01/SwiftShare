@@ -21,3 +21,8 @@ data object FilesPickerScreen : AppScreen
 @Serializable
 @Parcelize
 data object SelectReceiverScreen : AppScreen
+
+
+@Serializable
+@Parcelize
+data object ActiveTransferScreen : AppScreen

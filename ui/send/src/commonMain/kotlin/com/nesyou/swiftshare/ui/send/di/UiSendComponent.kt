@@ -1,6 +1,8 @@
 package com.nesyou.swiftshare.ui.send.di
 
 import com.nesyou.swiftshare.data.core.scopes.ActivityScope
+import com.nesyou.swiftshare.ui.send.active_transfer.ActiveTransferPresenterFactory
+import com.nesyou.swiftshare.ui.send.active_transfer.ActiveTransferUiFactory
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerPresenterFactory
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerUiFactory
 import com.nesyou.swiftshare.ui.send.select_receiver.SelectReceiverPresenterFactory
@@ -34,5 +36,17 @@ interface UiSendComponent {
     @IntoSet
     @ActivityScope
     fun providesSelectReceiverPresenterFactory(impl: SelectReceiverPresenterFactory): Presenter.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesActiveTransferUiFactory(impl: ActiveTransferUiFactory): Ui.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesActiveTransferPresenterFactory(impl: ActiveTransferPresenterFactory): Presenter.Factory = impl
 
 }
