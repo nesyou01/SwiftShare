@@ -26,3 +26,7 @@ data object SelectReceiverScreen : AppScreen
 @Serializable
 @Parcelize
 data object ActiveTransferScreen : AppScreen
+
+@Serializable
+@Parcelize
+data object PairScreen : AppScreen

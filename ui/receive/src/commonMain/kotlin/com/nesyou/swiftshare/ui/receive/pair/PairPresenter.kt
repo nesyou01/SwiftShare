@@ -1,0 +1,44 @@
+package com.nesyou.swiftshare.ui.receive.pair
+
+import androidx.compose.runtime.Composable
+import com.nesyou.swiftshare.ui.navigation.PairScreen
+import com.slack.circuit.runtime.CircuitContext
+import com.slack.circuit.runtime.Navigator
+import com.slack.circuit.runtime.presenter.Presenter
+import com.slack.circuit.runtime.screen.Screen
+import me.tatarka.inject.annotations.Assisted
+import me.tatarka.inject.annotations.Inject
+
+@Inject
+class PairPresenter(
+    @Assisted private val navigator: Navigator,
+) : Presenter<PairState> {
+
+    @Composable
+    override fun present(): PairState {
+
+        return PairState(
+        ) { event ->
+            when (event) {
+                PairEvent.PopBackStack -> navigator.pop()
+            }
+        }
+    }
+}
+
+
+@Inject
+class PairPresenterFactory(
+    private val pairPresenter: (Navigator) -> PairPresenter,
+) : Presenter.Factory {
+
+    override fun create(
+        screen: Screen,
+        navigator: Navigator,
+        context: CircuitContext
+    ): Presenter<*>? = when (screen) {
+        is PairScreen -> pairPresenter(navigator)
+        else -> null
+    }
+
+}

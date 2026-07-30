@@ -2,6 +2,7 @@ package com.nesyou.swiftshare.ui.root.di
 
 import com.nesyou.swiftshare.data.core.scopes.ActivityScope
 import com.nesyou.swiftshare.ui.home.di.UiHomeComponent
+import com.nesyou.swiftshare.ui.receive.di.UiReceiveComponent
 import com.nesyou.swiftshare.ui.root.app.AppContent
 import com.nesyou.swiftshare.ui.root.app.SharedAppContent
 import com.nesyou.swiftshare.ui.send.di.UiSendComponent
@@ -14,7 +15,8 @@ import me.tatarka.inject.annotations.Provides
 
 interface SharedUiComponent :
     UiHomeComponent,
-    UiSendComponent {
+    UiSendComponent,
+    UiReceiveComponent {
 
     @Provides
     @ActivityScope

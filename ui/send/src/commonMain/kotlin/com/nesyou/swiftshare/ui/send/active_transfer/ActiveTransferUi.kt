@@ -28,6 +28,7 @@ import com.nesyou.swiftshare.common.resources.remaining_uppercase
 import com.nesyou.swiftshare.common.resources.speed_uppercase
 import com.nesyou.swiftshare.ui.navigation.ActiveTransferScreen
 import com.nesyou.swiftshare.ui.send.components.CancelButton
+import com.nesyou.swiftshare.ui.send.components.DeviceConnectionRow
 import com.nesyou.swiftshare.ui.send.components.FileInfoCard
 import com.nesyou.swiftshare.ui.send.components.PauseButton
 import com.nesyou.swiftshare.ui.send.components.StatCard

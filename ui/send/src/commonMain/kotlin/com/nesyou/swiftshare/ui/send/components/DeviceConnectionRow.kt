@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.ui.send.active_transfer
+package com.nesyou.swiftshare.ui.send.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.ic_phone
-import com.nesyou.swiftshare.ui.send.components.DeviceNode
 
 @Composable
 internal fun DeviceConnectionRow(
