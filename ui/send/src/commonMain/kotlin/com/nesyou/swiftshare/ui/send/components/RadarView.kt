@@ -173,12 +173,12 @@ private data class RadarBlip(
 
 private fun randomFloat(): Float {
     return if (Random.nextBoolean()) {
-        // [-0.8, -0.2)
-        -0.8f + Random.nextFloat() * 0.6f
+        // [-0.65f, -0.2)
+        -0.65f + Random.nextFloat() * 0.45f
     } else {
         abRandomFloat()
     }
 }
 
-// [0.2, 0.8)
-private fun abRandomFloat() = 0.2f + Random.nextFloat() * 0.6f
+// [0.2, 0.65)
+private fun abRandomFloat() = 0.2f + Random.nextFloat() * 0.45f

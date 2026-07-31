@@ -82,6 +82,8 @@ internal fun NearbyDeviceRow(
                 }
             }
 
+            Spacer(Modifier.width(12.dp))
+
             Button(
                 onClick = onConnect,
                 colors = ButtonDefaults.buttonColors(

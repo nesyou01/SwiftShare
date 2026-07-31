@@ -12,6 +12,7 @@
     <string name="next">Next</string>
     <string name="scanning">Scanning</string>
     <string name="unknown">Unknown</string>
+    <string name="visible_as">Visible as: %1$s</string>
     <string name="network">Network</string>
     <string name="device_visibility">Device Visibility</string>
     <string name="speed_uppercase">SPEED</string>

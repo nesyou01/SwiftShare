@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,6 +41,8 @@ import com.nesyou.swiftshare.common.resources.ic_copy
 import com.nesyou.swiftshare.common.resources.ic_devices
 import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.common.resources.network
+import com.nesyou.swiftshare.common.resources.visible_as
+import com.nesyou.swiftshare.data.core.utils.deviceName
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.nesyou.swiftshare.ui.receive.components.PairTopHeaderText
 import com.nesyou.swiftshare.ui.receive.components.QRCode
@@ -71,6 +74,7 @@ class PairUiFactory : Ui.Factory {
 @Composable
 fun PairUi(state: PairState, modifier: Modifier = Modifier) {
     val eventSink = state.eventSink
+    val deviceName = remember(::deviceName)
 
     Scaffold(
         modifier = modifier,
@@ -100,7 +104,7 @@ fun PairUi(state: PairState, modifier: Modifier = Modifier) {
                     icon = Res.drawable.ic_devices,
                     iconBackgroundColor = MaterialTheme.colorScheme.tertiary,
                     title = stringResource(Res.string.device_visibility),
-                    subtitle = "Visible as: Pixel_9_Pro_Nexus",
+                    subtitle = stringResource(Res.string.visible_as, deviceName),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -109,6 +113,7 @@ fun PairUi(state: PairState, modifier: Modifier = Modifier) {
                     icon = Res.drawable.ic_wifi,
                     iconBackgroundColor = MaterialTheme.colorScheme.primary,
                     title = stringResource(Res.string.network),
+                    // TODO
                     subtitle = "Connected to: Nexus_Corp_5G",
                 )
             }
