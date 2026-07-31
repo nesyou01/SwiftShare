@@ -21,7 +21,7 @@ class PairPresenter(
     override fun present(): PairState {
 
         LaunchedEffect(Unit) {
-            shareBroadcast.start(8000)
+            shareBroadcast.start()
         }
 
         return PairState(

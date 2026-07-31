@@ -3,50 +3,46 @@ package com.nesyou.swiftshare.data.connection.nsd
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import com.nesyou.swiftshare.data.connection.contants.NSDConstants
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
 @Inject
-class PlatformShareBroadcast(
-    context: Context
-) : ShareBroadcast {
+class PlatformShareBroadcast(context: Context) : ShareBroadcast {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
 
-    private object NSDRegistrationListener : NsdManager.RegistrationListener {
+    private val registrationListener = object : NsdManager.RegistrationListener {
         override fun onRegistrationFailed(info: NsdServiceInfo, code: Int) {
-            AppLogger.e(tag = "UNESS") { "Registration failed: $code" }
+            AppLogger.e(tag = "ShareBroadcast") { "Registration failed: $code" }
         }
 
         override fun onUnregistrationFailed(info: NsdServiceInfo, code: Int) {
-            AppLogger.e(tag = "UNESS") { "Unregistration failed: $code" }
+            AppLogger.e(tag = "ShareBroadcast") { "Unregistration failed: $code" }
         }
 
         override fun onServiceRegistered(info: NsdServiceInfo) {
-            // Note: system may rename service to avoid conflicts
-            AppLogger.d(tag = "UNESS") { "Service registered: ${info.serviceName}" }
+            AppLogger.d(tag = "ShareBroadcast") { "Service registered: ${info.serviceName}" }
         }
 
         override fun onServiceUnregistered(info: NsdServiceInfo) {
-            AppLogger.d(tag = "UNESS") { "Service unregistered" }
+            AppLogger.d(tag = "ShareBroadcast") { "Service unregistered" }
         }
     }
 
-    override fun start(port: Int) {
+    override fun start() {
         val serviceInfo = NsdServiceInfo().apply {
-            serviceName = "MyFileShare"      // human-readable name
-            serviceType = "_http._tcp."      // must match what client searches for
-            setPort(port)
+            serviceName = NSDConstants.SERVICE_NAME
+            serviceType = NSDConstants.SERVICE_TYPE
+            setPort(NSDConstants.SERVICE_PORT)
         }
-
         nsdManager.registerService(
             serviceInfo,
             NsdManager.PROTOCOL_DNS_SD,
-            NSDRegistrationListener
+            registrationListener
         )
     }
 
     override fun stop() {
-        nsdManager.unregisterService(NSDRegistrationListener)
+        nsdManager.unregisterService(registrationListener)
     }
-
 }

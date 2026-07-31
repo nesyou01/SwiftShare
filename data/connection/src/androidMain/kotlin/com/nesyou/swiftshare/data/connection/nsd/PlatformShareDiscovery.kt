@@ -3,6 +3,8 @@ package com.nesyou.swiftshare.data.connection.nsd
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.net.wifi.WifiManager
+import com.nesyou.swiftshare.data.connection.contants.NSDConstants
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
@@ -11,67 +13,80 @@ class PlatformShareDiscovery(
     context: Context
 ) : ShareDiscovery {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
+    private val wifiManager = context.applicationContext
+        .getSystemService(Context.WIFI_SERVICE) as WifiManager
 
 
-    private object NSDResolveListener : NsdManager.ResolveListener {
+    private val multicastLock = wifiManager.createMulticastLock("SwiftShareLock").apply {
+        setReferenceCounted(true)
+    }
+
+
+    private val resolveListener = object : NsdManager.ResolveListener {
         override fun onResolveFailed(info: NsdServiceInfo, code: Int) {
-            AppLogger.e(tag = "UNESS") { "Resolve failed: $code" }
+            AppLogger.e(tag = "ShareDiscovery") { "Resolve failed: $code" }
         }
 
         override fun onServiceResolved(info: NsdServiceInfo) {
             val host = info.host.hostAddress
             val port = info.port
+            AppLogger.d(tag = "ShareDiscovery") { "Resolved: $host:$port" }
 
-            AppLogger.d(tag = "UNESS") { "Resolved: $host:$port" }
         }
     }
 
-    private object NSDDiscoveryListener : NsdManager.DiscoveryListener {
+    private val discoveryListener = object : NsdManager.DiscoveryListener {
         override fun onStartDiscoveryFailed(type: String, code: Int) {
-            AppLogger.d(tag = "UNESS") { "Start discovery failed: $code" }
+            AppLogger.d(tag = "ShareDiscovery") { "Start discovery failed: $code" }
         }
 
         override fun onStopDiscoveryFailed(type: String, code: Int) {
-            AppLogger.d(tag = "UNESS") { "Stop discovery failed: $code" }
+            AppLogger.d(tag = "ShareDiscovery") { "Stop discovery failed: $code" }
         }
 
         override fun onDiscoveryStarted(type: String) {
-            AppLogger.d(tag = "UNESS") { "Discovery started" }
+            AppLogger.d(tag = "ShareDiscovery") { "Discovery started" }
         }
 
         override fun onDiscoveryStopped(type: String) {
-            AppLogger.d(tag = "UNESS") { "Discovery stopped" }
+            AppLogger.d(tag = "ShareDiscovery") { "Discovery stopped" }
         }
 
         override fun onServiceFound(info: NsdServiceInfo) {
-            AppLogger.i(tag = "UNESS") { "Service found: ${info.serviceName}" }
+            AppLogger.d(tag = "ShareDiscovery") { "Service found: ${info.serviceName}" }
 
+
+            val type = info.serviceType.trimEnd('.')
             when {
-                info.serviceType != "_http._tcp." -> {
-                    // Different type, ignore
+                type != "_http._tcp" -> { /* ignore */
                 }
 
                 info.serviceName.contains("MyFileShare") -> {
-                    // This is our service — resolve it to get IP + port
-//                    nsdManager.resolveService(info, resolveListener!!)
+
+//                    nsdManager.resolveService(info, resolveListener)
                 }
             }
         }
 
         override fun onServiceLost(info: NsdServiceInfo) {
-            AppLogger.i(tag = "UNESS") { "Service lost: ${info.serviceName}" }
+            AppLogger.d(tag = "ShareDiscovery") { "Service lost: ${info.serviceName}" }
         }
     }
 
     override fun start() {
+        multicastLock.acquire()
         nsdManager.discoverServices(
-            "_http._tcp.",
-            NsdManager.PROTOCOL_DNS_SD,
-            NSDDiscoveryListener
+            NSDConstants.SERVICE_TYPE,
+            NSDConstants.SERVICE_PROTOCOL,
+            discoveryListener
         )
     }
 
     override fun stop() {
-        nsdManager.stopServiceDiscovery(NSDDiscoveryListener)
+        nsdManager.stopServiceDiscovery(discoveryListener)
+
+        if (multicastLock.isHeld) {
+            multicastLock.release()
+        }
     }
 }
