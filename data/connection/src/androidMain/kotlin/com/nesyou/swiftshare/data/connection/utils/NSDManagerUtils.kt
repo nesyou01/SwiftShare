@@ -4,6 +4,7 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import com.nesyou.swiftshare.common.domain.models.Device
+import com.nesyou.swiftshare.data.connection.models.ShareDeviceInfo
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import java.net.Inet4Address
 import kotlin.contracts.ExperimentalContracts
@@ -76,10 +77,11 @@ fun NsdServiceInfo?.toDevice(): Device? {
     else
         host.hostAddress
 
+    val info = ShareDeviceInfo.fromServiceName(serviceName)
+
     return Device(
         address = address ?: return null,
-        port = port,
-        name = "test",
-        icon = "test"
+        name = info.name,
+        type = info.type
     )
 }

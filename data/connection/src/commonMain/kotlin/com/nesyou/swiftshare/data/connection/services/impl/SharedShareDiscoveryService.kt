@@ -12,20 +12,21 @@ abstract class SharedShareDiscoveryService : ShareDiscoveryService {
     private val _devices = MutableStateFlow<Map<String, Device>>(emptyMap())
     override val devices: StateFlow<Map<String, Device>> = _devices.asStateFlow()
 
-    fun addDevice(device: Device) {
+    fun addDevice(device: Device, serviceName: String) {
+
         _devices.update {
             it.toMutableMap()
                 .apply {
-                    this[device.address] = device
+                    this[serviceName] = device
                 }
         }
     }
 
-    fun removeDevice(address: String) {
+    fun removeDevice(serviceName: String) {
         _devices.update {
             it.toMutableMap()
                 .apply {
-                    remove(address)
+                    remove(serviceName)
                 }
         }
     }

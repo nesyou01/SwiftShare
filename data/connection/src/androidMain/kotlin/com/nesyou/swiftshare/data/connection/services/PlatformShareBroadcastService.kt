@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import com.nesyou.swiftshare.data.connection.contants.NSDConstants
+import com.nesyou.swiftshare.data.connection.models.ShareDeviceInfo
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
@@ -31,9 +32,9 @@ class PlatformShareBroadcastService(context: Context) : ShareBroadcastService {
 
     override fun start() {
         val serviceInfo = NsdServiceInfo().apply {
-            serviceName = NSDConstants.SERVICE_NAME
+            serviceName = ShareDeviceInfo().toString()
             serviceType = NSDConstants.SERVICE_TYPE
-            setPort(NSDConstants.SERVICE_PORT)
+            port = NSDConstants.SERVICE_PORT
         }
         nsdManager.registerService(
             serviceInfo,

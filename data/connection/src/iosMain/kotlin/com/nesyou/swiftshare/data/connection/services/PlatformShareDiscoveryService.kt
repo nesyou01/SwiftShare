@@ -42,6 +42,8 @@ class ShareNetServiceBrowserDelegate(
         moreComing: Boolean
     ) {
         AppLogger.d(tag = "ShareDiscovery") { "Service lost: ${didRemoveDomain}" }
+
+        shareDiscoveryService.removeDevice(didRemoveDomain)
     }
 
     override fun netServiceBrowser(
@@ -50,7 +52,7 @@ class ShareNetServiceBrowserDelegate(
         moreComing: Boolean
     ) {
         AppLogger.d(tag = "ShareDiscovery") { "Service found: ${didFindService.name}" }
-        if (!didFindService.name.contains(NSDConstants.SERVICE_NAME)) return
+        if (!didFindService.name.contains(NSDConstants.SERVICE_NAME_PREFIX)) return
         didFindService.delegate = ServiceResolveDelegate(shareDiscoveryService)
         didFindService.resolveWithTimeout(5.0)
     }
@@ -71,7 +73,7 @@ class ServiceResolveDelegate(
         AppLogger.d(tag = "ShareDiscovery") { "Service resolved: ${sender.name}" }
 
         sender.toDevice()?.let {
-            shareDiscoveryService.addDevice(it)
+            shareDiscoveryService.addDevice(it, sender.name)
         }
     }
 

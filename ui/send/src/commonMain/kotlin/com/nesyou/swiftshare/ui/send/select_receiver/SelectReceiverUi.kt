@@ -59,6 +59,7 @@ import com.nesyou.swiftshare.common.resources.ic_time
 import com.nesyou.swiftshare.common.resources.nearby_devices
 import com.nesyou.swiftshare.common.resources.searching_for_nearby_devices
 import com.nesyou.swiftshare.common.resources.select_receiver
+import com.nesyou.swiftshare.common.resources.unknown
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -406,7 +407,7 @@ private fun NearbyDeviceRow(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = device.name,
+                    text = device.name ?: stringResource(Res.string.unknown),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Medium
@@ -420,7 +421,7 @@ private fun NearbyDeviceRow(
                     Spacer(modifier = Modifier.width(6.dp))
 
                     Text(
-                        text = device.address.toString(),
+                        text = device.address,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

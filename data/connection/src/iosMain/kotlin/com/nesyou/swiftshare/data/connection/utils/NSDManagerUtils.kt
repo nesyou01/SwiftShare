@@ -1,6 +1,7 @@
 package com.nesyou.swiftshare.data.connection.utils
 
 import com.nesyou.swiftshare.common.domain.models.Device
+import com.nesyou.swiftshare.data.connection.models.ShareDeviceInfo
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.allocArray
@@ -22,12 +23,12 @@ import platform.posix.sockaddr_in6
 
 fun NSNetService.toDevice(): Device? {
     val address = resolveAddress() ?: return null
+    val info = ShareDeviceInfo.fromServiceName(name)
 
     return Device(
         address = address,
-        port = port.toInt(),
-        name = name,
-        icon = "test"
+        name = info.name,
+        type = info.type
     )
 }
 
@@ -48,14 +49,21 @@ private fun NSNetService.resolveAddress(): String? {
                         buf.toKString()
                     }
                 }
+
                 AF_INET6 -> {
                     val sa6 = bytes.reinterpret<sockaddr_in6>()
                     memScoped {
                         val buf = allocArray<ByteVar>(INET6_ADDRSTRLEN)
-                        inet_ntop(AF_INET6, sa6.pointed.sin6_addr.ptr, buf, INET6_ADDRSTRLEN.toUInt())
+                        inet_ntop(
+                            AF_INET6,
+                            sa6.pointed.sin6_addr.ptr,
+                            buf,
+                            INET6_ADDRSTRLEN.toUInt()
+                        )
                         buf.toKString()
                     }
                 }
+
                 else -> null
             }
         } ?: continue

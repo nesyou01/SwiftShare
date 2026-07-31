@@ -48,11 +48,11 @@ class PlatformShareDiscoveryService(
             when {
                 info.serviceType != NSDConstants.SERVICE_TYPE -> {}
 
-                info.serviceName.contains(NSDConstants.SERVICE_NAME) -> {
+                info.serviceName.contains(NSDConstants.SERVICE_NAME_PREFIX) -> {
                     nsdManager.resolve(info) { resolvedInfo ->
                         val device = resolvedInfo.toDevice()
                         if (device != null)
-                            addDevice(device)
+                            addDevice(device, info.serviceName)
                     }
                 }
             }
@@ -60,9 +60,8 @@ class PlatformShareDiscoveryService(
 
         override fun onServiceLost(info: NsdServiceInfo) {
             AppLogger.d(tag = "ShareDiscovery") { "Service lost: ${info.serviceName}" }
-            val device = info.toDevice()
-            if (device != null)
-                removeDevice(device.address)
+
+            removeDevice(info.serviceName)
         }
     }
 

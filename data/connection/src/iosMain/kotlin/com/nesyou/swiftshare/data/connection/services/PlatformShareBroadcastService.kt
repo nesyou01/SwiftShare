@@ -1,6 +1,7 @@
 package com.nesyou.swiftshare.data.connection.services
 
 import com.nesyou.swiftshare.data.connection.contants.NSDConstants
+import com.nesyou.swiftshare.data.connection.models.ShareDeviceInfo
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 import platform.Foundation.NSNetService
@@ -16,7 +17,7 @@ class PlatformShareBroadcastService : ShareBroadcastService {
         netService = NSNetService(
             domain = "",
             type = NSDConstants.SERVICE_TYPE,
-            name = NSDConstants.SERVICE_NAME,
+            name = ShareDeviceInfo().toString(),
             port = NSDConstants.SERVICE_PORT
         ).apply {
             setDelegate(this@PlatformShareBroadcastService.delegate)
