@@ -12,4 +12,6 @@ object NSDConstants {
 
     const val SERVICE_PROTOCOL = NsdManager.PROTOCOL_DNS_SD
 
+    const val MULTICAST_LOCK = "SwiftShareLock"
+
 }

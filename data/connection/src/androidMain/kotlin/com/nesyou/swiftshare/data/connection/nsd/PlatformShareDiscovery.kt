@@ -4,8 +4,15 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.net.wifi.WifiManager
+import com.nesyou.swiftshare.common.domain.models.Device
 import com.nesyou.swiftshare.data.connection.contants.NSDConstants
+import com.nesyou.swiftshare.data.connection.utils.resolve
+import com.nesyou.swiftshare.data.connection.utils.toDevice
 import com.nesyou.swiftshare.data.core.utils.AppLogger
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import me.tatarka.inject.annotations.Inject
 
 @Inject
@@ -16,24 +23,13 @@ class PlatformShareDiscovery(
     private val wifiManager = context.applicationContext
         .getSystemService(Context.WIFI_SERVICE) as WifiManager
 
+    private val _devices = MutableStateFlow<List<Device>>(emptyList())
+    override val devices: StateFlow<List<Device>> = _devices.asStateFlow()
 
-    private val multicastLock = wifiManager.createMulticastLock("SwiftShareLock").apply {
-        setReferenceCounted(true)
-    }
-
-
-    private val resolveListener = object : NsdManager.ResolveListener {
-        override fun onResolveFailed(info: NsdServiceInfo, code: Int) {
-            AppLogger.e(tag = "ShareDiscovery") { "Resolve failed: $code" }
+    private val multicastLock = wifiManager
+        .createMulticastLock(NSDConstants.MULTICAST_LOCK).apply {
+            setReferenceCounted(true)
         }
-
-        override fun onServiceResolved(info: NsdServiceInfo) {
-            val host = info.host.hostAddress
-            val port = info.port
-            AppLogger.d(tag = "ShareDiscovery") { "Resolved: $host:$port" }
-
-        }
-    }
 
     private val discoveryListener = object : NsdManager.DiscoveryListener {
         override fun onStartDiscoveryFailed(type: String, code: Int) {
@@ -55,15 +51,20 @@ class PlatformShareDiscovery(
         override fun onServiceFound(info: NsdServiceInfo) {
             AppLogger.d(tag = "ShareDiscovery") { "Service found: ${info.serviceName}" }
 
-
-            val type = info.serviceType.trimEnd('.')
             when {
-                type != "_http._tcp" -> { /* ignore */
-                }
+                info.serviceType != NSDConstants.SERVICE_TYPE -> {}
 
-                info.serviceName.contains("MyFileShare") -> {
-
-//                    nsdManager.resolveService(info, resolveListener)
+                info.serviceName.contains(NSDConstants.SERVICE_NAME) -> {
+                    nsdManager.resolve(info) { resolvedInfo ->
+                        val device = resolvedInfo.toDevice()
+                        if (device != null) {
+                            _devices.update {
+                                it.toMutableList().apply {
+                                    add(device)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

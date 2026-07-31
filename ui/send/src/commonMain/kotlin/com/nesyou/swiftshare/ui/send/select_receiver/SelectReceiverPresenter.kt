@@ -2,6 +2,8 @@ package com.nesyou.swiftshare.ui.send.select_receiver
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nesyou.swiftshare.data.connection.nsd.ShareDiscovery
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
@@ -19,12 +21,14 @@ class SelectReceiverPresenter(
 
     @Composable
     override fun present(): SelectReceiverState {
+        val devices by shareDiscovery.devices.collectAsStateWithLifecycle()
 
         LaunchedEffect(Unit) {
             shareDiscovery.start()
         }
 
         return SelectReceiverState(
+            devices = devices
         ) { event ->
             when (event) {
                 SelectReceiverEvent.PopBackStack -> navigator.pop()

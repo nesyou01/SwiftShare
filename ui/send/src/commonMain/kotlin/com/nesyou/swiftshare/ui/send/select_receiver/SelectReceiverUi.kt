@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
+import com.nesyou.swiftshare.common.domain.models.Device
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.connect
 import com.nesyou.swiftshare.common.resources.current
@@ -112,7 +113,7 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
 
             item { NearbyDevicesHeader() }
 
-            items(sampleDevices) { device ->
+            items(state.devices) { device ->
                 NearbyDeviceRow(
                     device = device,
                     onConnect = { }
@@ -171,17 +172,6 @@ enum class SignalStrength(val label: String, val bars: Int) {
     MEDIUM("Medium signal", 2),
     WEAK("Weak signal", 1),
 }
-
-data class NearbyDevice(
-    val name: String,
-    val signal: SignalStrength,
-)
-
-private val sampleDevices = listOf(
-    NearbyDevice("MacBook Pro", SignalStrength.STRONG),
-    NearbyDevice("Sarah's iPhone", SignalStrength.MEDIUM),
-    NearbyDevice("Office-Workstation", SignalStrength.WEAK),
-)
 
 
 private data class RadarBlip(val x: Float, val y: Float, val highlighted: Boolean = false)
@@ -387,7 +377,10 @@ private fun NearbyDevicesHeader() {
 }
 
 @Composable
-private fun NearbyDeviceRow(device: NearbyDevice, onConnect: () -> Unit) {
+private fun NearbyDeviceRow(
+    device: Device,
+    onConnect: () -> Unit
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -422,10 +415,12 @@ private fun NearbyDeviceRow(device: NearbyDevice, onConnect: () -> Unit) {
                 Spacer(Modifier.height(2.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SignalBars(bars = device.signal.bars)
+                    SignalBars(bars = 2)
+
                     Spacer(modifier = Modifier.width(6.dp))
+
                     Text(
-                        text = device.signal.label,
+                        text = device.address.toString(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
