@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.data.connection.nsd
+package com.nesyou.swiftshare.data.connection.services
 
 interface ShareBroadcastService {
 

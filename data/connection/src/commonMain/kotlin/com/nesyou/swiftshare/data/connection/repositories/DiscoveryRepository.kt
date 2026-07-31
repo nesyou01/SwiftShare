@@ -1,11 +1,11 @@
 package com.nesyou.swiftshare.data.connection.repositories
 
 import com.nesyou.swiftshare.common.domain.models.Device
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
 interface DiscoveryRepository {
 
-    val devices: StateFlow<List<Device>>
+    fun connectedDevices(): Flow<List<Device>>
 
 
     fun startDiscovery()

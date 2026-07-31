@@ -26,7 +26,6 @@ fun NsdManager.resolve(
                 }
 
                 override fun onServiceLost() {
-                    AppLogger.d(tag = "ShareDiscovery") { "Service Lost" }
                 }
 
                 override fun onServiceUpdated(serviceInfo: NsdServiceInfo) {

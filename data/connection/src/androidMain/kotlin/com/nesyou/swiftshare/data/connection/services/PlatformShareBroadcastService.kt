@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.data.connection.nsd
+package com.nesyou.swiftshare.data.connection.services
 
 import android.content.Context
 import android.net.nsd.NsdManager
@@ -8,7 +8,7 @@ import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
 @Inject
-class PlatformShareBroadcast(context: Context) : ShareBroadcastService {
+class PlatformShareBroadcastService(context: Context) : ShareBroadcastService {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
 
     private val registrationListener = object : NsdManager.RegistrationListener {

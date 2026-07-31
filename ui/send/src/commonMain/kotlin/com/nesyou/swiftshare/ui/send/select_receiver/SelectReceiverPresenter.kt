@@ -3,6 +3,7 @@ package com.nesyou.swiftshare.ui.send.select_receiver
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
@@ -21,7 +22,8 @@ class SelectReceiverPresenter(
 
     @Composable
     override fun present(): SelectReceiverState {
-        val devices by discoveryRepository.devices.collectAsStateWithLifecycle()
+        val devices by remember(discoveryRepository::connectedDevices)
+            .collectAsStateWithLifecycle(emptyList())
 
         DisposableEffect(Unit) {
             discoveryRepository.startDiscovery()

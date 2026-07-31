@@ -1,7 +1,7 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
-import com.nesyou.swiftshare.data.connection.nsd.ShareBroadcastService
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
+import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
 import me.tatarka.inject.annotations.Inject
 
 @Inject

@@ -1,9 +1,9 @@
 package com.nesyou.swiftshare.data.connection.di
 
-import com.nesyou.swiftshare.data.connection.nsd.PlatformShareBroadcast
-import com.nesyou.swiftshare.data.connection.nsd.PlatformShareDiscoveryService
-import com.nesyou.swiftshare.data.connection.nsd.ShareBroadcastService
-import com.nesyou.swiftshare.data.connection.nsd.ShareDiscoveryService
+import com.nesyou.swiftshare.data.connection.services.PlatformShareBroadcastService
+import com.nesyou.swiftshare.data.connection.services.PlatformShareDiscoveryService
+import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
+import com.nesyou.swiftshare.data.connection.services.ShareDiscoveryService
 import com.nesyou.swiftshare.data.core.scopes.Singleton
 import me.tatarka.inject.annotations.Provides
 
@@ -11,7 +11,7 @@ actual interface PlatformDataConnectionComponent {
 
     @Provides
     @Singleton
-    fun provideShareBroadcast(impl: PlatformShareBroadcast): ShareBroadcastService = impl
+    fun provideShareBroadcast(impl: PlatformShareBroadcastService): ShareBroadcastService = impl
 
     @Provides
     @Singleton
