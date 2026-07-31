@@ -1,11 +1,11 @@
 package com.nesyou.swiftshare
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import com.nesyou.swiftshare.di.AndroidActivityUiComponent
 import com.nesyou.swiftshare.di.AndroidApplicationComponent
 import com.nesyou.swiftshare.di.create
@@ -18,7 +18,10 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
 
         super.onCreate(savedInstanceState)
 
@@ -26,9 +29,4 @@ class MainActivity : ComponentActivity() {
             component.appContent()
         }
     }
-}
-
-@Preview
-@Composable
-fun AppAndroidPreview() {
 }
