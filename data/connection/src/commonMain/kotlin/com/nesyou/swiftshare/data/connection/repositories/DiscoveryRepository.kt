@@ -1,13 +1,15 @@
-package com.nesyou.swiftshare.data.connection.nsd
+package com.nesyou.swiftshare.data.connection.repositories
 
 import com.nesyou.swiftshare.common.domain.models.Device
 import kotlinx.coroutines.flow.StateFlow
 
-interface ShareDiscovery {
+interface DiscoveryRepository {
 
     val devices: StateFlow<List<Device>>
 
-    fun start()
 
-    fun stop()
+    fun startDiscovery()
+    fun stopDiscovery()
+
+
 }

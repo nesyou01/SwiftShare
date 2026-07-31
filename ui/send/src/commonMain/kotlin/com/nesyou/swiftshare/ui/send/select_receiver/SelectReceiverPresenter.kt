@@ -1,10 +1,10 @@
 package com.nesyou.swiftshare.ui.send.select_receiver
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nesyou.swiftshare.data.connection.nsd.ShareDiscovery
+import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -16,15 +16,17 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class SelectReceiverPresenter(
     @Assisted private val navigator: Navigator,
-    private val shareDiscovery: ShareDiscovery
+    private val discoveryRepository: DiscoveryRepository
 ) : Presenter<SelectReceiverState> {
 
     @Composable
     override fun present(): SelectReceiverState {
-        val devices by shareDiscovery.devices.collectAsStateWithLifecycle()
+        val devices by discoveryRepository.devices.collectAsStateWithLifecycle()
 
-        LaunchedEffect(Unit) {
-            shareDiscovery.start()
+        DisposableEffect(Unit) {
+            discoveryRepository.startDiscovery()
+
+            onDispose { discoveryRepository.stopDiscovery() }
         }
 
         return SelectReceiverState(

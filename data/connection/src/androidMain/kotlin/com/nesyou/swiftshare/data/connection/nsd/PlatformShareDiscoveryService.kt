@@ -16,9 +16,9 @@ import kotlinx.coroutines.flow.update
 import me.tatarka.inject.annotations.Inject
 
 @Inject
-class PlatformShareDiscovery(
+class PlatformShareDiscoveryService(
     context: Context
-) : ShareDiscovery {
+) : ShareDiscoveryService {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
     private val wifiManager = context.applicationContext
         .getSystemService(Context.WIFI_SERVICE) as WifiManager

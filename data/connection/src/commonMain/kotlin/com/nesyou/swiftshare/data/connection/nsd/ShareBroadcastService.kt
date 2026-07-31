@@ -1,6 +1,6 @@
 package com.nesyou.swiftshare.data.connection.nsd
 
-interface ShareBroadcast {
+interface ShareBroadcastService {
 
     fun start()
 

@@ -8,7 +8,7 @@ import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
 @Inject
-class PlatformShareBroadcast(context: Context) : ShareBroadcast {
+class PlatformShareBroadcast(context: Context) : ShareBroadcastService {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
 
     private val registrationListener = object : NsdManager.RegistrationListener {

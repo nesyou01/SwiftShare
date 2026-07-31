@@ -1,4 +1,22 @@
 package com.nesyou.swiftshare.data.connection.di
 
+import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
+import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
+import com.nesyou.swiftshare.data.connection.repositories.impl.BroadcastRepositoryImpl
+import com.nesyou.swiftshare.data.connection.repositories.impl.DiscoveryRepositoryImpl
+import com.nesyou.swiftshare.data.core.scopes.Singleton
+import me.tatarka.inject.annotations.Provides
+
 interface DataConnectionComponent : PlatformDataConnectionComponent {
+
+
+    @Provides
+    @Singleton
+    fun provideDiscoveryRepository(impl: DiscoveryRepositoryImpl): DiscoveryRepository = impl
+
+
+    @Provides
+    @Singleton
+    fun provideBroadcastRepository(impl: BroadcastRepositoryImpl): BroadcastRepository = impl
+
 }
