@@ -14,6 +14,8 @@ kotlin {
                 api(projects.common.domain)
 
                 api(projects.data.core)
+
+                implementation(libs.bundles.ktor.server)
             }
         }
     }

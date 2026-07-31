@@ -22,7 +22,7 @@ room = "2.8.4"
 sqlite = "2.7.0"
 paging = "3.5.0"
 coil = "3.5.0"
-
+ktorServer = "3.5.2"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -87,6 +87,10 @@ paging-common = { module = "androidx.paging:paging-common", version.ref = "pagin
 paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
 
 
+ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktorServer" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktorServer" }
+ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktorServer" }
+
 kotlinx-collections = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1"
 
 filekit = "io.github.vinceglb:filekit-core:0.14.2"
@@ -102,3 +106,10 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 androidx-room = { id = "androidx.room", version.ref = "room" }
+
+[bundles]
+ktor-server = [
+    "ktor-server-core",
+    "ktor-server-cio",
+    "ktor-server-content-negotiation"
+]
