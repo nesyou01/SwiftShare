@@ -1,5 +1,6 @@
 package com.nesyou.swiftshare.ui.send.select_receiver
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,9 +16,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -29,7 +31,9 @@ import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.ensure_bluetooth_and_wifi_enabled
+import com.nesyou.swiftshare.common.resources.ic_scan_qr_code
 import com.nesyou.swiftshare.common.resources.nearby_devices
+import com.nesyou.swiftshare.common.resources.scan_qr_code
 import com.nesyou.swiftshare.common.resources.scanning
 import com.nesyou.swiftshare.common.resources.searching_for_nearby_devices
 import com.nesyou.swiftshare.common.resources.select_receiver
@@ -42,6 +46,7 @@ import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
 import me.tatarka.inject.annotations.Inject
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Inject
@@ -68,7 +73,8 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
         modifier = modifier,
         topBar = {
             SelectReceiverTopBar(
-                onBackClicked = { eventSink(SelectReceiverEvent.PopBackStack) }
+                onBackClicked = { eventSink(SelectReceiverEvent.PopBackStack) },
+                onScanQRClicked = { eventSink(SelectReceiverEvent.ScanQRCode) }
             )
         }
     ) { padding ->
@@ -96,7 +102,7 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
             items(state.devices) { device ->
                 NearbyDeviceRow(
                     device = device,
-                    onConnect = { }
+                    onSend = { }
                 )
             }
         }
@@ -106,7 +112,8 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
 @Composable
 private fun SelectReceiverTopBar(
     modifier: Modifier = Modifier,
-    onBackClicked: () -> Unit
+    onBackClicked: () -> Unit,
+    onScanQRClicked: () -> Unit,
 ) {
     TopAppBar(
         navigationIcon = {
@@ -115,7 +122,16 @@ private fun SelectReceiverTopBar(
         title = {
             Text(stringResource(Res.string.select_receiver))
         },
-        modifier = modifier
+        modifier = modifier,
+        actions = {
+            IconButton(onClick = onScanQRClicked) {
+                Icon(
+                    painter = painterResource(Res.drawable.ic_scan_qr_code),
+                    contentDescription = stringResource(Res.string.scan_qr_code),
+                    modifier = Modifier.size(30.dp)
+                )
+            }
+        }
     )
 }
 
@@ -170,16 +186,17 @@ private fun NearbyDevicesHeader() {
         )
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(6.dp),
-            ) {}
+            Spacer(
+                modifier = Modifier.size(6.dp)
+                    .background(MaterialTheme.colorScheme.onPrimaryContainer, CircleShape),
+            )
+
             Spacer(modifier = Modifier.width(6.dp))
+
             Text(
                 text = stringResource(Res.string.scanning),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
     }

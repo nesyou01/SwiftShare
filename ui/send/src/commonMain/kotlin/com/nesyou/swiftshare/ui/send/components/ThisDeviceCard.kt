@@ -16,18 +16,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.current
+import com.nesyou.swiftshare.common.resources.device_name_this_device
 import com.nesyou.swiftshare.common.resources.ic_devices
+import com.nesyou.swiftshare.data.core.utils.deviceName
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
 internal fun ThisDeviceCard() {
+    val deviceName = remember(::deviceName)
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium
@@ -57,7 +62,7 @@ internal fun ThisDeviceCard() {
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Nexus-Alpha (This Device)",
+                    text = stringResource(Res.string.device_name_this_device, deviceName),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )

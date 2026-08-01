@@ -19,22 +19,27 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nesyou.swiftshare.common.domain.models.Device
+import com.nesyou.swiftshare.common.domain.models.DeviceType
 import com.nesyou.swiftshare.common.resources.Res
-import com.nesyou.swiftshare.common.resources.connect
-import com.nesyou.swiftshare.common.resources.ic_time
+import com.nesyou.swiftshare.common.resources.ic_devices
+import com.nesyou.swiftshare.common.resources.ic_phone
+import com.nesyou.swiftshare.common.resources.ic_phone2
+import com.nesyou.swiftshare.common.resources.send
 import com.nesyou.swiftshare.common.resources.unknown
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun NearbyDeviceRow(
     device: Device,
-    onConnect: () -> Unit
+    onSend: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -48,7 +53,7 @@ internal fun NearbyDeviceRow(
             Spacer(Modifier.width(9.dp))
 
             Icon(
-                painter = painterResource(Res.drawable.ic_time),
+                painter = painterResource(device.type.icon()),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
@@ -85,7 +90,7 @@ internal fun NearbyDeviceRow(
             Spacer(Modifier.width(12.dp))
 
             Button(
-                onClick = onConnect,
+                onClick = onSend,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceDim,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -93,7 +98,7 @@ internal fun NearbyDeviceRow(
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
             ) {
                 Text(
-                    text = stringResource(Res.string.connect),
+                    text = stringResource(Res.string.send),
                     fontWeight = FontWeight.Medium,
                 )
             }
@@ -101,6 +106,14 @@ internal fun NearbyDeviceRow(
     }
 }
 
+
+@Stable
+private fun DeviceType?.icon(): DrawableResource =
+    when (this) {
+        DeviceType.ANDROID -> Res.drawable.ic_phone
+        DeviceType.IOS -> Res.drawable.ic_phone2
+        else -> Res.drawable.ic_devices
+    }
 
 @Composable
 private fun SignalBars(bars: Int) {

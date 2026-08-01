@@ -36,6 +36,7 @@ class SelectReceiverPresenter(
         ) { event ->
             when (event) {
                 SelectReceiverEvent.PopBackStack -> navigator.pop()
+                SelectReceiverEvent.ScanQRCode -> TODO()
             }
         }
     }

@@ -26,6 +26,7 @@
     <string name="all">All</string>
     <string name="nearby_devices">Nearby Devices</string>
     <string name="current">Current</string>
+    <string name="device_name_this_device">%1$s (This Device)</string>
     <string name="searching_for_nearby_devices">Searching for nearby devices...</string>
     <string name="ensure_bluetooth_and_wifi_enabled">Ensure Bluetooth and Wi-Fi are enabled on both devices.</string>
     <string name="photos">Photos</string>

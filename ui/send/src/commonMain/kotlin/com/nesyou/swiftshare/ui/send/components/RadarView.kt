@@ -51,7 +51,8 @@ internal fun RadarView(
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(
-                durationMillis = 1900, easing = LinearOutSlowInEasing
+                durationMillis = 1900,
+                easing = LinearOutSlowInEasing
             ),
             repeatMode = RepeatMode.Restart,
         ),

@@ -3,7 +3,6 @@ package com.nesyou.swiftshare.ui.receive.pair
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
-import com.nesyou.swiftshare.data.connection.server.Server
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -15,8 +14,7 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class PairPresenter(
     @Assisted private val navigator: Navigator,
-    private val broadcastRepository: BroadcastRepository,
-    private val server: Server
+    private val broadcastRepository: BroadcastRepository
 ) : Presenter<PairState> {
 
     @Composable
@@ -27,7 +25,6 @@ class PairPresenter(
 
             onDispose { broadcastRepository.stopBroadcast() }
         }
-
 
         return PairState(
         ) { event ->
