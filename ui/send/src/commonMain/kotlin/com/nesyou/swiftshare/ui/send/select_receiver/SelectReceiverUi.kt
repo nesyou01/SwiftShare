@@ -32,7 +32,7 @@ import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.ensure_bluetooth_and_wifi_enabled
 import com.nesyou.swiftshare.common.resources.ic_scan_qr_code
-import com.nesyou.swiftshare.common.resources.nearby_devices
+import com.nesyou.swiftshare.common.resources.nearby_devices_count
 import com.nesyou.swiftshare.common.resources.scan_qr_code
 import com.nesyou.swiftshare.common.resources.scanning
 import com.nesyou.swiftshare.common.resources.searching_for_nearby_devices
@@ -68,6 +68,7 @@ class SelectReceiverUiFactory : Ui.Factory {
 @Composable
 fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) {
     val eventSink = state.eventSink
+    val devicesCount = state.devices.size
 
     Scaffold(
         modifier = modifier,
@@ -87,7 +88,7 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
         ) {
             item {
                 RadarView(
-                    totalDevices = state.devices.size
+                    totalDevices = devicesCount
                 )
             }
 
@@ -95,9 +96,15 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
                 SearchingForOthersText()
             }
 
-            item { ThisDeviceCard() }
+            item {
+                ThisDeviceCard()
+            }
 
-            item { NearbyDevicesHeader() }
+            item {
+                NearbyDevicesHeader(
+                    devicesCount = devicesCount
+                )
+            }
 
             items(state.devices) { device ->
                 NearbyDeviceRow(
@@ -171,7 +178,7 @@ enum class SignalStrength(val label: String, val bars: Int) {
 
 
 @Composable
-private fun NearbyDevicesHeader() {
+private fun NearbyDevicesHeader(devicesCount: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -180,7 +187,7 @@ private fun NearbyDevicesHeader() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = stringResource(Res.string.nearby_devices),
+            text = stringResource(Res.string.nearby_devices_count, devicesCount),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )

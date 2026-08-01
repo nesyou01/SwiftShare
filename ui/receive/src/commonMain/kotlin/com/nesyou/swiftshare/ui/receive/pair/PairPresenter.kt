@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.ui.navigation.PairScreen
+import com.slack.circuit.overlay.LocalOverlayHost
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
@@ -19,12 +20,14 @@ class PairPresenter(
 
     @Composable
     override fun present(): PairState {
+        val overlayHost = LocalOverlayHost.current
 
         DisposableEffect(Unit) {
             broadcastRepository.startBroadcast()
 
             onDispose { broadcastRepository.stopBroadcast() }
         }
+
 
         return PairState(
         ) { event ->

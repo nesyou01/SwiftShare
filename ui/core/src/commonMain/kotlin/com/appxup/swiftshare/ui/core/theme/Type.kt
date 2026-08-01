@@ -30,6 +30,9 @@ val Typography: Typography
             fontFamily = MontserratFontFamily
         ).run {
             copy(
+                bodySmall = bodySmall.copy(
+                    fontSize = 13.sp
+                ),
                 labelMedium = labelMedium.copy(
                     fontSize = 13.0.sp
                 ),
@@ -49,7 +52,7 @@ val Typography: Typography
                 ),
                 labelLarge = labelLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp
+                    fontSize = 18.sp
                 )
             )
         }

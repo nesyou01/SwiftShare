@@ -24,7 +24,10 @@
     <string name="connect">Connect</string>
     <string name="active_transfer">Active Transfer</string>
     <string name="all">All</string>
-    <string name="nearby_devices">Nearby Devices</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+    <string name="encrypted_connection">Encrypted P2P Connection</string>
+    <string name="nearby_devices_count">Nearby Devices (%1$d)</string>
     <string name="current">Current</string>
     <string name="device_name_this_device">%1$s (This Device)</string>
     <string name="searching_for_nearby_devices">Searching for nearby devices...</string>
