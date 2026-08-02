@@ -5,6 +5,8 @@ import com.nesyou.swiftshare.data.connection.contants.ServerConstants
 
 interface Server {
 
+    suspend fun getServerPort(): Int
+
     suspend fun start(port: Int = ServerConstants.PORT)
 
     suspend fun stop()

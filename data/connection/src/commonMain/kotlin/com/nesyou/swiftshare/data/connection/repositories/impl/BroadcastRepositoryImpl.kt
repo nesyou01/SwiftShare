@@ -1,15 +1,25 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
+import com.nesyou.swiftshare.data.connection.server.Server
 import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
+import com.nesyou.swiftshare.data.core.utils.AppLogger
 import me.tatarka.inject.annotations.Inject
 
 @Inject
 class BroadcastRepositoryImpl(
-    private val shareBroadcastService: ShareBroadcastService
+    private val shareBroadcastService: ShareBroadcastService,
+    private val server: Server
 ) : BroadcastRepository {
 
-    override fun startBroadcast() = shareBroadcastService.start()
+    override suspend fun startBroadcast() {
+        server.start()
+        val port = server.getServerPort()
+
+        AppLogger.i(tag = "BroadcastRepository") { "Start Broadcast and server at port: $port" }
+
+        shareBroadcastService.start(port)
+    }
 
     override fun stopBroadcast() = shareBroadcastService.stop()
 

@@ -9,6 +9,7 @@ import io.ktor.server.cio.CIOApplicationEngine
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -24,23 +25,34 @@ class LocalServerImpl(
     private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? =
         null
 
+    val ss = CoroutineExceptionHandler { context, throwable ->
+        println("LocalServer ${throwable}")
+    }
 
-    override suspend fun start(port: Int) = withContext(appDispatchers.io) {
-        lock.withLock {
-            if (server != null)
-                return@withLock
 
-            AppLogger.i(tag = "LocalServer") { "Attempt to start server" }
-            try {
-                server = embeddedServer(CIO, port = port) {
-                    routing(configuration.localServerRouting)
-                }.startSuspend()
+    override suspend fun start(port: Int) {
+        if (server != null)
+            return
 
-                AppLogger.i(tag = "LocalServer") { "server started at port: $port" }
-            } catch (e: Exception) {
-                AppLogger.e(tag = "LocalServer", throwable = e)
-            }
+        AppLogger.i(tag = "LocalServer") { "Attempt to start server" }
+        try {
+            server = embeddedServer(
+                factory = CIO,
+                port = port,
+            ) {
+                routing(configuration.localServerRouting)
+            }.startSuspend()
+        } catch (e: Exception) {
+            AppLogger.e(tag = "LocalServer", throwable = e)
         }
+    }
+
+    override suspend fun getServerPort(): Int {
+        val server = requireNotNull(server) { "Start server first" }
+
+        val connectors = server.engine.resolvedConnectors()
+
+        return connectors.first().port
     }
 
 

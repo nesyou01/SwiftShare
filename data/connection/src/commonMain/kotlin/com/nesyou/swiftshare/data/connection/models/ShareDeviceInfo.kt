@@ -7,13 +7,15 @@ import com.nesyou.swiftshare.data.core.utils.deviceName
 import kotlin.uuid.Uuid
 
 data class ShareDeviceInfo(
+    val port: Int?,
     val name: String? = deviceName(),
     val type: DeviceType? = currentDeviceType()
 ) {
 
     override fun toString(): String =
         ("${NSDConstants.SERVICE_NAME_PREFIX}${NSDConstants.SERVICE_NAME_DELIMITER}" +
-                "${name}${NSDConstants.SERVICE_NAME_DELIMITER}${type?.value}" +
+                "${name?.take(35)}${NSDConstants.SERVICE_NAME_DELIMITER}${type?.value}" +
+                "${NSDConstants.SERVICE_NAME_DELIMITER}${port}" +
                 "${NSDConstants.SERVICE_NAME_DELIMITER}${Uuid.random()}").take(63)
 
 
@@ -23,7 +25,9 @@ data class ShareDeviceInfo(
 
             return ShareDeviceInfo(
                 name = list.getOrNull(1),
-                type = list.getOrNull(2)?.let { DeviceType.from(it.toIntOrNull() ?: Int.MAX_VALUE) }
+                type = list.getOrNull(2)
+                    ?.let { DeviceType.from(it.toIntOrNull() ?: Int.MAX_VALUE) },
+                port = list.getOrNull(3)?.toIntOrNull(),
             )
         }
     }

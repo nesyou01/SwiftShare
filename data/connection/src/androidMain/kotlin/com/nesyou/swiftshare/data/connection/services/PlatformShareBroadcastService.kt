@@ -30,12 +30,13 @@ class PlatformShareBroadcastService(context: Context) : ShareBroadcastService {
         }
     }
 
-    override fun start() {
+    override fun start(serverPort: Int) {
         val serviceInfo = NsdServiceInfo().apply {
-            serviceName = ShareDeviceInfo().toString()
+            serviceName = ShareDeviceInfo(serverPort).toString()
             serviceType = NSDConstants.SERVICE_TYPE
             port = NSDConstants.SERVICE_PORT
         }
+
         nsdManager.registerService(
             serviceInfo,
             NsdManager.PROTOCOL_DNS_SD,

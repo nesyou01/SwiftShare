@@ -13,11 +13,11 @@ class PlatformShareBroadcastService : ShareBroadcastService {
     private var netService: NSNetService? = null
     private val delegate = ShareNetServiceDelegate()
 
-    override fun start() {
+    override fun start(serverPort: Int) {
         netService = NSNetService(
             domain = "",
             type = NSDConstants.SERVICE_TYPE,
-            name = ShareDeviceInfo().toString(),
+            name = ShareDeviceInfo(serverPort).toString(),
             port = NSDConstants.SERVICE_PORT
         ).apply {
             setDelegate(this@PlatformShareBroadcastService.delegate)

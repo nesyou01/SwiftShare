@@ -3,7 +3,7 @@ package com.nesyou.swiftshare.data.connection.repositories
 interface BroadcastRepository {
 
 
-    fun startBroadcast()
+    suspend fun startBroadcast()
     fun stopBroadcast()
 
 

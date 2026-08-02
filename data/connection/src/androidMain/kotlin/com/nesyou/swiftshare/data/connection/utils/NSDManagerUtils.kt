@@ -82,6 +82,7 @@ fun NsdServiceInfo?.toDevice(): Device? {
     return Device(
         address = address ?: return null,
         name = info.name,
-        type = info.type
+        type = info.type,
+        port = info.port ?: 80 // TODO handle null
     )
 }
