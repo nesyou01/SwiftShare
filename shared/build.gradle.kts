@@ -17,6 +17,8 @@ kotlin {
         androidMain {
             dependencies {
                 implementation(libs.coil.video)
+
+                implementation(libs.ktor.client.okhttp)
             }
         }
         
@@ -30,9 +32,17 @@ kotlin {
 
                 implementation(libs.coil.network)
 
+                implementation(libs.bundles.ktor)
+
                 implementation(libs.androidx.room.runtime)
                 implementation(libs.androidx.room.paging)
                 implementation(libs.androidx.sqlite.bundled)
+            }
+        }
+
+        iosMain {
+            dependencies {
+                implementation(libs.ktor.client.darwin)
             }
         }
     }
