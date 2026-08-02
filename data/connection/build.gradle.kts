@@ -1,6 +1,8 @@
 plugins {
     id("com.nesyou.kmp")
     id("com.nesyou.kmp.library")
+
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -16,6 +18,7 @@ kotlin {
                 api(projects.data.core)
 
                 implementation(libs.bundles.ktor.server)
+                implementation(libs.kotlinx.serialization)
             }
         }
     }

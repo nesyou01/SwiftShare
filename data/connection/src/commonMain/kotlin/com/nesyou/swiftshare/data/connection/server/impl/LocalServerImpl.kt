@@ -4,10 +4,13 @@ import com.nesyou.swiftshare.data.connection.server.LocalServerConfiguration
 import com.nesyou.swiftshare.data.connection.server.Server
 import com.nesyou.swiftshare.data.core.AppDispatchers
 import com.nesyou.swiftshare.data.core.utils.AppLogger
+import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.install
 import io.ktor.server.cio.CIO
 import io.ktor.server.cio.CIOApplicationEngine
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
+import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.routing.routing
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.sync.Mutex
@@ -40,6 +43,10 @@ class LocalServerImpl(
                 factory = CIO,
                 port = port,
             ) {
+                install(ContentNegotiation) {
+                    json()
+                }
+
                 routing(configuration.localServerRouting)
             }.startSuspend()
         } catch (e: Exception) {

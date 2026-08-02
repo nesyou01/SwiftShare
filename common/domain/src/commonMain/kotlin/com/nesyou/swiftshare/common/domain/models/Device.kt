@@ -4,5 +4,5 @@ data class Device(
     val address: String,
     val name: String?,
     val type: DeviceType?,
-    val port: Int
+    val port: Int?
 )
