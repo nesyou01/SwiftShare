@@ -28,7 +28,8 @@ fun NSNetService.toDevice(): Device? {
     return Device(
         address = address,
         name = info.name,
-        type = info.type
+        type = info.type,
+        port = info.port
     )
 }
 
