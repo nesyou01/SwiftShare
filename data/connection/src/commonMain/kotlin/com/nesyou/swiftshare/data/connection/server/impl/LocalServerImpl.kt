@@ -9,7 +9,6 @@ import com.nesyou.swiftshare.data.core.utils.AppLogger
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.install
 import io.ktor.server.engine.EmbeddedServer
-import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.routing.routing
@@ -38,10 +37,6 @@ class LocalServerImpl(
             server = embeddedServer(
                 factory = EngineFactory,
                 configure = {
-                    connector {
-                        this.port = port
-                    }
-
                     configuration.envConfig(this)
                 }
             ) {
