@@ -9,8 +9,10 @@ import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
+import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
+import kotlinx.coroutines.launch
 import me.tatarka.inject.annotations.Assisted
 import me.tatarka.inject.annotations.Inject
 
@@ -22,6 +24,7 @@ class SelectReceiverPresenter(
 
     @Composable
     override fun present(): SelectReceiverState {
+        val scope = rememberStableCoroutineScope()
         val devices by remember(discoveryRepository::connectedDevices)
             .collectAsStateWithLifecycle(emptyList())
 
@@ -37,6 +40,9 @@ class SelectReceiverPresenter(
             when (event) {
                 SelectReceiverEvent.PopBackStack -> navigator.pop()
                 SelectReceiverEvent.ScanQRCode -> TODO()
+                is SelectReceiverEvent.Send -> scope.launch {
+                    discoveryRepository.sendRequest(event.to)
+                }
             }
         }
     }

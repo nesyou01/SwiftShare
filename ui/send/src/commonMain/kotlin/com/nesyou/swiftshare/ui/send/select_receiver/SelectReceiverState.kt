@@ -16,6 +16,9 @@ data class SelectReceiverState(
 sealed interface SelectReceiverEvent : CircuitUiEvent {
 
     data object PopBackStack : SelectReceiverEvent
+
     data object ScanQRCode : SelectReceiverEvent
+
+    data class Send(val to: Device) : SelectReceiverEvent
 
 }

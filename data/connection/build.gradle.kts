@@ -11,14 +11,29 @@ kotlin {
     }
 
     sourceSets {
+        androidMain {
+            dependencies {
+                implementation(libs.ktor.server.netty)
+                implementation(libs.ktor.server.tls)
+            }
+        }
+
         commonMain {
             dependencies {
                 api(projects.common.domain)
 
                 api(projects.data.core)
 
+                implementation(libs.ktor.client.core)
+
                 implementation(libs.bundles.ktor.server)
                 implementation(libs.kotlinx.serialization)
+            }
+        }
+
+        iosMain {
+            dependencies{
+                implementation(libs.ktor.server.cio)
             }
         }
     }

@@ -11,5 +11,7 @@ interface DiscoveryRepository {
     fun startDiscovery()
     fun stopDiscovery()
 
+    suspend fun sendRequest(device: Device)
+
 
 }

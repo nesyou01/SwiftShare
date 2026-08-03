@@ -33,7 +33,11 @@ interface SharedAppComponent
 
     @Provides
     @Singleton
-    fun providesHttpClient(json: Json): HttpClient =
+    fun provideJson(): Json = Json { ignoreUnknownKeys = true }
+
+    @Provides
+    @Singleton
+    fun provideHttpClient(json: Json): HttpClient =
         HttpClient(NetworkEngineFactory) {
             defaultRequest {
                 contentType(ContentType.Application.Json)

@@ -1,15 +1,22 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
 import com.nesyou.swiftshare.common.domain.models.Device
+import com.nesyou.swiftshare.data.connection.models.RequestSendData
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.data.connection.services.ShareDiscoveryService
+import com.nesyou.swiftshare.data.core.utils.currentDeviceType
+import com.nesyou.swiftshare.data.core.utils.deviceName
+import io.ktor.client.HttpClient
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import me.tatarka.inject.annotations.Inject
 
 @Inject
 class DiscoveryRepositoryImpl(
-    private val shareDiscoveryService: ShareDiscoveryService
+    private val shareDiscoveryService: ShareDiscoveryService,
+    private val httpClient: HttpClient
 ) : DiscoveryRepository {
 
     override fun connectedDevices(): Flow<List<Device>> =
@@ -18,5 +25,17 @@ class DiscoveryRepositoryImpl(
     override fun startDiscovery() = shareDiscoveryService.start()
 
     override fun stopDiscovery() = shareDiscoveryService.stop()
+
+    override suspend fun sendRequest(device: Device) {
+        val request = RequestSendData(
+            deviceName = deviceName(),
+            deviceType = currentDeviceType().value,
+            fileName = "name hh"
+        )
+
+        httpClient.post(device.host) {
+            setBody(request)
+        }
+    }
 
 }

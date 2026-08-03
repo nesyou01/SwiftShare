@@ -32,6 +32,9 @@ kotlin {
 
                 implementation(libs.coil.network)
 
+                api(libs.ktor.client.core)
+                api(libs.kotlinx.serialization)
+
                 implementation(libs.bundles.ktor)
 
                 implementation(libs.androidx.room.runtime)

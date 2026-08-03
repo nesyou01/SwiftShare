@@ -109,7 +109,7 @@ fun SelectReceiverUi(state: SelectReceiverState, modifier: Modifier = Modifier) 
             items(state.devices) { device ->
                 NearbyDeviceRow(
                     device = device,
-                    onSend = { }
+                    onSend = { eventSink(SelectReceiverEvent.Send(device)) }
                 )
             }
         }

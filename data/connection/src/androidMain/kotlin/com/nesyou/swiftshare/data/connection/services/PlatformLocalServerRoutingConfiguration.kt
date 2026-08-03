@@ -1,0 +1,39 @@
+package com.nesyou.swiftshare.data.connection.services
+
+import android.content.Context
+import com.nesyou.swiftshare.data.connection.server.LocalServerRoutingConfiguration
+import io.ktor.network.tls.certificates.buildKeyStore
+import io.ktor.network.tls.certificates.saveToFile
+import io.ktor.server.engine.ApplicationEngine
+import io.ktor.server.engine.sslConnector
+import me.tatarka.inject.annotations.Inject
+import java.io.File
+
+@Inject
+class PlatformLocalServerRoutingConfiguration(
+    private val context: Context
+) : LocalServerRoutingConfiguration {
+
+    override fun envConfig(conf: ApplicationEngine.Configuration) {
+        val keyStoreFile = File(context.filesDir, "keystore.jks")
+
+        val keyStore = buildKeyStore {
+            certificate("sampleAlias") {
+                password = "foobar"
+                domains = listOf("127.0.0.1", "localhost")
+            }
+        }
+
+        keyStore.saveToFile(keyStoreFile, "123456")
+
+        conf.sslConnector(
+            keyStore = keyStore,
+            keyAlias = "sampleAlias",
+            keyStorePassword = { "123456".toCharArray() },
+            privateKeyPassword = { "foobar".toCharArray() }
+        ) {
+            port = 0
+            keyStorePath = keyStoreFile
+        }
+    }
+}

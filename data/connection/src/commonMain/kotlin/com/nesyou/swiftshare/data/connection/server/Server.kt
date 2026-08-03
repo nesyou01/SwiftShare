@@ -1,7 +1,9 @@
 package com.nesyou.swiftshare.data.connection.server
 
 import com.nesyou.swiftshare.data.connection.contants.ServerConstants
+import io.ktor.server.engine.ApplicationEngineFactory
 
+expect val EngineFactory : ApplicationEngineFactory<*, *>
 
 interface Server {
 

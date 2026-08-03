@@ -5,4 +5,8 @@ data class Device(
     val name: String?,
     val type: DeviceType?,
     val port: Int?
-)
+) {
+
+    val host get() = "http://" + address + ':' + requireNotNull(port)
+
+}
