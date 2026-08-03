@@ -1,7 +1,0 @@
-package com.nesyou.swiftshare.shared.network
-
-import io.ktor.client.engine.HttpClientEngineFactory
-import io.ktor.client.engine.okhttp.OkHttp
-
-actual val NetworkEngineFactory: HttpClientEngineFactory<*>
-    get() = OkHttp

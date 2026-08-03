@@ -7,6 +7,6 @@ data class Device(
     val port: Int?
 ) {
 
-    val host get() = "http://" + address + ':' + requireNotNull(port)
+    val host get() = "https://" + address + ':' + requireNotNull(port)
 
 }

@@ -44,6 +44,7 @@ interface SharedAppComponent
                 accept(ContentType.Application.Json)
             }
 
+
             install(ContentNegotiation) {
                 json(json)
             }

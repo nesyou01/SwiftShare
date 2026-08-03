@@ -10,6 +10,7 @@ import com.nesyou.swiftshare.di.AndroidActivityUiComponent
 import com.nesyou.swiftshare.di.AndroidApplicationComponent
 import com.nesyou.swiftshare.di.create
 
+
 class MainActivity : ComponentActivity() {
     private val component: AndroidActivityUiComponent by lazy {
         AndroidActivityUiComponent.create(

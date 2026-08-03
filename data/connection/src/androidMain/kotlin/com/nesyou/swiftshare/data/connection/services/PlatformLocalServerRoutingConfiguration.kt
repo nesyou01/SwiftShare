@@ -28,7 +28,7 @@ class PlatformLocalServerRoutingConfiguration(
             buildKeyStore {
                 certificate("sampleAlias") {
                     password = "foobar"
-                    domains = listOf("127.0.0.1", "localhost")
+                    domains = listOf("127.0.0.1", "localhost", "0.0.0.0")
                 }
             }.apply {
                 saveToFile(keyStoreFile, "123456")
