@@ -56,9 +56,6 @@ class LocalServerImpl(
 
         val connectors = server.engine.resolvedConnectors()
 
-        for (connector in connectors) {
-            println("UNESS PORT ${connector.host}:${connector.port}")
-        }
         return connectors.first().port
     }
 
