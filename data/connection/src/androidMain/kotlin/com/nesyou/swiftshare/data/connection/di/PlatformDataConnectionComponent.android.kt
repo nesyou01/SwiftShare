@@ -1,7 +1,7 @@
 package com.nesyou.swiftshare.data.connection.di
 
-import com.nesyou.swiftshare.data.connection.server.LocalServerRoutingConfiguration
-import com.nesyou.swiftshare.data.connection.services.PlatformLocalServerRoutingConfiguration
+import com.nesyou.swiftshare.data.connection.server.PlatformLocalServer
+import com.nesyou.swiftshare.data.connection.server.Server
 import com.nesyou.swiftshare.data.connection.services.PlatformShareBroadcastService
 import com.nesyou.swiftshare.data.connection.services.PlatformShareDiscoveryService
 import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
@@ -22,6 +22,6 @@ actual interface PlatformDataConnectionComponent {
 
     @Provides
     @Singleton
-    fun provideLocalServerRoutingConfiguration(impl: PlatformLocalServerRoutingConfiguration): LocalServerRoutingConfiguration =
+    fun provideLocalServer(impl: PlatformLocalServer): Server =
         impl
 }

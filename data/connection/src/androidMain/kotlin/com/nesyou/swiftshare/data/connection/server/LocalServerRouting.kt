@@ -9,7 +9,6 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import me.tatarka.inject.annotations.Inject
 
-
 @Inject
 class LocalServerRouting(
     private val connectionRequestService: ConnectionRequestService

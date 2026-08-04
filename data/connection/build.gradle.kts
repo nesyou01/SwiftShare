@@ -15,6 +15,8 @@ kotlin {
             dependencies {
                 implementation(libs.ktor.server.netty)
                 implementation(libs.ktor.server.tls)
+
+                implementation(libs.bundles.ktor.server)
             }
         }
 
@@ -26,7 +28,6 @@ kotlin {
 
                 implementation(libs.ktor.client.core)
 
-                implementation(libs.bundles.ktor.server)
                 implementation(libs.kotlinx.serialization)
             }
         }
