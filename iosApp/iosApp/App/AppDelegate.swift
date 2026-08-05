@@ -9,7 +9,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         _: UIApplication,
         didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        PlatformServer_iosKt.iosLocalServerProvider(server: PlatformLocalServer())
+        PlatformServer_iosKt.iosLocalServerProvider(server: PlatformLocalServer(appRouting: applicationComponent.appRouting))
         return true
     }
 

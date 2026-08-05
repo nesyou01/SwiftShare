@@ -15,10 +15,12 @@ class PlatformLocalServer: LocalServer {
     private var serverPort: Int = 0
     private var identity: CertificateIdentity?
     private var caCertificate: Certificate?
+    private var appRouting: CommonRouting
     
     // MARK: - Init
     
-    init() {
+    init(appRouting: CommonRouting) {
+        self.appRouting = appRouting
         setupCertificates()
     }
     
@@ -83,12 +85,65 @@ class PlatformLocalServer: LocalServer {
     
     // MARK: - Routes
     private func setupRoutes(on server: Server) {
-        server.route(.GET, "health") { _ in
-            return HTTPResponse(.ok, content: "OK")
+        self.appRouting.routes.forEach { route in
+            server.route(toHttpMethod(common: route.method), route.path) {  _ in
+                do {
+                    let response = try self.runBlocking {
+                        try await route.body.invoke() as! CommonHttpResponse
+                    }
+
+                    return HTTPResponse(
+                        .ok,
+                        body: response.response.toData()
+                    )
+                } catch {
+                    return HTTPResponse(.internalServerError)
+                }
+            }
+            
         }
-        
-        // Add your routes here, e.g.:
-        // server.route(.POST, "api/data", handleData)
+    }
+    
+    private func toHttpMethod(common: CommonHttpMethod) -> HTTPMethod {
+        switch common {
+            case .post:
+                return .POST
+            default:
+                return .GET
+        }
+    }
+
+    private func runBlocking<T>(
+        _ operation: @escaping () async throws -> T
+    ) throws -> T {
+        let semaphore = DispatchSemaphore(value: 0)
+
+        var result: Result<T, Error>!
+
+        Task {
+            defer { semaphore.signal() }
+
+            do {
+                result = .success(try await operation())
+            } catch {
+                result = .failure(error)
+            }
+        }
+
+        semaphore.wait()
+        return try result.get()
+    }
+}
+
+extension KotlinByteArray {
+    func toData() -> Data {
+        var bytes = [UInt8](repeating: 0, count: Int(size))
+
+        for i in 0..<Int(size) {
+            bytes[i] = UInt8(bitPattern: get(index: Int32(i)))
+        }
+
+        return Data(bytes)
     }
 }
 

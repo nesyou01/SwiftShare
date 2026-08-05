@@ -3,8 +3,8 @@ package com.nesyou.swiftshare.data.connection.server.routing
 
 abstract class CommonRouting {
 
-    private val _routes = mutableListOf<CommonRoute<Any>>()
-    val routes: List<CommonRoute<Any>> = _routes
+    private val _routes = mutableListOf<CommonRoute>()
+    val routes: List<CommonRoute> = _routes
 
     init {
         setup()
@@ -17,7 +17,7 @@ abstract class CommonRouting {
     fun route(
         path: String,
         method: CommonHttpMethod = CommonHttpMethod.GET,
-        build: suspend () -> CommonHttpResponse<Any>
+        build: suspend () -> CommonHttpResponse
     ) {
         _routes.add(
             CommonRoute(
