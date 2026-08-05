@@ -12,7 +12,7 @@ import Telegraph
 class PlatformLocalServer: LocalServer {
     
     private var server: Server?
-    private var serverPort: Int32 = 0
+    private var serverPort: Int = 0
     private var identity: CertificateIdentity?
     private var caCertificate: Certificate?
     
@@ -47,7 +47,7 @@ class PlatformLocalServer: LocalServer {
         guard server != nil else {
             throw PlatformServerError.serverNotRunning
         }
-        return KotlinInt(value: serverPort)
+        return KotlinInt(value: Int32(serverPort))
     }
     
     func start(port: Int32) async throws {
@@ -64,10 +64,10 @@ class PlatformLocalServer: LocalServer {
         setupRoutes(on: newServer)
         
         do {
-            try newServer.start(port: 8081)
+            try newServer.start(port: Int(port))
             self.server = newServer
-            self.serverPort = 8123
-            print("[PlatformServer] HTTPS server started on port \(port)")
+            self.serverPort = newServer.port
+            print("[PlatformServer] HTTPS server started on port \(self.serverPort)")
         } catch {
             throw PlatformServerError.startFailed(underlying: error)
         }
