@@ -8,9 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		374F2BD03021FDE4004D2546 /* Telegraph in Frameworks */ = {isa = PBXBuildFile; productRef = 374F2BCF3021FDE4004D2546 /* Telegraph */; };
+		37B190E43023A7D500CE34FF /* ca.der in Resources */ = {isa = PBXBuildFile; fileRef = 37B190E23023A7D500CE34FF /* ca.der */; };
+		37B190E53023A7D500CE34FF /* server.p12 in Resources */ = {isa = PBXBuildFile; fileRef = 37B190E33023A7D500CE34FF /* server.p12 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		37B190E23023A7D500CE34FF /* ca.der */ = {isa = PBXFileReference; lastKnownFileType = file; path = ca.der; sourceTree = "<group>"; };
+		37B190E33023A7D500CE34FF /* server.p12 */ = {isa = PBXFileReference; lastKnownFileType = file; path = server.p12; sourceTree = "<group>"; };
 		8E95B9F72C2770C68ADF9326 /* SwiftShare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftShare.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -52,6 +56,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		37B190E13023A7AC00CE34FF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				37B190E23023A7D500CE34FF /* ca.der */,
+				37B190E33023A7D500CE34FF /* server.p12 */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		691C89BFE8207EA07A82C700 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -63,6 +76,7 @@
 		832083F0EA8B170AFD0979AF = {
 			isa = PBXGroup;
 			children = (
+				37B190E13023A7AC00CE34FF /* Resources */,
 				692E4C701ECFF19ACD59DCA6 /* Configuration */,
 				08C0B8370417A4B1C75BE7FD /* iosApp */,
 				691C89BFE8207EA07A82C700 /* Products */,
@@ -138,6 +152,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				37B190E43023A7D500CE34FF /* ca.der in Resources */,
+				37B190E53023A7D500CE34FF /* server.p12 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

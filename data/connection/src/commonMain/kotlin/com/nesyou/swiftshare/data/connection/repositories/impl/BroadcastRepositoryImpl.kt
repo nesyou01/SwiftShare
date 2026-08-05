@@ -17,13 +17,17 @@ class BroadcastRepositoryImpl(
 
     override suspend fun startBroadcast() {
         withContext(appDispatchers.io) {
-            localServer.start()
+            try {
+                localServer.start()
 
-            val port = localServer.getServerPort()
+                val port = localServer.getServerPort()
 
-            AppLogger.i(tag = "BroadcastRepository") { "Start Broadcast and server at port: $port" }
+                AppLogger.i(tag = "BroadcastRepository") { "Start Broadcast and server at port: $port" }
 
-            shareBroadcastService.start(port)
+                shareBroadcastService.start(port)
+            } catch (e: Exception) {
+                AppLogger.e(tag = "BroadcastRepository", throwable = e)
+            }
         }
 
     }

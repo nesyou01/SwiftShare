@@ -64,9 +64,9 @@ class PlatformLocalServer: LocalServer {
         setupRoutes(on: newServer)
         
         do {
-            try newServer.start(port: Int(port), interface: "localhost")
+            try newServer.start(port: 8081)
             self.server = newServer
-            self.serverPort = port
+            self.serverPort = 8123
             print("[PlatformServer] HTTPS server started on port \(port)")
         } catch {
             throw PlatformServerError.startFailed(underlying: error)
@@ -82,10 +82,9 @@ class PlatformLocalServer: LocalServer {
     }
     
     // MARK: - Routes
-    
     private func setupRoutes(on server: Server) {
         server.route(.GET, "health") { _ in
-            HTTPResponse(.ok, content: "OK")
+            return HTTPResponse(.ok, content: "OK")
         }
         
         // Add your routes here, e.g.:
