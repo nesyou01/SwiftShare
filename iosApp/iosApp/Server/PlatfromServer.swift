@@ -86,10 +86,11 @@ class PlatformLocalServer: LocalServer {
     // MARK: - Routes
     private func setupRoutes(on server: Server) {
         self.appRouting.routes.forEach { route in
-            server.route(toHttpMethod(common: route.method), route.path) {  _ in
+            server.route(toHttpMethod(common: route.method), route.path) { request in
                 do {
+                    let data = String(data: request.body, encoding: .utf8)
                     let response = try self.runBlocking {
-                        try await route.body.invoke() as! CommonHttpResponse
+                        try await route.body.invoke(p1: data) as! CommonHttpResponse
                     }
 
                     return HTTPResponse(

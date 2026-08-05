@@ -33,12 +33,13 @@ import com.nesyou.swiftshare.common.resources.ic_download
 import com.nesyou.swiftshare.common.resources.ic_folder
 import com.nesyou.swiftshare.common.resources.ic_phone
 import com.nesyou.swiftshare.common.resources.ic_shield_check
+import com.nesyou.swiftshare.data.connection.models.RequestSendData
 import com.slack.circuit.overlay.Overlay
 import com.slack.circuit.overlay.OverlayNavigator
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-class ReceiveFilesRequestOverlay : Overlay<Unit> {
+class ReceiveFilesRequestOverlay(private val data: RequestSendData) : Overlay<Unit> {
 
     @Composable
     override fun Content(navigator: OverlayNavigator<Unit>) {
@@ -47,10 +48,12 @@ class ReceiveFilesRequestOverlay : Overlay<Unit> {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            SenderName()
+            SenderName(
+                name = data.deviceName
+            )
 
             FileSummaryCard(
-                fileName = "Project_Alpha_Final.zip",
+                fileName = data.fileName,
                 sizeLabel = "156 MB",
                 typeLabel = "Compressed Archive",
             )
@@ -102,9 +105,11 @@ class ReceiveFilesRequestOverlay : Overlay<Unit> {
 
 
 @Composable
-private fun SenderName() {
+private fun SenderName(
+    name: String
+) {
     Text(
-        text = "MacBook Pro",
+        text = name,
         style = MaterialTheme.typography.headlineSmall,
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,

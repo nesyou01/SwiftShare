@@ -3,8 +3,12 @@ package com.nesyou.swiftshare.ui.receive.pair
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
+import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.ui.navigation.PairScreen
+import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestOverlay
+import com.slack.circuit.overlay.LocalOverlayHost
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
@@ -20,6 +24,7 @@ class PairPresenter(
 
     @Composable
     override fun present(): PairState {
+        val overlayHost = LocalOverlayHost.current
 
         LaunchedEffect(Unit) {
             broadcastRepository.startBroadcast()
@@ -27,6 +32,13 @@ class PairPresenter(
 
         DisposableEffect(Unit) {
             onDispose { broadcastRepository.stopBroadcast() }
+        }
+
+        ObserveAsEvent(broadcastRepository.event) { event ->
+            when (event) {
+                is ConnectionEvent.SendRequestEvent ->
+                    overlayHost.show(ReceiveFilesRequestOverlay(event.data))
+            }
         }
 
         return PairState(
