@@ -3,11 +3,13 @@ import Shared
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     lazy var applicationComponent: IosAppComponent = IosAppComponent.companion.create()
+   
 
     func application(
         _: UIApplication,
         didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        PlatformServer_iosKt.iosLocalServerProvider(server: PlatformLocalServer())
         return true
     }
 

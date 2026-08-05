@@ -12,6 +12,8 @@ import java.io.FileInputStream
 
 class KotlinMultiplatformConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
+        val isRoot = target.name == "root"
+
         with(pluginManager) {
             apply("org.jetbrains.kotlin.multiplatform")
         }
@@ -31,6 +33,10 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
                 iosTarget.binaries.framework {
                     baseName = "Shared"
                     isStatic = true
+
+                    if (isRoot) {
+                        export(project(":data:connection"))
+                    }
                 }
             }
 

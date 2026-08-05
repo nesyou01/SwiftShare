@@ -32,10 +32,5 @@ kotlin {
             }
         }
 
-        iosMain {
-            dependencies{
-                implementation(libs.ktor.server.cio)
-            }
-        }
     }
 }

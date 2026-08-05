@@ -23,7 +23,7 @@ import java.security.KeyStore
 class PlatformLocalServer(
     private val context: Context,
     private val routing: LocalServerRouting
-) : Server {
+) : LocalServer {
     private val lock = Mutex()
 
     private var server: EmbeddedServer<*, *>? =

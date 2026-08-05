@@ -2,8 +2,7 @@ package com.nesyou.swiftshare.data.connection.server
 
 import com.nesyou.swiftshare.data.connection.contants.ServerConstants
 
-
-interface Server {
+interface LocalServer {
 
     suspend fun getServerPort(): Int
 

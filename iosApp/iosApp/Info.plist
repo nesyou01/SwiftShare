@@ -7,5 +7,11 @@
 
     <key>NSPhotoLibraryUsageDescription</key>
     <string>This app needs access to your photo library to display your photos and videos.</string>
+
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
 </dict>
 </plist>
