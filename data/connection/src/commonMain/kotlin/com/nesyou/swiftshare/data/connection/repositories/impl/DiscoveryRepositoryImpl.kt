@@ -9,6 +9,7 @@ import com.nesyou.swiftshare.data.core.utils.deviceName
 import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.http.path
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import me.tatarka.inject.annotations.Inject
@@ -34,6 +35,9 @@ class DiscoveryRepositoryImpl(
         )
 
         httpClient.post(device.host) {
+            url {
+                path("request")
+            }
             setBody(request)
         }
     }

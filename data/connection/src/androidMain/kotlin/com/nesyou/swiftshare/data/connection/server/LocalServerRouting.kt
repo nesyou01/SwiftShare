@@ -5,6 +5,7 @@ import com.nesyou.swiftshare.data.connection.server.routing.CommonHttpStatusCode
 import com.nesyou.swiftshare.data.connection.server.routing.CommonRouting
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.route
@@ -22,7 +23,8 @@ class LocalServerRouting(
                 method = it.method.toHttpMethod()
             ) {
                 handle {
-                    val response = it.body()
+                    val request = call.receiveText()
+                    val response = it.body(request)
 
                     call.respond(
                         response.statusCode.toHttpStatusCode(),

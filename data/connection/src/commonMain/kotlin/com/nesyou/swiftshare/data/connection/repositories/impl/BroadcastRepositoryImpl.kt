@@ -1,10 +1,13 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
+import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.data.connection.server.LocalServer
+import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
 import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
 import com.nesyou.swiftshare.data.core.AppDispatchers
 import com.nesyou.swiftshare.data.core.utils.AppLogger
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import me.tatarka.inject.annotations.Inject
 
@@ -12,8 +15,12 @@ import me.tatarka.inject.annotations.Inject
 class BroadcastRepositoryImpl(
     private val shareBroadcastService: ShareBroadcastService,
     private val localServer: LocalServer,
-    private val appDispatchers: AppDispatchers
+    private val appDispatchers: AppDispatchers,
+    private val connectionRequestService: ConnectionRequestService
 ) : BroadcastRepository {
+
+    override val event: Flow<ConnectionEvent>
+        get() = connectionRequestService.event
 
     override suspend fun startBroadcast() {
         withContext(appDispatchers.io) {
