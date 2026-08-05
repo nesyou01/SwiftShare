@@ -1,26 +1,45 @@
 package com.nesyou.swiftshare.data.connection.server
 
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
-import com.nesyou.swiftshare.data.connection.models.RequestSendData
-import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
-import io.ktor.server.response.respondText
+import com.nesyou.swiftshare.data.connection.server.routing.CommonHttpMethod
+import com.nesyou.swiftshare.data.connection.server.routing.CommonHttpStatusCode
+import com.nesyou.swiftshare.data.connection.server.routing.CommonRouting
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.response.respond
 import io.ktor.server.routing.Routing
-import io.ktor.server.routing.get
-import io.ktor.server.routing.post
+import io.ktor.server.routing.route
 import me.tatarka.inject.annotations.Inject
 
 @Inject
 class LocalServerRouting(
-    private val connectionRequestService: ConnectionRequestService
+    private val commonRouting: CommonRouting
 ) {
 
     val localServerRouting: Routing.() -> Unit = {
-        get("/") {
-            call.respondText("asdasd")
-        }
-        post<RequestSendData>("/request") {
-            connectionRequestService.onNewEvent(ConnectionEvent.SendRequestEvent(it))
+        commonRouting.routes.forEach {
+            route(
+                path = it.path,
+                method = it.method.toHttpMethod()
+            ) {
+                handle {
+                    val response = it.body()
+
+                    call.respond(
+                        response.statusCode.toHttpStatusCode(),
+                        response.response
+                    )
+                }
+            }
         }
     }
+
+    private fun CommonHttpMethod.toHttpMethod() =
+        when (this) {
+            CommonHttpMethod.GET -> HttpMethod.Get
+            CommonHttpMethod.POST -> HttpMethod.Post
+        }
+
+    private fun CommonHttpStatusCode.toHttpStatusCode(): HttpStatusCode =
+        HttpStatusCode(value = value, description = "")
 
 }
