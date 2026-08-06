@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestOverlay
@@ -36,7 +36,7 @@ class PairPresenter(
 
         ObserveAsEvent(broadcastRepository.event) { event ->
             when (event) {
-                is ConnectionEvent.SendRequestEvent ->
+                is ReceiveEvent.ReceiveRequestEvent ->
                     overlayHost.show(ReceiveFilesRequestOverlay(event.data))
             }
         }

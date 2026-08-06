@@ -1,11 +1,13 @@
 package com.nesyou.swiftshare.data.connection.server.routing
 
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
+import com.nesyou.swiftshare.data.connection.contants.ReceiveResultCodes
+import com.nesyou.swiftshare.data.connection.models.ReceiveAskEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.models.RequestSendData
 import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
-import io.ktor.utils.io.core.toByteArray
 import kotlinx.serialization.json.Json
 import me.tatarka.inject.annotations.Inject
+import kotlin.uuid.Uuid
 
 @Inject
 class AppRouting(
@@ -15,13 +17,30 @@ class AppRouting(
 
 
     override fun setup() {
-        route("request", CommonHttpMethod.POST) { data ->
+        route(
+            path = "request",
+            method = CommonHttpMethod.POST
+        ) { data ->
             val request = json.decodeFromString<RequestSendData>(data)
+            val id = Uuid.random().toString()
 
-            connectionRequestService.onNewEvent(ConnectionEvent.SendRequestEvent(request))
+            connectionRequestService.onNewReceiveEvent(
+                ReceiveEvent.ReceiveRequestEvent(
+                    id = id,
+                    data = request
+                )
+            )
+
+            val result = connectionRequestService.waitForReceiveAskResult(id)
 
             CommonHttpResponse(
-                response = "test2222".toByteArray()
+                statusCode = CommonHttpStatusCode(
+                    value = when (result) {
+                        is ReceiveAskEvent.Accept -> ReceiveResultCodes.ACCEPTED
+                        is ReceiveAskEvent.Decline -> ReceiveResultCodes.DENIED
+                        null -> ReceiveResultCodes.TIMEOUT
+                    }
+                )
             )
         }
     }

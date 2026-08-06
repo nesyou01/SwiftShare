@@ -2,7 +2,7 @@ package com.nesyou.swiftshare.data.connection.server.routing
 
 data class CommonHttpResponse(
     val statusCode: CommonHttpStatusCode = CommonHttpStatusCode(200),
-    val response: ByteArray
+    val response: ByteArray = byteArrayOf()
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

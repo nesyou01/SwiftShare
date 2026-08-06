@@ -1,20 +1,40 @@
 package com.nesyou.swiftshare.data.connection.services.impl
 
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveAskEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.withTimeoutOrNull
 import me.tatarka.inject.annotations.Inject
+import kotlin.time.Duration.Companion.seconds
 
 @Inject
 class ConnectionRequestServiceImpl : ConnectionRequestService {
 
-    private val _event = Channel<ConnectionEvent>()
-    override val event by lazy { _event.receiveAsFlow() }
+    private val _receiveEvent = Channel<ReceiveEvent>()
+    override val receiveEvent by lazy { _receiveEvent.receiveAsFlow() }
+
+    private val _receiveAskEvent = Channel<ReceiveAskEvent>()
 
 
-    override fun onNewEvent(event: ConnectionEvent) {
-        _event.trySend(event)
+    override suspend fun waitForReceiveAskResult(id: String): ReceiveAskEvent? =
+        withTimeoutOrNull(45.seconds) {
+            var result: ReceiveAskEvent?
+            while (true) {
+                val r = _receiveAskEvent.receive()
+
+                if (r.id == id) {
+                    result = r
+                    break
+                }
+            }
+            result
+        }
+
+
+    override fun onNewReceiveEvent(event: ReceiveEvent) {
+        _receiveEvent.trySend(event)
     }
 
 }

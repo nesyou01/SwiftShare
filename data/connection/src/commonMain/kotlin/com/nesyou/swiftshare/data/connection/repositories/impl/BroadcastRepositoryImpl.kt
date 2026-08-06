@@ -1,6 +1,6 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.data.connection.server.LocalServer
 import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
@@ -19,8 +19,8 @@ class BroadcastRepositoryImpl(
     private val connectionRequestService: ConnectionRequestService
 ) : BroadcastRepository {
 
-    override val event: Flow<ConnectionEvent>
-        get() = connectionRequestService.event
+    override val event: Flow<ReceiveEvent>
+        get() = connectionRequestService.receiveEvent
 
     override suspend fun startBroadcast() {
         withContext(appDispatchers.io) {

@@ -1,12 +1,16 @@
 package com.nesyou.swiftshare.data.connection.services
 
-import com.nesyou.swiftshare.data.connection.models.ConnectionEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveAskEvent
+import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import kotlinx.coroutines.flow.Flow
 
 interface ConnectionRequestService {
 
-    val event: Flow<ConnectionEvent>
+    val receiveEvent: Flow<ReceiveEvent>
 
-    fun onNewEvent(event: ConnectionEvent)
+
+    suspend fun waitForReceiveAskResult(id: String): ReceiveAskEvent?
+
+    fun onNewReceiveEvent(event: ReceiveEvent)
 
 }
