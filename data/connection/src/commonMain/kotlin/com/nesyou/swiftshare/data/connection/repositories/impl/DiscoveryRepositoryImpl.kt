@@ -33,10 +33,14 @@ class DiscoveryRepositoryImpl(
 
     override suspend fun cancelRequest(device: Device) {
         withContext(appDispatchers.io) {
-            httpClient.post(device.host) {
-                url {
-                    path("request/cancel")
+            try {
+                httpClient.post(device.host) {
+                    url {
+                        path("request/cancel")
+                    }
                 }
+            } catch (e: Exception) {
+
             }
         }
     }
@@ -44,17 +48,21 @@ class DiscoveryRepositoryImpl(
 
     override suspend fun sendRequest(device: Device) {
         withContext(appDispatchers.io) {
-            val request = RequestSendData(
-                deviceName = deviceName(),
-                deviceType = currentDeviceType().value,
-                fileName = "name hh"
-            )
+            try {
+                val request = RequestSendData(
+                    deviceName = deviceName(),
+                    deviceType = currentDeviceType().value,
+                    fileName = "name hh"
+                )
 
-            httpClient.post(device.host) {
-                url {
-                    path("request")
+                httpClient.post(device.host) {
+                    url {
+                        path("request")
+                    }
+                    setBody(request)
                 }
-                setBody(request)
+            } catch (e: Exception) {
+
             }
         }
     }

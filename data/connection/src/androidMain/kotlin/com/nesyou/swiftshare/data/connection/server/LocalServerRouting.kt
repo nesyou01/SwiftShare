@@ -6,7 +6,7 @@ import com.nesyou.swiftshare.data.connection.server.routing.CommonRouting
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receiveText
-import io.ktor.server.response.respond
+import io.ktor.server.response.respondText
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.route
 import me.tatarka.inject.annotations.Inject
@@ -23,12 +23,14 @@ class LocalServerRouting(
                 method = it.method.toHttpMethod()
             ) {
                 handle {
-                    val request = call.receiveText()
+                    val request = if (it.method == CommonHttpMethod.POST) {
+                        call.receiveText()
+                    } else null
                     val response = it.body(request)
 
-                    call.respond(
-                        response.statusCode.toHttpStatusCode(),
-                        response.response
+                    call.respondText(
+                        status = response.statusCode.toHttpStatusCode(),
+                        text = "response.response"
                     )
                 }
             }

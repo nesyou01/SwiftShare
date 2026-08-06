@@ -16,7 +16,7 @@ abstract class CommonRouting {
     fun route(
         path: String,
         method: CommonHttpMethod = CommonHttpMethod.GET,
-        build: suspend (data: String) -> CommonHttpResponse
+        build: suspend (data: String?) -> CommonHttpResponse
     ) {
         _routes.add(
             CommonRoute(

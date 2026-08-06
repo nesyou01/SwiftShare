@@ -54,7 +54,6 @@ class SelectReceiverPresenter(
                     }
 
                     discoveryRepository.sendRequest(event.to)
-
                     waitJob.cancel()
                 }
             }

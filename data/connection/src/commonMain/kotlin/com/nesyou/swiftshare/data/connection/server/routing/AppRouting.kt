@@ -21,7 +21,7 @@ class AppRouting(
             path = "request",
             method = CommonHttpMethod.POST
         ) { data ->
-            val request = json.decodeFromString<RequestSendData>(data)
+            val request = json.decodeFromString<RequestSendData>(data!!)
             val id = Uuid.random().toString()
 
             connectionRequestService.onNewReceiveEvent(
