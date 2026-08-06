@@ -48,9 +48,7 @@ class AppRouting(
             path = "request/cancel",
             method = CommonHttpMethod.POST
         ) {
-            println("UNESS DONE DONE111")
             connectionRequestService.onNewReceiveEvent(ReceiveEvent.Empty)
-            println("UNESS DONE DONE")
             CommonHttpResponse()
         }
     }

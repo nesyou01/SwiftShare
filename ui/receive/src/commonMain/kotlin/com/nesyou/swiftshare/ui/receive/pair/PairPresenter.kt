@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
+import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestAction
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestOverlay
@@ -20,7 +21,8 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class PairPresenter(
     @Assisted private val navigator: Navigator,
-    private val broadcastRepository: BroadcastRepository
+    private val broadcastRepository: BroadcastRepository,
+    private val connectionRequestService: ConnectionRequestService
 ) : Presenter<PairState> {
 
     @Composable
@@ -35,8 +37,7 @@ class PairPresenter(
             onDispose { broadcastRepository.stopBroadcast() }
         }
 
-        ObserveAsEvent(broadcastRepository.event) { event ->
-            println("UNESS new event ${event}")
+        ObserveAsEvent(connectionRequestService.receiveEvent) { event ->
             when (event) {
                 is ReceiveEvent.ReceiveRequestEvent -> {
                     when (overlayHost.show(ReceiveFilesRequestOverlay(event.data))) {

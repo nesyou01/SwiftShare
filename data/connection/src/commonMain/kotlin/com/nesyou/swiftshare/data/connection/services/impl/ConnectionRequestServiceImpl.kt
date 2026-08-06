@@ -3,7 +3,6 @@ package com.nesyou.swiftshare.data.connection.services.impl
 import com.nesyou.swiftshare.data.connection.models.ReceiveAskEvent
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
-import com.nesyou.swiftshare.data.core.utils.toCommonFlow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.withTimeoutOrNull
@@ -14,7 +13,7 @@ import kotlin.time.Duration.Companion.seconds
 class ConnectionRequestServiceImpl : ConnectionRequestService {
 
     private val _receiveEvent = Channel<ReceiveEvent>()
-    override val receiveEvent = _receiveEvent.receiveAsFlow().toCommonFlow()
+    override val receiveEvent = _receiveEvent.receiveAsFlow()
 
     private val _receiveAskEvent = Channel<ReceiveAskEvent>()
 
