@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.ui.receive.components
+package com.appxup.swiftshare.ui.core.components
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer

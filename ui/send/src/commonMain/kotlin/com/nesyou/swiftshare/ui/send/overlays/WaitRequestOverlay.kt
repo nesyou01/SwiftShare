@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.ui.receive.overlays
+package com.nesyou.swiftshare.ui.send.overlays
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
@@ -21,12 +21,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppDialog
 import com.appxup.swiftshare.ui.core.components.AppOutlinedButton
+import com.appxup.swiftshare.ui.core.components.Avatar
+import com.appxup.swiftshare.ui.core.components.EncryptedP2P
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.cancel_request
 import com.nesyou.swiftshare.common.resources.ic_cancel
 import com.nesyou.swiftshare.common.resources.waiting_for_receiver
-import com.nesyou.swiftshare.ui.receive.components.Avatar
-import com.nesyou.swiftshare.ui.receive.components.EncryptedP2P
 import com.slack.circuit.overlay.Overlay
 import com.slack.circuit.overlay.OverlayNavigator
 import org.jetbrains.compose.resources.painterResource
@@ -37,10 +37,10 @@ class WaitRequestOverlay : Overlay<Unit> {
     @Composable
     override fun Content(navigator: OverlayNavigator<Unit>) {
         AppDialog(
-            onDismissRequest = {}
+            onDismissRequest = { }
         ) {
             Column(
-                modifier = Modifier .fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Avatar()
@@ -70,7 +70,7 @@ class WaitRequestOverlay : Overlay<Unit> {
                 Spacer(modifier = Modifier.height(40.dp))
 
                 AppOutlinedButton(
-                    onClick = {},
+                    onClick = { navigator.finish(Unit) },
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),

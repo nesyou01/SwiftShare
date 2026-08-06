@@ -1,4 +1,4 @@
-package com.nesyou.swiftshare.ui.receive.components
+package com.appxup.swiftshare.ui.core.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth

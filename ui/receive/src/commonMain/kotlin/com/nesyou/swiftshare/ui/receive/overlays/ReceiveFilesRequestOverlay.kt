@@ -24,14 +24,14 @@ import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppButton
 import com.appxup.swiftshare.ui.core.components.AppDialog
 import com.appxup.swiftshare.ui.core.components.AppOutlinedButton
+import com.appxup.swiftshare.ui.core.components.Avatar
+import com.appxup.swiftshare.ui.core.components.EncryptedP2P
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.accept
 import com.nesyou.swiftshare.common.resources.decline
 import com.nesyou.swiftshare.common.resources.ic_download
 import com.nesyou.swiftshare.common.resources.ic_folder
 import com.nesyou.swiftshare.data.connection.models.RequestSendData
-import com.nesyou.swiftshare.ui.receive.components.Avatar
-import com.nesyou.swiftshare.ui.receive.components.EncryptedP2P
 import com.slack.circuit.overlay.Overlay
 import com.slack.circuit.overlay.OverlayNavigator
 import org.jetbrains.compose.resources.painterResource
