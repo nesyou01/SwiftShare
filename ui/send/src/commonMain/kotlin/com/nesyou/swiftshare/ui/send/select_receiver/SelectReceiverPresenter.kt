@@ -48,6 +48,8 @@ class SelectReceiverPresenter(
                     val waitJob = launch {
                         overlayHost.show(WaitRequestOverlay())
 
+                        discoveryRepository.cancelRequest(event.to)
+
                         this@parent.cancel()
                     }
 

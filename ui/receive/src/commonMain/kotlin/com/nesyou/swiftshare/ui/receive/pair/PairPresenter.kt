@@ -36,6 +36,7 @@ class PairPresenter(
         }
 
         ObserveAsEvent(broadcastRepository.event) { event ->
+            println("UNESS new event ${event}")
             when (event) {
                 is ReceiveEvent.ReceiveRequestEvent -> {
                     when (overlayHost.show(ReceiveFilesRequestOverlay(event.data))) {
@@ -46,6 +47,8 @@ class PairPresenter(
                             broadcastRepository.declineReceive(event.id)
                     }
                 }
+
+                else -> Unit
             }
         }
 

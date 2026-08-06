@@ -10,7 +10,6 @@ abstract class CommonRouting {
         setup()
     }
 
-
     abstract fun setup()
 
 

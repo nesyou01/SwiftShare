@@ -7,11 +7,11 @@ interface DiscoveryRepository {
 
     fun connectedDevices(): Flow<List<Device>>
 
-
     fun startDiscovery()
     fun stopDiscovery()
 
     suspend fun sendRequest(device: Device)
 
+    suspend fun cancelRequest(device: Device)
 
 }

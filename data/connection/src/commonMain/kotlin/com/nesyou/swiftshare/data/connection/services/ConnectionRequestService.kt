@@ -11,7 +11,7 @@ interface ConnectionRequestService {
 
     suspend fun waitForReceiveAskResult(id: String): ReceiveAskEvent?
 
-    fun onNewReceiveEvent(event: ReceiveEvent)
+    suspend fun onNewReceiveEvent(event: ReceiveEvent)
 
     suspend fun acceptReceive(id: String)
 
