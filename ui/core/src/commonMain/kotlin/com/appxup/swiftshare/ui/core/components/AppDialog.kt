@@ -18,11 +18,12 @@ import androidx.compose.ui.window.DialogProperties
 @Composable
 fun AppDialog(
     modifier: Modifier = Modifier,
+    onDismissRequest: () -> Unit,
     properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Dialog(
-        onDismissRequest = {},
+        onDismissRequest = onDismissRequest,
         properties = properties
     ) {
         Surface(

@@ -39,11 +39,23 @@ import com.slack.circuit.overlay.OverlayNavigator
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-class ReceiveFilesRequestOverlay(private val data: RequestSendData) : Overlay<Unit> {
+
+sealed interface ReceiveFilesRequestAction {
+
+    data object Accept : ReceiveFilesRequestAction
+    data object Decline : ReceiveFilesRequestAction
+    data object Dismiss : ReceiveFilesRequestAction
+
+}
+
+class ReceiveFilesRequestOverlay(private val data: RequestSendData) :
+    Overlay<ReceiveFilesRequestAction> {
 
     @Composable
-    override fun Content(navigator: OverlayNavigator<Unit>) {
-        AppDialog {
+    override fun Content(navigator: OverlayNavigator<ReceiveFilesRequestAction>) {
+        AppDialog(
+            onDismissRequest = { navigator.finish(ReceiveFilesRequestAction.Dismiss) }
+        ) {
             SenderAvatar()
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -60,7 +72,7 @@ class ReceiveFilesRequestOverlay(private val data: RequestSendData) : Overlay<Un
 
 
             AppButton(
-                onClick = {}
+                onClick = { navigator.finish(ReceiveFilesRequestAction.Accept) }
             ) {
                 Text(text = stringResource(Res.string.accept))
 
@@ -74,7 +86,7 @@ class ReceiveFilesRequestOverlay(private val data: RequestSendData) : Overlay<Un
             Spacer(modifier = Modifier.height(16.dp))
 
             AppOutlinedButton(
-                onClick = { /*onDecline*/ },
+                onClick = { navigator.finish(ReceiveFilesRequestAction.Decline) },
             ) {
                 Text(
                     stringResource(Res.string.decline),

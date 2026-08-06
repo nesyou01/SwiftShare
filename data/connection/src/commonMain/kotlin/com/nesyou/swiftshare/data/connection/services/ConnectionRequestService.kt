@@ -13,4 +13,8 @@ interface ConnectionRequestService {
 
     fun onNewReceiveEvent(event: ReceiveEvent)
 
+    suspend fun acceptReceive(id: String)
+
+    suspend fun declineReceive(id: String)
+
 }

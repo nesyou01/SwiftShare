@@ -7,6 +7,7 @@ import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.ui.navigation.PairScreen
+import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestAction
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestOverlay
 import com.slack.circuit.overlay.LocalOverlayHost
 import com.slack.circuit.runtime.CircuitContext
@@ -36,8 +37,15 @@ class PairPresenter(
 
         ObserveAsEvent(broadcastRepository.event) { event ->
             when (event) {
-                is ReceiveEvent.ReceiveRequestEvent ->
-                    overlayHost.show(ReceiveFilesRequestOverlay(event.data))
+                is ReceiveEvent.ReceiveRequestEvent -> {
+                    when (overlayHost.show(ReceiveFilesRequestOverlay(event.data))) {
+                        ReceiveFilesRequestAction.Accept ->
+                            broadcastRepository.acceptReceive(event.id)
+
+                        ReceiveFilesRequestAction.Dismiss, ReceiveFilesRequestAction.Decline ->
+                            broadcastRepository.declineReceive(event.id)
+                    }
+                }
             }
         }
 

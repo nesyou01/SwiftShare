@@ -7,7 +7,11 @@ interface BroadcastRepository {
     val event: Flow<ReceiveEvent>
 
     suspend fun startBroadcast()
+
     fun stopBroadcast()
 
+    suspend fun acceptReceive(id: String)
+
+    suspend fun declineReceive(id: String)
 
 }

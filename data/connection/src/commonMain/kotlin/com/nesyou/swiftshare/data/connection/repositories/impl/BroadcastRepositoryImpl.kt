@@ -41,4 +41,12 @@ class BroadcastRepositoryImpl(
 
     override fun stopBroadcast() = shareBroadcastService.stop()
 
+
+    override suspend fun acceptReceive(id: String) =
+        connectionRequestService.acceptReceive(id)
+
+
+    override suspend fun declineReceive(id: String) =
+        connectionRequestService.declineReceive(id)
+
 }

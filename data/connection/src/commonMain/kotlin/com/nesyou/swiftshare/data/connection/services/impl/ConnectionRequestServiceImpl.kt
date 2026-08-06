@@ -32,6 +32,12 @@ class ConnectionRequestServiceImpl : ConnectionRequestService {
             result
         }
 
+    override suspend fun acceptReceive(id: String) =
+        _receiveAskEvent.send(ReceiveAskEvent.Accept(id))
+
+    override suspend fun declineReceive(id: String) =
+        _receiveAskEvent.send(ReceiveAskEvent.Decline(id))
+
 
     override fun onNewReceiveEvent(event: ReceiveEvent) {
         _receiveEvent.trySend(event)
