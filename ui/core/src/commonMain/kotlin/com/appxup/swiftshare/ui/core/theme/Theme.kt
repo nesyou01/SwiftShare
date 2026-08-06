@@ -55,6 +55,8 @@ val DarkColorScheme = darkColorScheme(
 
     surfaceTint = Color(0xFF2A3548),
 
+    surfaceBright = Color(0xFF101B2D),
+
     surfaceDim = Color(0xFFADC6FF),
 
     outline = Color(0xFF47515F),

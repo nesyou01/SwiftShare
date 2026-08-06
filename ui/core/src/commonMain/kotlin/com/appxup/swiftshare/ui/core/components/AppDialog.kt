@@ -31,8 +31,8 @@ fun AppDialog(
             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = modifier
                 .widthIn(max = 450.dp)
-                .padding(horizontal = 20.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                .padding(horizontal = 22.dp),
+            color = MaterialTheme.colorScheme.surfaceBright,
             contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(

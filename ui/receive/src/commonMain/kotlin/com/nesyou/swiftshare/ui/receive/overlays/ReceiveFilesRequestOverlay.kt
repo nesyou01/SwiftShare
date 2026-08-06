@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,12 +27,11 @@ import com.appxup.swiftshare.ui.core.components.AppOutlinedButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.accept
 import com.nesyou.swiftshare.common.resources.decline
-import com.nesyou.swiftshare.common.resources.encrypted_connection
 import com.nesyou.swiftshare.common.resources.ic_download
 import com.nesyou.swiftshare.common.resources.ic_folder
-import com.nesyou.swiftshare.common.resources.ic_phone
-import com.nesyou.swiftshare.common.resources.ic_shield_check
 import com.nesyou.swiftshare.data.connection.models.RequestSendData
+import com.nesyou.swiftshare.ui.receive.components.Avatar
+import com.nesyou.swiftshare.ui.receive.components.EncryptedP2P
 import com.slack.circuit.overlay.Overlay
 import com.slack.circuit.overlay.OverlayNavigator
 import org.jetbrains.compose.resources.painterResource
@@ -56,7 +54,7 @@ class ReceiveFilesRequestOverlay(private val data: RequestSendData) :
         AppDialog(
             onDismissRequest = { navigator.finish(ReceiveFilesRequestAction.Dismiss) }
         ) {
-            SenderAvatar()
+            Avatar()
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -96,20 +94,7 @@ class ReceiveFilesRequestOverlay(private val data: RequestSendData) :
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_shield_check),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(Res.string.encrypted_connection),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            EncryptedP2P()
         }
     }
 
@@ -138,26 +123,6 @@ private fun SenderName(
     )
 }
 
-@Composable
-private fun SenderAvatar() {
-    Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier.size(87.dp),
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.fillMaxWidth().height(84.dp)
-        ) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_phone),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(38.dp),
-            )
-        }
-    }
-}
 
 @Composable
 private fun FileSummaryCard(fileName: String, sizeLabel: String, typeLabel: String) {

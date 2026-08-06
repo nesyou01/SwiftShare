@@ -10,7 +10,9 @@
     <string name="upgrade">Upgrade</string>
     <string name="device_code_upercase">DEVICE CODE</string>
     <string name="next">Next</string>
+    <string name="cancel_request">Cancel Request</string>
     <string name="scanning">Scanning</string>
+    <string name="waiting_for_receiver">Waiting for receiver to accept...</string>
     <string name="unknown">Unknown</string>
     <string name="visible_as">Visible as: %1$s</string>
     <string name="network">Network</string>
