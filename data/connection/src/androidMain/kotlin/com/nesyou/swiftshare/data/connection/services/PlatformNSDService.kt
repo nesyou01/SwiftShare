@@ -46,8 +46,11 @@ class PlatformNSDService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val serverPort = intent!!.getIntExtra(PlatformShareBroadcastService.PORT_KEY, -1)
             .takeIf { it != -1 } ?: error("Port is require")
+        val code = intent.getStringExtra(PlatformShareBroadcastService.CODE_KEY)
+            ?: error("Code is require")
+
         val serviceInfo = NsdServiceInfo().apply {
-            serviceName = ShareDeviceInfo(serverPort).toString()
+            serviceName = ShareDeviceInfo(port = serverPort, code = code).toString()
             serviceType = NSDConstants.SERVICE_TYPE
             port = NSDConstants.SERVICE_PORT
         }

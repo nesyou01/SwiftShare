@@ -1,6 +1,5 @@
 package com.nesyou.swiftshare.ui.receive.pair
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,22 +27,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.connect
-import com.nesyou.swiftshare.common.resources.device_code_upercase
 import com.nesyou.swiftshare.common.resources.device_visibility
-import com.nesyou.swiftshare.common.resources.ic_copy
 import com.nesyou.swiftshare.common.resources.ic_devices
 import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.common.resources.network
 import com.nesyou.swiftshare.common.resources.visible_as
 import com.nesyou.swiftshare.data.core.utils.deviceName
 import com.nesyou.swiftshare.ui.navigation.PairScreen
+import com.nesyou.swiftshare.ui.receive.components.DeviceCode
 import com.nesyou.swiftshare.ui.receive.components.PairTopHeaderText
 import com.nesyou.swiftshare.ui.receive.components.QRCode
 import com.slack.circuit.runtime.CircuitContext
@@ -97,7 +93,9 @@ fun PairUi(state: PairState, modifier: Modifier = Modifier) {
 
             QRCode()
 
-            DeviceCode()
+            DeviceCode(
+                code = state.code
+            )
 
             Column {
                 InfoCard(
@@ -137,50 +135,6 @@ private fun PairTopBar(
     )
 }
 
-
-@Composable
-fun DeviceCode(modifier: Modifier = Modifier) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-    ) {
-        Text(
-            text = stringResource(Res.string.device_code_upercase),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelMedium,
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Card(
-            shape = MaterialTheme.shapes.medium,
-            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant)
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "482–910",
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontFamily = FontFamily.Monospace,
-                    letterSpacing = 2.sp
-                )
-
-                Spacer(Modifier.width(20.dp))
-
-                Icon(
-                    painter = painterResource(Res.drawable.ic_copy),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-        }
-    }
-
-}
 
 
 @Composable

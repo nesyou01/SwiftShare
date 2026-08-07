@@ -22,22 +22,25 @@ class BroadcastRepositoryImpl(
     override val event: Flow<ReceiveEvent>
         get() = connectionRequestService.receiveEvent
 
-    override suspend fun startBroadcast() {
+    override suspend fun startBroadcast(): String =
         withContext(appDispatchers.io) {
             try {
+                val code = generateCode()
+
                 localServer.start()
 
                 val port = localServer.getServerPort()
 
                 AppLogger.i(tag = "BroadcastRepository") { "Start Broadcast and server at port: $port" }
 
-                shareBroadcastService.start(port)
+                shareBroadcastService.start(port, code)
+
+                code
             } catch (e: Exception) {
                 AppLogger.e(tag = "BroadcastRepository", throwable = e)
+                throw e
             }
         }
-
-    }
 
     override fun stopBroadcast() = shareBroadcastService.stop()
 
@@ -49,4 +52,14 @@ class BroadcastRepositoryImpl(
     override suspend fun declineReceive(id: String) =
         connectionRequestService.declineReceive(id)
 
+
+    private fun generateCode(): String {
+        val chars = "0123456789"
+
+        fun part() = (1..3)
+            .map { chars.random() }
+            .joinToString("")
+
+        return "${part()}-${part()}"
+    }
 }

@@ -10,12 +10,13 @@ class PlatformShareBroadcastService(
     private val appContext: Context
 ) : ShareBroadcastService {
 
-    override fun start(serverPort: Int) {
+    override fun start(serverPort: Int, code: String) {
         val intent = Intent(
             appContext,
             PlatformNSDService::class.java,
         )
         intent.putExtra(PORT_KEY, serverPort)
+        intent.putExtra(CODE_KEY, code)
         appContext.startService(intent)
     }
 
@@ -29,5 +30,6 @@ class PlatformShareBroadcastService(
 
     companion object {
         const val PORT_KEY = "port"
+        const val CODE_KEY = "code"
     }
 }

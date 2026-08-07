@@ -6,7 +6,13 @@ import kotlinx.coroutines.flow.Flow
 interface BroadcastRepository {
     val event: Flow<ReceiveEvent>
 
-    suspend fun startBroadcast()
+
+    /**
+     * Start server and nsd service
+     *
+     * @return device id
+     */
+    suspend fun startBroadcast(): String
 
     fun stopBroadcast()
 

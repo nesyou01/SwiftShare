@@ -3,6 +3,10 @@ package com.nesyou.swiftshare.ui.receive.pair
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
@@ -28,9 +32,10 @@ class PairPresenter(
     @Composable
     override fun present(): PairState {
         val overlayHost = LocalOverlayHost.current
+        var code by rememberSaveable { mutableStateOf<String?>(null) }
 
         LaunchedEffect(Unit) {
-            broadcastRepository.startBroadcast()
+            code = broadcastRepository.startBroadcast()
         }
 
         DisposableEffect(Unit) {
@@ -55,6 +60,7 @@ class PairPresenter(
 
 
         return PairState(
+            code = code
         ) { event ->
             when (event) {
                 PairEvent.PopBackStack -> navigator.pop()
