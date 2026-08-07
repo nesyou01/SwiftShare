@@ -23,13 +23,15 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun CategoryTabs(
+    modifier: Modifier,
     selected: FileType,
     onSelect: (FileType) -> Unit
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier
+        modifier = modifier
             .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 14.dp)
     ) {
         FILE_TYPES.forEach {
             val isSelected = it == selected

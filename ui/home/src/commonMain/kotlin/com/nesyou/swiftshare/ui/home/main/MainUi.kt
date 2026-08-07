@@ -104,7 +104,9 @@ private fun MainTopBar(modifier: Modifier = Modifier) {
             Icon(
                 painter = painterResource(Res.drawable.ic_network),
                 contentDescription = null,
-                modifier = Modifier.size(24.0.dp)
+                modifier = Modifier
+                    .padding(start = 10.dp, end = 4.dp)
+                    .size(24.0.dp)
             )
         },
         title = {

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.compose.itemKey
 import com.appxup.swiftshare.ui.core.components.AppButton
 import com.appxup.swiftshare.ui.core.components.BackIconButton
+import com.appxup.swiftshare.ui.core.components.ignoreParentPadding
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.grant_access
 import com.nesyou.swiftshare.common.resources.ic_shield_check
@@ -216,7 +217,8 @@ private fun FilesPickerUiPermissionsGranted(
         ) {
             CategoryTabs(
                 selected = state.selectedFileType,
-                onSelect = { eventSink(FilesPickerEvent.ChangeFileType(it)) }
+                onSelect = { eventSink(FilesPickerEvent.ChangeFileType(it)) },
+                modifier = Modifier.ignoreParentPadding(16.dp)
             )
         }
 
