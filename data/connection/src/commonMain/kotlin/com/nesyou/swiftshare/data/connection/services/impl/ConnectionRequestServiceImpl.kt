@@ -24,7 +24,7 @@ class ConnectionRequestServiceImpl : ConnectionRequestService {
             while (true) {
                 val r = _receiveAskEvent.receive()
 
-                if (r.id == id) {
+                if (r.id == null || r.id == id) {
                     result = r
                     break
                 }
@@ -35,7 +35,7 @@ class ConnectionRequestServiceImpl : ConnectionRequestService {
     override suspend fun acceptReceive(id: String) =
         _receiveAskEvent.send(ReceiveAskEvent.Accept(id))
 
-    override suspend fun declineReceive(id: String) =
+    override suspend fun declineReceive(id: String?) =
         _receiveAskEvent.send(ReceiveAskEvent.Decline(id))
 
 

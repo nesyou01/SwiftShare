@@ -13,17 +13,15 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class PlatformShareDiscoveryService(
-    context: Context
+    private val context: Context
 ) : SharedShareDiscoveryService() {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
     private val wifiManager = context.applicationContext
         .getSystemService(Context.WIFI_SERVICE) as WifiManager
 
 
-    private val multicastLock = wifiManager
-        .createMulticastLock(NSDConstants.MULTICAST_LOCK).apply {
-            setReferenceCounted(true)
-        }
+    private var multicastLock: WifiManager.MulticastLock? = null
+
 
     private val discoveryListener = object : NsdManager.DiscoveryListener {
         override fun onStartDiscoveryFailed(type: String, code: Int) {
@@ -66,7 +64,7 @@ class PlatformShareDiscoveryService(
     }
 
     override fun start() {
-        multicastLock.acquire()
+        acquireMulticastLock()
         nsdManager.discoverServices(
             NSDConstants.SERVICE_TYPE,
             NsdManager.PROTOCOL_DNS_SD,
@@ -77,8 +75,25 @@ class PlatformShareDiscoveryService(
     override fun stop() {
         nsdManager.stopServiceDiscovery(discoveryListener)
 
-        if (multicastLock.isHeld) {
-            multicastLock.release()
+        releaseMulticastLock()
+    }
+
+    private fun acquireMulticastLock() {
+        val wifiManager = context.applicationContext
+            .getSystemService(Context.WIFI_SERVICE) as WifiManager
+
+        multicastLock = wifiManager.createMulticastLock("nsd-lock").apply {
+            setReferenceCounted(false)
+            acquire()
         }
+    }
+
+    private fun releaseMulticastLock() {
+        multicastLock?.let {
+            if (it.isHeld) {
+                it.release()
+            }
+        }
+        multicastLock = null
     }
 }

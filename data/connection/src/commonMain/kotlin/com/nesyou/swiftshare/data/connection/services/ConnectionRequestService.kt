@@ -15,6 +15,6 @@ interface ConnectionRequestService {
 
     suspend fun acceptReceive(id: String)
 
-    suspend fun declineReceive(id: String)
+    suspend fun declineReceive(id: String? = null)
 
 }
