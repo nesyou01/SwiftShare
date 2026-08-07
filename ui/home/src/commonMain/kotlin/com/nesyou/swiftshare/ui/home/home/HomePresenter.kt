@@ -1,7 +1,9 @@
 package com.nesyou.swiftshare.ui.home.home
 
 import androidx.compose.runtime.Composable
+import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
+import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
@@ -20,7 +22,11 @@ class HomePresenter(
         return HomeState(
         ) { event ->
             when (event) {
-                else -> {}
+                HomeEvent.ReceiveFiles ->
+                    navigator.goTo(PairScreen)
+
+                HomeEvent.SendFiles ->
+                    navigator.goTo(FilesPickerScreen)
             }
         }
     }

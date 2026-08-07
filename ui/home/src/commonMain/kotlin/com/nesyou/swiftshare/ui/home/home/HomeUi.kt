@@ -2,7 +2,6 @@ package com.nesyou.swiftshare.ui.home.home
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,10 +29,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,6 +60,7 @@ import com.nesyou.swiftshare.common.resources.scan_qr_code
 import com.nesyou.swiftshare.common.resources.send_files
 import com.nesyou.swiftshare.common.resources.upgrade
 import com.nesyou.swiftshare.common.resources.view_history
+import com.nesyou.swiftshare.ui.home.components.ActionTile
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -118,6 +113,7 @@ fun HomeUi(state: HomeState, modifier: Modifier = Modifier) {
                     label = stringResource(Res.string.send_files),
                     icon = Res.drawable.ic_upload_filled,
                     brush = PRIMARY_BRUSH,
+                    onClick = { eventSink(HomeEvent.SendFiles) }
                 )
 
                 Spacer(Modifier.width(16.0.dp))
@@ -128,7 +124,8 @@ fun HomeUi(state: HomeState, modifier: Modifier = Modifier) {
                     icon = Res.drawable.ic_download_filled,
                     brush = SolidColor(MaterialTheme.colorScheme.surfaceContainerHighest),
                     borderStroke = BorderStroke(2.0.dp, MaterialTheme.colorScheme.outlineVariant),
-                    contentColor = MaterialTheme.colorScheme.surfaceDim
+                    contentColor = MaterialTheme.colorScheme.surfaceDim,
+                    onClick = { eventSink(HomeEvent.ReceiveFiles) }
                 )
             }
 
@@ -270,59 +267,6 @@ private fun DeviceHeaderCard() {
                 painter = painterResource(Res.drawable.ic_arrows_left_right),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.surfaceDim,
-            )
-        }
-    }
-}
-
-@Composable
-private fun ActionTile(
-    modifier: Modifier = Modifier,
-    label: String,
-    icon: DrawableResource,
-    brush: Brush,
-    shape: Shape = MaterialTheme.shapes.medium,
-    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
-    borderStroke: BorderStroke? = null,
-) {
-    Box(
-        modifier = modifier
-            .aspectRatio(1.05f)
-            .background(brush, shape)
-            .then(if (borderStroke == null) Modifier else Modifier.border(borderStroke, shape))
-            .clip(shape)
-            .clickable {},
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = contentColor.copy(alpha = 0.16f),
-                modifier = Modifier.width(52.dp)
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(icon),
-                        contentDescription = label,
-                        tint = contentColor,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = label,
-                style = MaterialTheme.typography.titleMedium,
-                color = contentColor,
             )
         }
     }

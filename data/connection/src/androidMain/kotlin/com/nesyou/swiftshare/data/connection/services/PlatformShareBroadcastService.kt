@@ -20,6 +20,11 @@ class PlatformShareBroadcastService(
     }
 
     override fun stop() {
+        val intent = Intent(
+            appContext,
+            PlatformNSDService::class.java,
+        )
+        appContext.stopService(intent)
     }
 
     companion object {

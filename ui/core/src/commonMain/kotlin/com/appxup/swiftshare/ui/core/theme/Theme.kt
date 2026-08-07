@@ -22,6 +22,7 @@ val DarkColorScheme = darkColorScheme(
     onPrimary = Color(0xFF00285C),
     primaryContainer = Color(0xFF152C51),
     onPrimaryContainer = Color(0xFFADC6FF),
+    primaryFixed = Color.White,
 
     secondary = Color(0xFFC4C6CE),
     onSecondary = Color(0xFF121212),

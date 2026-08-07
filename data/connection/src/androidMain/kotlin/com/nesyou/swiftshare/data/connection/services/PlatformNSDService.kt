@@ -39,7 +39,8 @@ class PlatformNSDService : Service() {
         super.onDestroy()
         try {
             nsdManager.unregisterService(registrationListener)
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -51,11 +52,15 @@ class PlatformNSDService : Service() {
             port = NSDConstants.SERVICE_PORT
         }
 
-        nsdManager.registerService(
-            serviceInfo,
-            NsdManager.PROTOCOL_DNS_SD,
-            registrationListener
-        )
+        try {
+            nsdManager.registerService(
+                serviceInfo,
+                NsdManager.PROTOCOL_DNS_SD,
+                registrationListener
+            )
+        } catch (e: Exception) {
+            AppLogger.e(e, "NSDService")
+        }
 
         return super.onStartCommand(intent, flags, startId)
     }

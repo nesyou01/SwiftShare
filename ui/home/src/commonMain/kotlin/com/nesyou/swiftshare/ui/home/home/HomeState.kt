@@ -13,5 +13,7 @@ data class HomeState(
 @Immutable
 sealed interface HomeEvent : CircuitUiEvent {
 
+    data object SendFiles : HomeEvent
+    data object ReceiveFiles : HomeEvent
 
 }
