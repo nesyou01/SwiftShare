@@ -20,7 +20,7 @@ data object FilesPickerScreen : AppScreen
 
 @Serializable
 @Parcelize
-data object SelectReceiverScreen : AppScreen
+data class SelectReceiverScreen(val ids: List<Long>) : AppScreen
 
 
 @Serializable

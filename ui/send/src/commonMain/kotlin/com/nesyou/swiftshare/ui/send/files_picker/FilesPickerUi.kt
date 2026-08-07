@@ -80,12 +80,10 @@ fun FilesPickerUi(state: FilesPickerState, modifier: Modifier = Modifier) {
             )
         },
         bottomBar = {
-            if (state.isPermissionsGranted == true &&
-                selectedMediaSize > 0
-            ) {
+            if (state.isPermissionsGranted == true && selectedMediaSize > 0) {
                 SelectionBar(
                     count = selectedMediaSize,
-                    onNext = {},
+                    onNext = { eventSink(FilesPickerEvent.Send) },
                     totalSize = { state.selectedMedia.sumOf { it.size } },
                     hazeState = hazeState
                 )

@@ -22,7 +22,8 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class SelectReceiverPresenter(
     @Assisted private val navigator: Navigator,
-    private val discoveryRepository: DiscoveryRepository
+    @Assisted private val ids: List<Long>,
+    private val discoveryRepository: DiscoveryRepository,
 ) : Presenter<SelectReceiverState> {
 
     @Composable
@@ -64,7 +65,7 @@ class SelectReceiverPresenter(
 
 @Inject
 class SelectReceiverPresenterFactory(
-    private val mainPresenter: (Navigator) -> SelectReceiverPresenter,
+    private val mainPresenter: (Navigator, List<Long>) -> SelectReceiverPresenter,
 ) : Presenter.Factory {
 
     override fun create(
@@ -72,7 +73,7 @@ class SelectReceiverPresenterFactory(
         navigator: Navigator,
         context: CircuitContext
     ): Presenter<*>? = when (screen) {
-        is SelectReceiverScreen -> mainPresenter(navigator)
+        is SelectReceiverScreen -> mainPresenter(navigator, screen.ids)
         else -> null
     }
 

@@ -13,7 +13,9 @@ import com.nesyou.swiftshare.common.domain.models.FileType
 import com.nesyou.swiftshare.common.domain.models.Media
 import com.nesyou.swiftshare.data.media.repositories.MediaRepository
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
+import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.nesyou.swiftshare.ui.send.utils.StoragePermission
+import com.slack.circuit.retained.rememberRetained
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
@@ -39,12 +41,12 @@ class FilesPickerPresenter(
             remember(factory) { factory.createPermissionsController() }
         var isPermissionsGranted by rememberSaveable { mutableStateOf<Boolean?>(null) }
         val scope = rememberStableCoroutineScope()
-        var selectedFileType by remember { mutableStateOf(FileType.ALL) }
+        var selectedFileType by rememberRetained { mutableStateOf(FileType.ALL) }
         val media =
             remember(selectedFileType) {
                 mediaRepository.getMediaByType(selectedFileType)
             }.collectAsLazyPagingItems()
-        val selectedMedia = remember { mutableStateListOf<Media>() }
+        val selectedMedia = rememberRetained { mutableStateListOf<Media>() }
 
         BindEffect(permissionsController)
 
@@ -83,6 +85,11 @@ class FilesPickerPresenter(
                         selectedMedia.add(event.media)
                     else
                         selectedMedia.removeAt(index)
+                }
+
+                FilesPickerEvent.Send -> {
+                    val ids = selectedMedia.map { it.id }
+                    navigator.goTo(SelectReceiverScreen(ids))
                 }
             }
         }

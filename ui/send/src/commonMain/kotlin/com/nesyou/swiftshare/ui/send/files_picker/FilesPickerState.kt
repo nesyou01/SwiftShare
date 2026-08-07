@@ -24,6 +24,7 @@ sealed interface FilesPickerEvent : CircuitUiEvent {
     data object PopBackStack : FilesPickerEvent
 
     data object GrantPermissions : FilesPickerEvent
+    data object Send : FilesPickerEvent
 
     data class ToggleMediaSelect(val media: Media) : FilesPickerEvent
 
