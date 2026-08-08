@@ -91,7 +91,9 @@ fun PairUi(state: PairState, modifier: Modifier = Modifier) {
         ) {
             PairTopHeaderText()
 
-            QRCode()
+            QRCode(
+                qrData = state.qrData
+            )
 
             DeviceCode(
                 code = state.code

@@ -51,7 +51,7 @@ class DiscoveryRepositoryImpl(
             try {
                 val request = RequestSendData(
                     deviceName = deviceName(),
-                    deviceType = currentDeviceType().value,
+                    deviceType = currentDeviceType().name,
                     fileName = "name hh"
                 )
 

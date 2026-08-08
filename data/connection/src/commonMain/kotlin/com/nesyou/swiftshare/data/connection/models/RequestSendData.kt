@@ -5,6 +5,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class RequestSendData(
     val deviceName: String,
-    val deviceType: Int,
+    val deviceType: String,
     val fileName: String
 )

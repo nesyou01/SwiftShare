@@ -33,9 +33,11 @@ class PairPresenter(
     override fun present(): PairState {
         val overlayHost = LocalOverlayHost.current
         var code by rememberSaveable { mutableStateOf<String?>(null) }
+        var qrData by rememberSaveable { mutableStateOf<String?>(null) }
 
         LaunchedEffect(Unit) {
             code = broadcastRepository.startBroadcast()
+            qrData = broadcastRepository.getQRData(code!!)
         }
 
         DisposableEffect(Unit) {
@@ -60,7 +62,8 @@ class PairPresenter(
 
 
         return PairState(
-            code = code
+            code = code,
+            qrData =qrData
         ) { event ->
             when (event) {
                 PairEvent.PopBackStack -> navigator.pop()

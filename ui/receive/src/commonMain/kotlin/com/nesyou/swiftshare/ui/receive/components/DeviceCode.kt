@@ -27,7 +27,10 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun DeviceCode(modifier: Modifier = Modifier, code: String?) {
+internal fun DeviceCode(
+    modifier: Modifier = Modifier,
+    code: String?
+) {
 
     Crossfade(code) {
         if (it != null) {

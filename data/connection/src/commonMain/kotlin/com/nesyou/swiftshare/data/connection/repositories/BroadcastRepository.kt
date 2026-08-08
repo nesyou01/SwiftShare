@@ -14,6 +14,8 @@ interface BroadcastRepository {
      */
     suspend fun startBroadcast(): String
 
+    suspend fun getQRData(code: String): String
+
     fun stopBroadcast()
 
     suspend fun acceptReceive(id: String)
