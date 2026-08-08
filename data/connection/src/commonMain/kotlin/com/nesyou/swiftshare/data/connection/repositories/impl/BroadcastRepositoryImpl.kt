@@ -6,6 +6,7 @@ import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
 import com.nesyou.swiftshare.data.connection.server.LocalServer
 import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
 import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
+import com.nesyou.swiftshare.data.connection.utils.Crypto
 import com.nesyou.swiftshare.data.connection.utils.getWifiIpAddress
 import com.nesyou.swiftshare.data.core.AppDispatchers
 import com.nesyou.swiftshare.data.core.utils.AppLogger
@@ -60,7 +61,7 @@ class BroadcastRepositoryImpl(
             type = currentDeviceType()
         )
 
-        json.encodeToString(info)
+        Crypto.encrypt(json.encodeToString(info))
     }
 
     override fun stopBroadcast() = shareBroadcastService.stop()

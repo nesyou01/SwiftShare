@@ -28,6 +28,9 @@ kotlin {
 
                 implementation(libs.ktor.client.core)
 
+                implementation(libs.cryptography.core)
+                implementation(libs.cryptography.provider)
+
                 implementation(libs.kotlinx.serialization)
             }
         }
