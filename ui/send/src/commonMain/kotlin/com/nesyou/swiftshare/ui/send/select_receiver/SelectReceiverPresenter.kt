@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
+import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
 import com.nesyou.swiftshare.ui.send.overlays.WaitRequestOverlay
 import com.slack.circuit.overlay.LocalOverlayHost
@@ -44,7 +45,8 @@ class SelectReceiverPresenter(
         ) { event ->
             when (event) {
                 SelectReceiverEvent.PopBackStack -> navigator.pop()
-                SelectReceiverEvent.ScanQRCode -> TODO()
+                SelectReceiverEvent.ScanQRCode ->
+                    navigator.goTo(QRScannerScreen)
                 is SelectReceiverEvent.Send -> scope.launch parent@{
                     val waitJob = launch {
                         overlayHost.show(WaitRequestOverlay())

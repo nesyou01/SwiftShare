@@ -10,6 +10,7 @@
     <string name="upgrade">Upgrade</string>
     <string name="device_code_upercase">DEVICE CODE</string>
     <string name="next">Next</string>
+    <string name="qr_scanner">QR Scanner</string>
     <string name="cancel_request">Cancel Request</string>
     <string name="scanning">Scanning</string>
     <string name="waiting_for_receiver">Waiting for receiver to accept...</string>

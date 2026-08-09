@@ -5,6 +5,8 @@ import com.nesyou.swiftshare.ui.send.active_transfer.ActiveTransferPresenterFact
 import com.nesyou.swiftshare.ui.send.active_transfer.ActiveTransferUiFactory
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerPresenterFactory
 import com.nesyou.swiftshare.ui.send.files_picker.FilesPickerUiFactory
+import com.nesyou.swiftshare.ui.send.qrscanner.QRScannerPresenterFactory
+import com.nesyou.swiftshare.ui.send.qrscanner.QRScannerUiFactory
 import com.nesyou.swiftshare.ui.send.select_receiver.SelectReceiverPresenterFactory
 import com.nesyou.swiftshare.ui.send.select_receiver.SelectReceiverUiFactory
 import com.slack.circuit.runtime.presenter.Presenter
@@ -24,6 +26,17 @@ interface UiSendComponent {
     @IntoSet
     @ActivityScope
     fun providesFilesPickerPresenterFactory(impl: FilesPickerPresenterFactory): Presenter.Factory = impl
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesQRScannerUiFactory(impl: QRScannerUiFactory): Ui.Factory = impl
+
+
+    @Provides
+    @IntoSet
+    @ActivityScope
+    fun providesQRScannerPresenterFactory(impl: QRScannerPresenterFactory): Presenter.Factory = impl
 
 
     @Provides

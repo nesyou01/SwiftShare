@@ -22,6 +22,7 @@ kotlin {
                 implementation(libs.moko.permissions.compose)
 
                 implementation(libs.haze.blur)
+                implementation(libs.qrkit)
 
                 implementation(libs.paging.compose)
             }
