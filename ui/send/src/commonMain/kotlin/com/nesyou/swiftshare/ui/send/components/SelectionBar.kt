@@ -32,10 +32,10 @@ import com.nesyou.swiftshare.common.resources.files_selected
 import com.nesyou.swiftshare.common.resources.ic_arrow_next
 import com.nesyou.swiftshare.common.resources.next
 import com.nesyou.swiftshare.common.resources.total_size
+import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.HazeColorEffect
-import dev.chrisbanes.haze.blur.blurEffect
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -60,15 +60,14 @@ internal fun SelectionBar(
             .fillMaxWidth()
             .padding(start = 25.dp, end = 25.dp, bottom = 10.dp)
             .clip(MaterialTheme.shapes.large)
-            .hazeEffect(state = hazeState) {
-                blurEffect {
-                    blurRadius = 24.0.dp
-                    colorEffects = listOf(
-                        HazeColorEffect.tint(containerColor.copy(0.8F))
-                    )
-                }
-            },
-    ) {
+            .hazeBlur(
+                input = HazeInput.Sources(hazeState),
+                style = HazeBlurStyle {
+                    backgroundColor(containerColor.copy(alpha = 0.8f))
+                    blurRadius(24.dp)
+                },
+            ),
+        ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

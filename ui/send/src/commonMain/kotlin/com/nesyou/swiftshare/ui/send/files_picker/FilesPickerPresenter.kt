@@ -10,7 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.nesyou.swiftshare.common.domain.models.FileType
-import com.nesyou.swiftshare.common.domain.models.Media
+import com.nesyou.swiftshare.common.domain.models.StableMedia
 import com.nesyou.swiftshare.data.media.repositories.MediaRepository
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
@@ -46,7 +46,7 @@ class FilesPickerPresenter(
             remember(selectedFileType) {
                 mediaRepository.getMediaByType(selectedFileType)
             }.collectAsLazyPagingItems()
-        val selectedMedia = rememberRetained { mutableStateListOf<Media>() }
+        val selectedMedia = rememberRetained { mutableStateListOf<StableMedia>() }
 
         BindEffect(permissionsController)
 

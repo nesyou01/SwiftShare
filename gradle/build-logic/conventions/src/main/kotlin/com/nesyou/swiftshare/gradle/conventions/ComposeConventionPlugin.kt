@@ -18,7 +18,10 @@ class ComposeConventionPlugin : Plugin<Project> {
 
 fun Project.configureCompose() {
     composeCompiler {
-
+        includeSourceInformation.set(true)
+        stabilityConfigurationFiles.add {
+            rootProject.file("compose-stability.conf")
+        }
     }
 }
 

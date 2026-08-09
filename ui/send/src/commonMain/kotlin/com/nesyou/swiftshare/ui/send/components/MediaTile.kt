@@ -23,19 +23,18 @@ import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.AppCheckBox
 import com.appxup.swiftshare.ui.core.components.AsyncImage
 import com.nesyou.swiftshare.common.domain.models.FileType
+import com.nesyou.swiftshare.common.domain.models.StableMedia
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.ic_audio
 import com.nesyou.swiftshare.common.resources.ic_document
 import com.nesyou.swiftshare.common.resources.ic_image
 import com.nesyou.swiftshare.common.resources.ic_video
-import com.nesyou.swiftshare.data.media.local.entities.MediaEntity
 import org.jetbrains.compose.resources.painterResource
-
 
 @Composable
 internal fun MediaTile(
     modifier: Modifier = Modifier,
-    media: MediaEntity,
+    media: StableMedia,
     isSelected: Boolean,
     onToggle: () -> Unit,
 ) {

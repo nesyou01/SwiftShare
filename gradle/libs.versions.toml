@@ -69,7 +69,7 @@ kotlininject-runtime = { module = "me.tatarka.inject:kotlin-inject-runtime", ver
 moko-permissions = { module = "dev.icerock.moko:permissions", version.ref = "mokoPermissions" }
 moko-permissions-compose = { module = "dev.icerock.moko:permissions-compose", version.ref = "mokoPermissions" }
 
-haze-blur = "dev.chrisbanes.haze:haze-blur:2.0.0-alpha03"
+haze-blur = "dev.chrisbanes.haze:haze-blur:2.0.0-alpha04"
 
 paging-common = { module = "androidx.paging:paging-common", version.ref = "paging" }
 paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }

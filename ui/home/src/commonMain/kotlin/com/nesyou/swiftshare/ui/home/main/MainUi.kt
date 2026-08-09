@@ -36,10 +36,10 @@ import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
+import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.HazeColorEffect
-import dev.chrisbanes.haze.blur.blurEffect
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.collections.immutable.persistentListOf
@@ -127,14 +127,12 @@ private fun MainBottomBar(
 
     NavigationBar(
         containerColor = Color.Transparent,
-        modifier = Modifier.hazeEffect(state = hazeState) {
-            blurEffect {
-                blurRadius = 24.0.dp
-                colorEffects = listOf(
-                    HazeColorEffect.tint(containerColor.copy(alpha = 0.8f))
-                )
-            }
-        }
+        modifier = Modifier.hazeBlur(
+            input = HazeInput.Sources(hazeState),
+            style = HazeBlurStyle {
+                backgroundColor(containerColor)
+            },
+        ),
     ) {
         BottomNavItems.forEachIndexed { index, item ->
             val selected = selectedIndex == index
