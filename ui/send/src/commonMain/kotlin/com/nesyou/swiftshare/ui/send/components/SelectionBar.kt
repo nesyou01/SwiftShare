@@ -63,8 +63,7 @@ internal fun SelectionBar(
             .hazeBlur(
                 input = HazeInput.Sources(hazeState),
                 style = HazeBlurStyle {
-                    backgroundColor(containerColor.copy(alpha = 0.8f))
-                    blurRadius(24.dp)
+                    backgroundColor(containerColor)
                 },
             ),
         ) {

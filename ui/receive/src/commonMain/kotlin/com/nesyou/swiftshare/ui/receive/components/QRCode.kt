@@ -13,23 +13,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.alexzhirkevich.qrose.options.QrBallShape
-import io.github.alexzhirkevich.qrose.options.QrBrush
-import io.github.alexzhirkevich.qrose.options.QrFrameShape
-import io.github.alexzhirkevich.qrose.options.circle
-import io.github.alexzhirkevich.qrose.options.roundCorners
-import io.github.alexzhirkevich.qrose.options.solid
-import io.github.alexzhirkevich.qrose.rememberQrCodePainter
+import qrgenerator.qrkitpainter.QrKitBrush
+import qrgenerator.qrkitpainter.QrKitColors
+import qrgenerator.qrkitpainter.rememberQrKitPainter
+import qrgenerator.qrkitpainter.solidBrush
 
 @Composable
 fun QRCode(modifier: Modifier = Modifier, qrData: String?) {
+    val darkColor = MaterialTheme.colorScheme.onSurface
     val qrcodePainter = qrData?.let {
-        rememberQrCodePainter(
-            data = it,
-            ballShape = QrBallShape.circle(),
-            frameShape = QrFrameShape.roundCorners(.25f),
-            darkBrush = QrBrush.solid(MaterialTheme.colorScheme.onSurface)
-        )
+        rememberQrKitPainter(data = it) {
+            colors = QrKitColors(
+                darkBrush = QrKitBrush.solidBrush(darkColor)
+            )
+        }
     }
 
     Card(

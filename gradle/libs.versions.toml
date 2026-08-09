@@ -61,7 +61,7 @@ androidx-room-paging = { module = "androidx.room:room-paging", version.ref = "ro
 
 kotlinx-serialization = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0"
 
-qrose = "io.github.alexzhirkevich:qrose:1.1.2"
+qrkit = "network.chaintech:qr-kit:3.1.3"
 
 kotlininject-compiler = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp", version.ref = "kotlininject" }
 kotlininject-runtime = { module = "me.tatarka.inject:kotlin-inject-runtime", version.ref = "kotlininject" }
