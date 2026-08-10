@@ -63,16 +63,20 @@ fun QRScannerUi(
                 .fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            CircularWavyProgressIndicator()
+            if (state.isPermissionsGranted == true) {
+                CircularWavyProgressIndicator()
 
-            QRScanner(
-                onScanned = {
-                    println("UNESS ${it}")
-                    true
-                },
-                cameraPosition = CameraPosition.BACK,
-                modifier = Modifier.fillMaxSize()
-            )
+                QRScanner(
+                    onScanned = {
+                        println("UNESS ${it}")
+                        true
+                    },
+                    cameraPosition = CameraPosition.BACK,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+// TODO
+            }
         }
     }
 }

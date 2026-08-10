@@ -76,6 +76,7 @@ kotlininject-compiler = { module = "me.tatarka.inject:kotlin-inject-compiler-ksp
 kotlininject-runtime = { module = "me.tatarka.inject:kotlin-inject-runtime", version.ref = "kotlininject" }
 
 moko-permissions = { module = "dev.icerock.moko:permissions", version.ref = "mokoPermissions" }
+moko-permissions-camera = { module = "dev.icerock.moko:permissions-camera", version.ref = "mokoPermissions" }
 moko-permissions-compose = { module = "dev.icerock.moko:permissions-compose", version.ref = "mokoPermissions" }
 
 haze-blur = "dev.chrisbanes.haze:haze-blur:2.0.0-alpha04"

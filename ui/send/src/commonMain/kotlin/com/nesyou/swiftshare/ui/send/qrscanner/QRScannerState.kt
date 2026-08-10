@@ -7,6 +7,7 @@ import com.slack.circuit.runtime.CircuitUiState
 
 @Stable
 data class QRScannerState(
+    val isPermissionsGranted: Boolean?,
     val eventSink: (QRScannerEvent) -> Unit,
 ) : CircuitUiState
 

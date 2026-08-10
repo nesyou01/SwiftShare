@@ -19,6 +19,9 @@ kotlin {
                 implementation(projects.data.connection)
                 implementation(projects.lib.scanner)
 
+                implementation(libs.moko.permissions.compose)
+                implementation(libs.moko.permissions.camera)
+
                 implementation(libs.moko.permissions)
                 implementation(libs.moko.permissions.compose)
 
