@@ -16,8 +16,9 @@ import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
 import me.tatarka.inject.annotations.Inject
 import org.jetbrains.compose.resources.stringResource
-import qrscanner.CameraLens
-import qrscanner.QrScanner
+import org.publicvalue.multiplatform.qrcode.CameraPosition
+import org.publicvalue.multiplatform.qrcode.CodeType
+import org.publicvalue.multiplatform.qrcode.Scanner
 
 @Inject
 class QRScannerUiFactory : Ui.Factory {
@@ -37,14 +38,12 @@ class QRScannerUiFactory : Ui.Factory {
 
 
 @Composable
-expect fun test()
-@Composable
 fun QRScannerUi(
     modifier: Modifier = Modifier,
     state: QRScannerState,
 ) {
     val eventSink = state.eventSink
-test()
+
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -53,18 +52,15 @@ test()
             )
         }
     ) { padding ->
-        QrScanner(
+        Scanner(
             modifier = Modifier.padding(padding),
-            flashlightOn = false,
-            cameraLens = CameraLens.Back,
-            openImagePicker = false,
-            onCompletion = {
-                println("UNESS HH ${it}")
+            onScanned = {
+                println("UNESS ${it}")
+                true
             },
-            onFailure = {
-                println("UNESS onFailure ${it}")
-            },
-            imagePickerHandler = {}
+            cameraPosition = CameraPosition.BACK,
+            enableTorch = false,
+            types = listOf(CodeType.QR)
         )
     }
 }

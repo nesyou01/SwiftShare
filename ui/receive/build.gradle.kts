@@ -15,7 +15,8 @@ kotlin {
             dependencies {
                 api(projects.ui.core)
 
-                implementation(libs.qrkit)
+                implementation(libs.qrose)
+                implementation(libs.qrose.oned)
 
                 api(projects.data.connection)
             }
