@@ -17,13 +17,12 @@ kotlin {
 
                 api(projects.data.media)
                 implementation(projects.data.connection)
+                implementation(projects.lib.scanner)
 
                 implementation(libs.moko.permissions)
                 implementation(libs.moko.permissions.compose)
 
                 implementation(libs.haze.blur)
-
-                implementation(libs.scanner)
 
                 implementation(libs.paging.compose)
             }

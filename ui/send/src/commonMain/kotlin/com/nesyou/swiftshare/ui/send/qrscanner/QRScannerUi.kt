@@ -1,14 +1,20 @@
 package com.nesyou.swiftshare.ui.send.qrscanner
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.qr_scanner
+import com.nesyou.swiftshare.lib.scanner.QRScanner
 import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -17,8 +23,6 @@ import com.slack.circuit.runtime.ui.ui
 import me.tatarka.inject.annotations.Inject
 import org.jetbrains.compose.resources.stringResource
 import org.publicvalue.multiplatform.qrcode.CameraPosition
-import org.publicvalue.multiplatform.qrcode.CodeType
-import org.publicvalue.multiplatform.qrcode.Scanner
 
 @Inject
 class QRScannerUiFactory : Ui.Factory {
@@ -37,6 +41,7 @@ class QRScannerUiFactory : Ui.Factory {
 }
 
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun QRScannerUi(
     modifier: Modifier = Modifier,
@@ -52,16 +57,23 @@ fun QRScannerUi(
             )
         }
     ) { padding ->
-        Scanner(
-            modifier = Modifier.padding(padding),
-            onScanned = {
-                println("UNESS ${it}")
-                true
-            },
-            cameraPosition = CameraPosition.BACK,
-            enableTorch = false,
-            types = listOf(CodeType.QR)
-        )
+        Box(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularWavyProgressIndicator()
+
+            QRScanner(
+                onScanned = {
+                    println("UNESS ${it}")
+                    true
+                },
+                cameraPosition = CameraPosition.BACK,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
     }
 }
 

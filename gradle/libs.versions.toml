@@ -14,7 +14,6 @@ ksp = "2.3.9"
 circuit = "0.36.0"
 mokoPermissions = "0.20.1"
 room = "2.8.4"
-scanner = "0.7.1"
 sqlite = "2.7.0"
 paging = "3.5.0"
 coil = "3.5.0"
@@ -22,6 +21,8 @@ ktorServer = "3.5.2"
 ktor = "3.5.2"
 cryptography = "0.6.0"
 qrose = "1.1.2"
+mlkit = "17.3.0"
+camerax = "1.6.1"
 
 [libraries]
 coroutines-core = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
@@ -43,12 +44,17 @@ circuitx-gestureNavigation = { module = "com.slack.circuit:circuitx-gesture-navi
 circuit-overlay = { module = "com.slack.circuit:circuit-overlay", version.ref = "circuit" }
 circuit-serialization = { module = "com.slack.circuit:circuit-serialization", version.ref = "circuit" }
 
+mlkit-barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkit" }
 
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 
 kermit = "co.touchlab:kermit:2.1.0"
+
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camera-compose = { module = "androidx.camera:camera-compose", version.ref = "camerax" }
+camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
 
 
 android-multiplatform-gradlePlugin = { module = "com.android.kotlin.multiplatform.library:com.android.kotlin.multiplatform.library.gradle.plugin", version.ref = "agp" }
@@ -99,7 +105,6 @@ cryptography-provider = { module = "dev.whyoleg.cryptography:cryptography-provid
 kotlinx-collections = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1"
 
 filekit = "io.github.vinceglb:filekit-core:0.14.2"
-scanner = { module = "io.github.kalinjul.easyqrscan:scanner", version.ref = "scanner" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
