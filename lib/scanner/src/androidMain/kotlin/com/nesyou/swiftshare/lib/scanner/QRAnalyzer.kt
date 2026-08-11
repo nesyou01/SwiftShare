@@ -20,13 +20,12 @@ class QRAnalyzer(
 
     private val scanner = BarcodeScanning.getClient(options)
 
-    // Prevent queuing multiple frames while one is still processing
     private val isProcessing = AtomicBoolean(false)
-
+    private val hasScanned = AtomicBoolean(false)
 
     @OptIn(ExperimentalGetImage::class)
     override fun analyze(imageProxy: ImageProxy) {
-        if (!isProcessing.compareAndSet(false, true)) {
+        if (hasScanned.get() || !isProcessing.compareAndSet(false, true)) {
             imageProxy.close()
             return
         }
@@ -43,8 +42,10 @@ class QRAnalyzer(
             barcodes
                 .firstNotNullOfOrNull { it.rawValue }
                 ?.let {
-                    if (onScanned(it))
+                    if (hasScanned.compareAndSet(false, true)) {
+                        onScanned(it)
                         scanner.close()
+                    }
                 }
         }.addOnCompleteListener {
             imageProxy.close()

@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nesyou.swiftshare.data.connection.contants.QRConstants
 import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
-import com.nesyou.swiftshare.ui.navigation.results.QRScreenPopResult
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
@@ -67,7 +66,7 @@ class QRScannerPresenter(
                 is QRScannerEvent.QRDataScanned -> {
                     if (event.data.startsWith(QRConstants.APP_PREFIX)) {
                         disableScan = true
-                        navigator.pop(QRScreenPopResult(data = event.data))
+                        navigator.pop(QRScannerScreen.Result(data = event.data))
                     }
                 }
             }

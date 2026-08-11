@@ -1,6 +1,7 @@
 package com.nesyou.swiftshare.data.connection.repositories
 
 import com.nesyou.swiftshare.common.domain.models.Device
+import com.nesyou.swiftshare.data.connection.models.FullDeviceInfo
 import kotlinx.coroutines.flow.Flow
 
 interface DiscoveryRepository {
@@ -9,6 +10,8 @@ interface DiscoveryRepository {
 
     fun startDiscovery()
     fun stopDiscovery()
+
+    suspend fun getFullDeviceInfo(qrData: String): FullDeviceInfo?
 
     suspend fun sendRequest(device: Device)
 

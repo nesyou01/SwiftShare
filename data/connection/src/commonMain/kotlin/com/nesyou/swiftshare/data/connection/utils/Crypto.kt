@@ -26,7 +26,7 @@ object Crypto {
 
 
     suspend fun decrypt(
-        encrypted: ByteArray,
+        encrypted: String,
     ): String = getCipher().decrypt(ciphertext = Base64.decodeToByteString(encrypted)).decodeToString()
 
 }

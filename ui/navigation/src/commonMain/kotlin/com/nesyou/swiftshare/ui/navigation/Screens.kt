@@ -1,5 +1,6 @@
 package com.nesyou.swiftshare.ui.navigation
 
+import com.slack.circuit.runtime.screen.PopResult
 import kotlinx.serialization.Serializable
 
 
@@ -34,4 +35,12 @@ data object PairScreen : AppScreen
 
 @Serializable
 @Parcelize
-data object QRScannerScreen : AppScreen
+data object QRScannerScreen : AppScreen {
+
+
+    @Parcelize
+    @Serializable
+    data class Result(
+        val data: String
+    ) : PopResult
+}
