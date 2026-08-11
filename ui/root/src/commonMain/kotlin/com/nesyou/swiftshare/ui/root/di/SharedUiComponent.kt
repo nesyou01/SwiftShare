@@ -6,6 +6,7 @@ import com.nesyou.swiftshare.ui.receive.di.UiReceiveComponent
 import com.nesyou.swiftshare.ui.root.app.AppContent
 import com.nesyou.swiftshare.ui.root.app.SharedAppContent
 import com.nesyou.swiftshare.ui.send.di.UiSendComponent
+import com.nesyou.swiftshare.ui.settings.di.UiSettingsComponent
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.ui.Ui
@@ -16,6 +17,7 @@ import me.tatarka.inject.annotations.Provides
 interface SharedUiComponent :
     UiHomeComponent,
     UiSendComponent,
+    UiSettingsComponent,
     UiReceiveComponent {
 
     @Provides

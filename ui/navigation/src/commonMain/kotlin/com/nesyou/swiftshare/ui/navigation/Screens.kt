@@ -32,6 +32,10 @@ data object ActiveTransferScreen : AppScreen
 @Parcelize
 data object PairScreen : AppScreen
 
+@Serializable
+@Parcelize
+data object SettingsScreen : AppScreen
+
 
 @Serializable
 @Parcelize

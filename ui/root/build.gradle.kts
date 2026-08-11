@@ -23,6 +23,7 @@ kotlin {
                 api(projects.ui.home)
                 api(projects.ui.send)
                 api(projects.ui.receive)
+                api(projects.ui.settings)
 
                 implementation(libs.circuitx.gestureNavigation)
                 implementation(libs.circuit.serialization)

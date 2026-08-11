@@ -31,6 +31,7 @@ import com.nesyou.swiftshare.common.resources.transfer
 import com.nesyou.swiftshare.ui.navigation.AppScreen
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.nesyou.swiftshare.ui.navigation.MainScreen
+import com.nesyou.swiftshare.ui.navigation.SettingsScreen
 import com.slack.circuit.foundation.CircuitContent
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -180,6 +181,6 @@ private val BottomNavItems = persistentListOf(
         label = Res.string.settings,
         icon = Res.drawable.ic_settings,
         activeIcon = Res.drawable.ic_settings_filled,
-        screen = HomeScreen
+        screen = SettingsScreen
     )
 )
