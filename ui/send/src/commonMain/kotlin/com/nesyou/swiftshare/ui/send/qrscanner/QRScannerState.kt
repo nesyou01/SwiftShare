@@ -15,5 +15,6 @@ data class QRScannerState(
 sealed interface QRScannerEvent : CircuitUiEvent {
 
     data object PopBackStack : QRScannerEvent
+    data object GrantPermission : QRScannerEvent
 
 }

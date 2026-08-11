@@ -1,8 +1,10 @@
 package com.nesyou.swiftshare.ui.send.qrscanner
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Scaffold
@@ -11,8 +13,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
+import com.appxup.swiftshare.ui.core.components.GrantPermission
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.camera_access_required
+import com.nesyou.swiftshare.common.resources.camera_access_required_text
+import com.nesyou.swiftshare.common.resources.ic_camera_capture
 import com.nesyou.swiftshare.common.resources.qr_scanner
 import com.nesyou.swiftshare.lib.scanner.QRScanner
 import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
@@ -55,11 +62,11 @@ fun QRScannerUi(
             QRScannerTopBar(
                 onBackClicked = { eventSink(QRScannerEvent.PopBackStack) },
             )
-        }
+        },
+        contentWindowInsets = WindowInsets.statusBars
     ) { padding ->
         Box(
             modifier = Modifier
-                .padding(padding)
                 .fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
@@ -68,14 +75,21 @@ fun QRScannerUi(
 
                 QRScanner(
                     onScanned = {
-                        println("UNESS ${it}")
                         true
                     },
                     cameraPosition = CameraPosition.BACK,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
                 )
             } else {
-// TODO
+                GrantPermission(
+                    onGrantPermissionClicked = { eventSink(QRScannerEvent.GrantPermission) },
+                    text = stringResource(Res.string.camera_access_required_text),
+                    title = stringResource(Res.string.camera_access_required),
+                    icon = Res.drawable.ic_camera_capture,
+                    modifier = Modifier.padding(horizontal = 20.0.dp)
+                )
             }
         }
     }
