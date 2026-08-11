@@ -35,6 +35,7 @@ import com.nesyou.swiftshare.common.resources.total_size
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -63,7 +64,11 @@ internal fun SelectionBar(
             .hazeBlur(
                 input = HazeInput.Sources(hazeState),
                 style = HazeBlurStyle {
-                    backgroundColor(containerColor)
+                    colorEffects(
+                        listOf(
+                            HazeColorEffect.tint(containerColor.copy(0.8F))
+                        )
+                    )
                 },
             ),
         ) {

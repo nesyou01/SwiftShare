@@ -39,6 +39,7 @@ import com.slack.circuit.runtime.ui.ui
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -69,7 +70,6 @@ class MainUiFactory : Ui.Factory {
 fun MainUi(state: MainState, modifier: Modifier = Modifier) {
     val hazeState = rememberHazeState()
     val eventSink = state.eventSink
-    val currentScreen = BottomNavItems[state.selectedIndex].screen
 
     Scaffold(
         modifier = modifier,
@@ -86,7 +86,7 @@ fun MainUi(state: MainState, modifier: Modifier = Modifier) {
     ) { padding ->
         CompositionLocalProvider(LocalBottomBarHeight provides padding.calculateBottomPadding()) {
             CircuitContent(
-                screen = currentScreen,
+                screen = BottomNavItems[state.selectedIndex].screen,
                 onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) },
                 modifier = Modifier
                     .padding(top = padding.calculateTopPadding())
@@ -130,7 +130,11 @@ private fun MainBottomBar(
         modifier = Modifier.hazeBlur(
             input = HazeInput.Sources(hazeState),
             style = HazeBlurStyle {
-                backgroundColor(containerColor)
+                colorEffects(
+                    listOf(
+                        HazeColorEffect.tint(containerColor.copy(0.8F))
+                    )
+                )
             },
         ),
     ) {
