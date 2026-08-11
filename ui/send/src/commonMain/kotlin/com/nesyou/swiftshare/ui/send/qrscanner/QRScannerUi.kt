@@ -75,7 +75,8 @@ fun QRScannerUi(
 
                 QRScanner(
                     onScanned = {
-                        true
+                        eventSink(QRScannerEvent.QRDataScanned(it))
+                        state.disableScan
                     },
                     cameraPosition = CameraPosition.BACK,
                     modifier = Modifier

@@ -32,7 +32,6 @@ fun QRCode(modifier: Modifier = Modifier, qrData: String?) {
         )
     }
 
-
     Card(
         modifier = modifier
             .widthIn(max = 300.dp)

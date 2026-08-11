@@ -8,12 +8,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
 import com.nesyou.swiftshare.ui.navigation.SelectReceiverScreen
+import com.nesyou.swiftshare.ui.navigation.results.QRScreenPopResult
 import com.nesyou.swiftshare.ui.send.overlays.WaitRequestOverlay
 import com.slack.circuit.overlay.LocalOverlayHost
 import com.slack.circuit.runtime.CircuitContext
+import com.slack.circuit.runtime.ExperimentalCircuitApi
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
 import com.slack.circuit.runtime.presenter.Presenter
+import com.slack.circuit.runtime.rememberAnsweringNavigator
 import com.slack.circuit.runtime.screen.Screen
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -27,12 +30,16 @@ class SelectReceiverPresenter(
     private val discoveryRepository: DiscoveryRepository,
 ) : Presenter<SelectReceiverState> {
 
+    @OptIn(ExperimentalCircuitApi::class)
     @Composable
     override fun present(): SelectReceiverState {
         val overlayHost = LocalOverlayHost.current
         val scope = rememberStableCoroutineScope()
         val devices by remember(discoveryRepository::connectedDevices)
             .collectAsStateWithLifecycle(emptyList())
+        val qrScreenNavigator = rememberAnsweringNavigator<QRScreenPopResult>(fallbackNavigator = navigator) {
+            // TODO
+        }
 
         DisposableEffect(Unit) {
             discoveryRepository.startDiscovery()
@@ -46,7 +53,8 @@ class SelectReceiverPresenter(
             when (event) {
                 SelectReceiverEvent.PopBackStack -> navigator.pop()
                 SelectReceiverEvent.ScanQRCode ->
-                    navigator.goTo(QRScannerScreen)
+                    qrScreenNavigator.goTo(QRScannerScreen)
+
                 is SelectReceiverEvent.Send -> scope.launch parent@{
                     val waitJob = launch {
                         overlayHost.show(WaitRequestOverlay())

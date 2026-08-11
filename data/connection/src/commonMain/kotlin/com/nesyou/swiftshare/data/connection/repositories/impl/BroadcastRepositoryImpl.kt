@@ -1,5 +1,6 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
+import com.nesyou.swiftshare.data.connection.contants.QRConstants
 import com.nesyou.swiftshare.data.connection.models.FullDeviceInfo
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
@@ -61,7 +62,7 @@ class BroadcastRepositoryImpl(
             type = currentDeviceType()
         )
 
-        Crypto.encrypt(json.encodeToString(info))
+        QRConstants.APP_PREFIX + Crypto.encrypt(json.encodeToString(info))
     }
 
     override fun stopBroadcast() = shareBroadcastService.stop()

@@ -6,7 +6,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.nesyou.swiftshare.data.connection.contants.QRConstants
 import com.nesyou.swiftshare.ui.navigation.QRScannerScreen
+import com.nesyou.swiftshare.ui.navigation.results.QRScreenPopResult
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.internal.rememberStableCoroutineScope
@@ -32,6 +34,7 @@ class QRScannerPresenter(
             remember(factory) { factory.createPermissionsController() }
         val scope = rememberStableCoroutineScope()
         var isPermissionsGranted by remember { mutableStateOf<Boolean?>(null) }
+        var disableScan by remember { mutableStateOf(false) }
 
         BindEffect(permissionsController)
 
@@ -43,10 +46,12 @@ class QRScannerPresenter(
         }
 
         return QRScannerState(
-            isPermissionsGranted = isPermissionsGranted
+            isPermissionsGranted = isPermissionsGranted,
+            disableScan = disableScan
         ) { event ->
             when (event) {
                 QRScannerEvent.PopBackStack -> navigator.pop()
+
                 QRScannerEvent.GrantPermission -> {
                     scope.launch {
                         try {
@@ -56,6 +61,13 @@ class QRScannerPresenter(
                             if (e is DeniedAlwaysException)
                                 permissionsController.openAppSettings()
                         }
+                    }
+                }
+
+                is QRScannerEvent.QRDataScanned -> {
+                    if (event.data.startsWith(QRConstants.APP_PREFIX)) {
+                        disableScan = true
+                        navigator.pop(QRScreenPopResult(data = event.data))
                     }
                 }
             }
