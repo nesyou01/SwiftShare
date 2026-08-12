@@ -11,7 +11,7 @@ material3 = "1.11.0-alpha07"
 jetbrainsKotlinJvm = "2.4.10"
 kotlininject = "0.9.0"
 ksp = "2.3.9"
-circuit = "0.36.0"
+circuit = "0.36.1"
 mokoPermissions = "0.20.1"
 room = "2.8.4"
 sqlite = "2.7.0"
@@ -55,6 +55,8 @@ kermit = "co.touchlab:kermit:2.1.0"
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
 camera-compose = { module = "androidx.camera:camera-compose", version.ref = "camerax" }
 camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
+
+datastore = "androidx.datastore:datastore:1.2.1"
 
 
 android-multiplatform-gradlePlugin = { module = "com.android.kotlin.multiplatform.library:com.android.kotlin.multiplatform.library.gradle.plugin", version.ref = "agp" }

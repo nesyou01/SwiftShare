@@ -8,6 +8,7 @@ import com.nesyou.swiftshare.data.core.AppDispatchers
 import com.nesyou.swiftshare.data.core.scopes.Singleton
 import com.nesyou.swiftshare.data.core.utils.AppLogger
 import com.nesyou.swiftshare.data.media.di.DataMediaComponent
+import com.nesyou.swiftshare.data.settings.di.DataSettingsComponent
 import com.nesyou.swiftshare.shared.network.NetworkEngineFactory
 import com.nesyou.swiftshare.shared.utils.platformImageLoaderConfig
 import io.ktor.client.HttpClient
@@ -29,6 +30,7 @@ interface SharedAppComponent
     : DataMediaComponent,
     DataConnectionComponent,
     PlatformAppComponent,
+    DataSettingsComponent,
     DBComponent {
 
     @Provides

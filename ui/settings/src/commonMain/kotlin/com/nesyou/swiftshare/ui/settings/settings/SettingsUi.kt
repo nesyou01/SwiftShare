@@ -1,11 +1,12 @@
 package com.nesyou.swiftshare.ui.settings.settings
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -71,127 +72,114 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
         modifier = modifier,
         contentWindowInsets = EmptyWindowInsets
     ) { padding ->
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                bottom = 22.dp + LocalBottomBarHeight.current,
-                top = 22.dp,
-                end = 16.dp
-            ),
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    start = 16.dp,
+                    bottom = 22.dp + LocalBottomBarHeight.current,
+                    top = 22.dp,
+                    end = 16.dp
+                ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item {
-                ProfileCard(onClick = {})
+            ProfileCard(onClick = {})
+
+            SettingsSection(
+                icon = Res.drawable.ic_devices,
+                title = stringResource(Res.string.device_and_discovery)
+            ) {
+                SettingRow(
+                    title = "Visibility",
+                    subtitle = "Visible to everyone in range",
+                    trailing = {
+                        Switch(
+                            checked = visibilityEnabled,
+                            onCheckedChange = { visibilityEnabled = it },
+                        )
+                    },
+                )
             }
 
-            item {
-                SettingsSection(
-                    icon = Res.drawable.ic_devices,
-                    title = stringResource(Res.string.device_and_discovery)
-                ) {
-                    SettingRow(
-                        title = "Device Name",
-                        subtitle = "Nexus-Alpha",
-                        trailing = { TrailingIcon(Res.drawable.ic_time) },
-                    )
-                    HorizontalDivider()
-                    SettingRow(
-                        title = "Visibility",
-                        subtitle = "Visible to everyone in range",
-                        trailing = {
-                            Switch(
-                                checked = visibilityEnabled,
-                                onCheckedChange = { visibilityEnabled = it },
-                            )
-                        },
-                    )
-                }
+
+            SettingsSection(
+                icon = Res.drawable.ic_wifi,
+                title = stringResource(Res.string.network_preferences)
+            ) {
+                SettingRow(
+                    title = "Default Transfer Mode",
+                    subtitle = "Wi-Fi / Hotspot (Fastest)",
+                    trailing = {
+                        TrailingIcon(
+                            Res.drawable.ic_time,
+                            rotateDown = true
+                        )
+                    },
+                )
+                HorizontalDivider()
+                SettingRow(
+                    title = "Data Usage Limits",
+                    subtitle = "No limit on cellular data",
+                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                )
             }
 
-            item {
-                SettingsSection(
-                    icon = Res.drawable.ic_wifi,
-                    title = stringResource(Res.string.network_preferences)
-                ) {
-                    SettingRow(
-                        title = "Default Transfer Mode",
-                        subtitle = "Wi-Fi / Hotspot (Fastest)",
-                        trailing = {
-                            TrailingIcon(
-                                Res.drawable.ic_time,
-                                rotateDown = true
-                            )
-                        },
-                    )
-                    HorizontalDivider()
-                    SettingRow(
-                        title = "Data Usage Limits",
-                        subtitle = "No limit on cellular data",
-                        trailing = { TrailingIcon(Res.drawable.ic_time) },
-                    )
-                }
+
+            SettingsSection(
+                icon = Res.drawable.ic_folder,
+                title = stringResource(Res.string.storage_and_downloads)
+            ) {
+                SettingRow(
+                    title = "Download Location",
+                    subtitle = "/Internal Storage/NexusShare",
+                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                )
+
+                HorizontalDivider()
+
+                SettingRow(
+                    title = "Auto-cleanup",
+                    subtitle = "Delete cache older than 30 days",
+                    trailing = {
+                        Switch(
+                            checked = autoCleanupEnabled,
+                            onCheckedChange = { autoCleanupEnabled = it },
+                        )
+                    },
+                )
             }
 
-            item {
-                SettingsSection(
-                    icon = Res.drawable.ic_folder,
-                    title = stringResource(Res.string.storage_and_downloads)
-                ) {
-                    SettingRow(
-                        title = "Download Location",
-                        subtitle = "/Internal Storage/NexusShare",
-                        trailing = { TrailingIcon(Res.drawable.ic_time) },
-                    )
 
-                    HorizontalDivider()
-
-                    SettingRow(
-                        title = "Auto-cleanup",
-                        subtitle = "Delete cache older than 30 days",
-                        trailing = {
-                            Switch(
-                                checked = autoCleanupEnabled,
-                                onCheckedChange = { autoCleanupEnabled = it },
-                            )
-                        },
-                    )
-                }
-            }
-
-            item {
-                SettingsSection(
-                    icon = Res.drawable.ic_info,
-                    title = stringResource(Res.string.about)
-                ) {
-                    SettingRow(
-                        title = "Version",
-                        trailing = {
-                            Text(
-                                text = "v2.4.0",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        },
-                    )
-                    HorizontalDivider()
-                    SettingRow(
-                        title = "Legal & Privacy Policy",
-                        trailing = { TrailingIcon(Res.drawable.ic_time) },
-                    )
-                    HorizontalDivider()
-                    SettingRow(
-                        title = "Help & Support",
-                        trailing = { TrailingIcon(Res.drawable.ic_time) },
-                    )
-                }
+            SettingsSection(
+                icon = Res.drawable.ic_info,
+                title = stringResource(Res.string.about)
+            ) {
+                SettingRow(
+                    title = "Version",
+                    trailing = {
+                        Text(
+                            text = "v2.4.0",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    },
+                )
+                HorizontalDivider()
+                SettingRow(
+                    title = "Legal & Privacy Policy",
+                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                )
+                HorizontalDivider()
+                SettingRow(
+                    title = "Help & Support",
+                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                )
             }
         }
     }
 }
-
 
 
 @Composable

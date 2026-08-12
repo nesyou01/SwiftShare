@@ -29,6 +29,7 @@ kotlin {
 
                 implementation(projects.data.media)
                 implementation(projects.data.connection)
+                implementation(projects.data.settings)
 
                 implementation(libs.coil.network)
 
