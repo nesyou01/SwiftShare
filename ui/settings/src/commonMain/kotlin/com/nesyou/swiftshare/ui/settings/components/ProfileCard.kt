@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.Avatar
 import com.nesyou.swiftshare.common.resources.Res
@@ -27,7 +28,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ProfileCard(
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    name: String
 ) {
     Card(
         modifier = Modifier
@@ -49,9 +51,11 @@ internal fun ProfileCard(
                     .padding(horizontal = 14.dp)
             ) {
                 Text(
-                    text = "Nexus-Alpha",
+                    text = name,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
 
                 Spacer(Modifier.height(2.dp))

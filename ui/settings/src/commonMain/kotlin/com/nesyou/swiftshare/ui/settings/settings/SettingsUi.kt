@@ -14,10 +14,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
@@ -65,8 +61,6 @@ class SettingsUiFactory : Ui.Factory {
 @Composable
 fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
     val eventSink = state.eventSink
-    var visibilityEnabled by remember { mutableStateOf(true) }
-    var autoCleanupEnabled by remember { mutableStateOf(true) }
 
     Scaffold(
         modifier = modifier,
@@ -85,7 +79,10 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                 ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            ProfileCard(onClick = {})
+            ProfileCard(
+                onClick = {},
+                name = state.settings?.deviceName ?: ""
+            )
 
             SettingsSection(
                 icon = Res.drawable.ic_devices,
@@ -96,8 +93,8 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                     subtitle = "Visible to everyone in range",
                     trailing = {
                         Switch(
-                            checked = visibilityEnabled,
-                            onCheckedChange = { visibilityEnabled = it },
+                            checked = state.settings?.isVisible ?: true,
+                            onCheckedChange = { },
                         )
                     },
                 )
@@ -144,8 +141,8 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                     subtitle = "Delete cache older than 30 days",
                     trailing = {
                         Switch(
-                            checked = autoCleanupEnabled,
-                            onCheckedChange = { autoCleanupEnabled = it },
+                            checked = false,
+                            onCheckedChange = {},
                         )
                     },
                 )

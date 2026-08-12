@@ -17,7 +17,7 @@ kotlin {
 
                 implementation(libs.kotlinx.serialization)
 
-                implementation(libs.datastore)
+                api(libs.datastore)
             }
         }
 
