@@ -10,6 +10,7 @@
     <string name="upgrade">Upgrade</string>
     <string name="device_code_upercase">DEVICE CODE</string>
     <string name="next">Next</string>
+    <string name="no_wifi">Make sure your are connected to a network</string>
     <string name="connected_">Connected: %1$s</string>
     <string name="qr_scanner">QR Scanner</string>
     <string name="cancel_request">Cancel Request</string>

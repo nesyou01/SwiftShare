@@ -1,6 +1,7 @@
 package com.nesyou.swiftshare.data.connection.repositories.impl
 
 import com.nesyou.swiftshare.data.connection.contants.QRConstants
+import com.nesyou.swiftshare.data.connection.exceptions.NoWifiException
 import com.nesyou.swiftshare.data.connection.models.FullDeviceInfo
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
@@ -51,7 +52,7 @@ class BroadcastRepositoryImpl(
         }
 
     override suspend fun getQRData(code: String): String = withContext(appDispatchers.io) {
-        val address = getWifiIpAddress() ?: throw NullPointerException()
+        val address = getWifiIpAddress() ?: throw NoWifiException()
         val port = localServer.getServerPort()
 
         val info = FullDeviceInfo(

@@ -72,17 +72,17 @@ internal fun DeviceHeaderCard() {
                     )
                 }
 
-                Spacer(Modifier.height(2.0.dp))
+                if (wifiSSID != null) {
+                    Spacer(Modifier.height(2.0.dp))
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_wifi),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(14.0.dp)
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            painter = painterResource(Res.drawable.ic_wifi),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(14.0.dp)
+                        )
 
-                    if (wifiSSID != null) {
                         Spacer(modifier = Modifier.width(4.dp))
 
                         Text(

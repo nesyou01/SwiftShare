@@ -26,7 +26,7 @@ import me.tatarka.inject.annotations.Inject
 class PairPresenter(
     @Assisted private val navigator: Navigator,
     private val broadcastRepository: BroadcastRepository,
-    private val connectionRequestService: ConnectionRequestService
+    private val connectionRequestService: ConnectionRequestService,
 ) : Presenter<PairState> {
 
     @Composable
@@ -37,7 +37,11 @@ class PairPresenter(
 
         LaunchedEffect(Unit) {
             code = broadcastRepository.startBroadcast()
-            qrData = broadcastRepository.getQRData(code!!)
+            try {
+                qrData = broadcastRepository.getQRData(code!!)
+            } catch (_: Exception) {
+                qrData = ""
+            }
         }
 
         DisposableEffect(Unit) {
@@ -63,7 +67,7 @@ class PairPresenter(
 
         return PairState(
             code = code,
-            qrData =qrData
+            qrData = qrData
         ) { event ->
             when (event) {
                 PairEvent.PopBackStack -> navigator.pop()
