@@ -6,6 +6,8 @@ import com.nesyou.swiftshare.data.connection.services.PlatformShareBroadcastServ
 import com.nesyou.swiftshare.data.connection.services.PlatformShareDiscoveryService
 import com.nesyou.swiftshare.data.connection.services.ShareBroadcastService
 import com.nesyou.swiftshare.data.connection.services.ShareDiscoveryService
+import com.nesyou.swiftshare.data.connection.utils.PlatformWifiNetworkCallback
+import com.nesyou.swiftshare.data.connection.utils.WifiNetworkCallback
 import com.nesyou.swiftshare.data.core.scopes.Singleton
 import me.tatarka.inject.annotations.Provides
 
@@ -23,5 +25,11 @@ actual interface PlatformDataConnectionComponent {
     @Provides
     @Singleton
     fun provideLocalServer(impl: PlatformLocalServer): LocalServer =
+        impl
+
+
+    @Provides
+    @Singleton
+    fun provideWifiNetworkCallback(impl: PlatformWifiNetworkCallback): WifiNetworkCallback =
         impl
 }

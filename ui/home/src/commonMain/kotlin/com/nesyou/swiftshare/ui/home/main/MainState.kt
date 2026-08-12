@@ -9,6 +9,7 @@ import com.slack.circuit.runtime.CircuitUiState
 @Stable
 data class MainState(
     val selectedIndex: Int,
+    val wifiSSID: String?,
     val eventSink: (MainEvent) -> Unit,
 ) : CircuitUiState
 

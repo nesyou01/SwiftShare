@@ -16,6 +16,10 @@ kotlin {
                 implementation(projects.ui.shared)
 
                 implementation(projects.data.settings)
+                implementation(projects.data.connection)
+
+                implementation(libs.moko.permissions.compose)
+                implementation(libs.moko.permissions.location)
 
 
                 implementation(libs.haze.blur)

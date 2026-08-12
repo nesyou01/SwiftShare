@@ -32,6 +32,7 @@ import com.nesyou.swiftshare.ui.navigation.AppScreen
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.nesyou.swiftshare.ui.navigation.SettingsScreen
+import com.nesyou.swiftshare.ui.shared.LocalWifiSSID
 import com.slack.circuit.foundation.CircuitContent
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -85,7 +86,10 @@ fun MainUi(state: MainState, modifier: Modifier = Modifier) {
             MainTopBar()
         }
     ) { padding ->
-        CompositionLocalProvider(LocalBottomBarHeight provides padding.calculateBottomPadding()) {
+        CompositionLocalProvider(
+            LocalBottomBarHeight provides padding.calculateBottomPadding(),
+            LocalWifiSSID provides state.wifiSSID
+        ) {
             CircuitContent(
                 screen = BottomNavItems[state.selectedIndex].screen,
                 onNavEvent = { state.eventSink(MainEvent.NestedNav(it)) },

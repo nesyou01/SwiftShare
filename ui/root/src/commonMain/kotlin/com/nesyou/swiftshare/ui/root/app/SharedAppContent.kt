@@ -36,7 +36,6 @@ class SharedAppContent(
         val appSettings by remember(settingsRepository::getAppSettingsFlow)
             .collectAsStateWithLifecycle(null)
 
-
         setSingletonImageLoaderFactory { imageLoader }
 
         AppTheme {

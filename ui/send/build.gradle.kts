@@ -22,9 +22,6 @@ kotlin {
                 implementation(libs.moko.permissions.compose)
                 implementation(libs.moko.permissions.camera)
 
-                implementation(libs.moko.permissions)
-                implementation(libs.moko.permissions.compose)
-
                 implementation(libs.haze.blur)
 
                 implementation(libs.paging.compose)

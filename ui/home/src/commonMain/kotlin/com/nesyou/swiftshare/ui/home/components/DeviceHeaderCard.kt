@@ -21,14 +21,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nesyou.swiftshare.common.resources.Res
+import com.nesyou.swiftshare.common.resources.connected_
 import com.nesyou.swiftshare.common.resources.ic_check_filled
 import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.ui.shared.LocalAppSettings
+import com.nesyou.swiftshare.ui.shared.LocalWifiSSID
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun DeviceHeaderCard() {
     val settings = LocalAppSettings.current
+    val wifiSSID = LocalWifiSSID.current
 
     Card(
         modifier = Modifier
@@ -77,13 +81,18 @@ internal fun DeviceHeaderCard() {
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.0.dp)
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
 
-                    Text(
-                        text = "Connected: Office_5G_Home",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (wifiSSID != null) {
+                        Spacer(modifier = Modifier.width(4.dp))
+
+                        Text(
+                            text = stringResource(Res.string.connected_, wifiSSID),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
