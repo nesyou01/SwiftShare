@@ -19,6 +19,7 @@ kotlin {
                 implementation(libs.qrose.oned)
 
                 api(projects.data.connection)
+                implementation(projects.data.settings)
             }
         }
     }

@@ -1,6 +1,10 @@
 package com.nesyou.swiftshare.ui.home.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.ui.navigation.FilesPickerScreen
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.nesyou.swiftshare.ui.navigation.PairScreen
@@ -13,13 +17,17 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class HomePresenter(
-    @Assisted private val navigator: Navigator
+    @Assisted private val navigator: Navigator,
+    private val connectionRepository: ConnectionRepository
 ) : Presenter<HomeState> {
 
     @Composable
     override fun present(): HomeState {
+        val wifiSSID by remember(connectionRepository::getConnectedWifiSSID)
+            .collectAsStateWithLifecycle(null)
 
         return HomeState(
+            wifiSSID = wifiSSID
         ) { event ->
             when (event) {
                 HomeEvent.ReceiveFiles ->

@@ -8,6 +8,7 @@ import com.slack.circuit.runtime.CircuitUiState
 @Stable
 data class PairState(
     val qrData: String?,
+    val wifiSSID: String?,
     val code: String?,
     val eventSink: (PairEvent) -> Unit,
 ) : CircuitUiState

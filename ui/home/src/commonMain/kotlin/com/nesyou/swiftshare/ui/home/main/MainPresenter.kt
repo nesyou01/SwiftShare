@@ -1,15 +1,13 @@
 package com.nesyou.swiftshare.ui.home.main
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nesyou.swiftshare.data.connection.utils.WifiNetworkCallback
+import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.slack.circuit.foundation.onNavEvent
 import com.slack.circuit.runtime.CircuitContext
@@ -25,7 +23,7 @@ import me.tatarka.inject.annotations.Inject
 @Inject
 class MainPresenter(
     @Assisted private val navigator: Navigator,
-    private val wifiNetworkCallback: WifiNetworkCallback
+    private val connectionRepository: ConnectionRepository
 ) : Presenter<MainState> {
 
     @Composable
@@ -34,25 +32,19 @@ class MainPresenter(
         val factory = rememberPermissionsControllerFactory()
         val permissionsController =
             remember(factory) { factory.createPermissionsController() }
-        val wifiInfo by wifiNetworkCallback.wifiInfo.collectAsStateWithLifecycle()
 
         BindEffect(permissionsController)
 
         LaunchedEffect(Unit) {
             try {
                 permissionsController.providePermission(LocationPermission)
-                wifiNetworkCallback.register()
+                connectionRepository.registerNetworkObserver()
             } catch (_: Exception) {
             }
         }
 
-        DisposableEffect(Unit) {
-            onDispose { wifiNetworkCallback.unregister() }
-        }
-
         return MainState(
             selectedIndex = selectedIndex,
-            wifiSSID = wifiInfo?.ssid?.takeIf { wifiInfo?.isConnected == true }
         ) { event ->
             when (event) {
                 is MainEvent.ChangeNavIndex -> selectedIndex = event.index

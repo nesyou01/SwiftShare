@@ -30,6 +30,9 @@ class PlatformWifiNetworkCallback(
 
     @SuppressLint("MissingPermission")
     override fun register() {
+        if (networkCallback != null)
+            return
+
         val request = NetworkRequest.Builder()
             .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
             .build()

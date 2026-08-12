@@ -82,7 +82,9 @@ fun HomeUi(state: HomeState, modifier: Modifier = Modifier) {
                 .padding(ScreenDefaultPaddingValues),
             verticalArrangement = Arrangement.spacedBy(25.dp)
         ) {
-            DeviceHeaderCard()
+            DeviceHeaderCard(
+                wifiSSID = state.wifiSSID
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth()

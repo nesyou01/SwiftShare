@@ -5,12 +5,14 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.appxup.swiftshare.ui.core.components.ObserveAsEvent
 import com.nesyou.swiftshare.data.connection.models.ReceiveEvent
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
-import com.nesyou.swiftshare.data.connection.services.ConnectionRequestService
+import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.ui.navigation.PairScreen
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestAction
 import com.nesyou.swiftshare.ui.receive.overlays.ReceiveFilesRequestOverlay
@@ -26,7 +28,7 @@ import me.tatarka.inject.annotations.Inject
 class PairPresenter(
     @Assisted private val navigator: Navigator,
     private val broadcastRepository: BroadcastRepository,
-    private val connectionRequestService: ConnectionRequestService,
+    private val connectionRepository: ConnectionRepository
 ) : Presenter<PairState> {
 
     @Composable
@@ -34,6 +36,8 @@ class PairPresenter(
         val overlayHost = LocalOverlayHost.current
         var code by rememberSaveable { mutableStateOf<String?>(null) }
         var qrData by rememberSaveable { mutableStateOf<String?>(null) }
+        val wifiSSID by remember(connectionRepository::getConnectedWifiSSID)
+            .collectAsStateWithLifecycle(null)
 
         LaunchedEffect(Unit) {
             code = broadcastRepository.startBroadcast()
@@ -48,7 +52,7 @@ class PairPresenter(
             onDispose { broadcastRepository.stopBroadcast() }
         }
 
-        ObserveAsEvent(connectionRequestService.receiveEvent) { event ->
+        ObserveAsEvent(broadcastRepository.event) { event ->
             when (event) {
                 is ReceiveEvent.ReceiveRequestEvent -> {
                     when (overlayHost.show(ReceiveFilesRequestOverlay(event.data))) {
@@ -67,7 +71,8 @@ class PairPresenter(
 
         return PairState(
             code = code,
-            qrData = qrData
+            qrData = qrData,
+            wifiSSID = wifiSSID
         ) { event ->
             when (event) {
                 PairEvent.PopBackStack -> navigator.pop()

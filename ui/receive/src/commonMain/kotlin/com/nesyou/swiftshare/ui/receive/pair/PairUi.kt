@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.appxup.swiftshare.ui.core.components.BackIconButton
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.connect
+import com.nesyou.swiftshare.common.resources.connected_to_
 import com.nesyou.swiftshare.common.resources.device_visibility
 import com.nesyou.swiftshare.common.resources.ic_devices
 import com.nesyou.swiftshare.common.resources.ic_wifi
@@ -107,15 +108,17 @@ fun PairUi(state: PairState, modifier: Modifier = Modifier) {
                     subtitle = stringResource(Res.string.visible_as, deviceName),
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
 
-                InfoCard(
-                    icon = Res.drawable.ic_wifi,
-                    iconBackgroundColor = MaterialTheme.colorScheme.primary,
-                    title = stringResource(Res.string.network),
-                    // TODO
-                    subtitle = "Connected to: Nexus_Corp_5G",
-                )
+                if (state.wifiSSID != null) {
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    InfoCard(
+                        icon = Res.drawable.ic_wifi,
+                        iconBackgroundColor = MaterialTheme.colorScheme.primary,
+                        title = stringResource(Res.string.network),
+                        subtitle = stringResource(Res.string.connected_to_, state.wifiSSID),
+                    )
+                }
             }
         }
     }

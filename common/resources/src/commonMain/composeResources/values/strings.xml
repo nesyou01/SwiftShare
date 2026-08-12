@@ -10,8 +10,15 @@
     <string name="upgrade">Upgrade</string>
     <string name="device_code_upercase">DEVICE CODE</string>
     <string name="next">Next</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="hotspot">Hotspot</string>
+    <string name="download_location">Download Location</string>
+    <string name="setup_hotspot">Setup a Hotspot</string>
+    <string name="visible_tp_everyone">Visible to everyone in range.</string>
+    <string name="visibility">Visibility</string>
     <string name="no_wifi">Make sure your are connected to a network</string>
     <string name="connected_">Connected: %1$s</string>
+    <string name="connected_to_">Connected to: %1$s</string>
     <string name="qr_scanner">QR Scanner</string>
     <string name="cancel_request">Cancel Request</string>
     <string name="scanning">Scanning</string>

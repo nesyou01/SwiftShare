@@ -19,6 +19,8 @@ class PlatformWifiNetworkCallback : WifiNetworkCallback {
     private var lastSsid: String? = null
 
     override fun register() {
+        if (timer != null)
+            return
         // Poll every 3 seconds — iOS has no native WiFi callback API
         timer = NSTimer.scheduledTimerWithTimeInterval(
             interval = 3.0,

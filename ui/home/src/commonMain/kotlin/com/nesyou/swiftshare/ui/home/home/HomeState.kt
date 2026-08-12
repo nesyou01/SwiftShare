@@ -7,6 +7,7 @@ import com.slack.circuit.runtime.CircuitUiState
 
 @Stable
 data class HomeState(
+    val wifiSSID: String?,
     val eventSink: (HomeEvent) -> Unit,
 ) : CircuitUiState
 

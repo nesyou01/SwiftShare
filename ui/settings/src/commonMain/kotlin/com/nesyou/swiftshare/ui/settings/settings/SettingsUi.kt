@@ -21,18 +21,25 @@ import com.appxup.swiftshare.ui.core.components.LocalBottomBarHeight
 import com.appxup.swiftshare.ui.core.utils.EmptyWindowInsets
 import com.nesyou.swiftshare.common.resources.Res
 import com.nesyou.swiftshare.common.resources.about
+import com.nesyou.swiftshare.common.resources.connected_to_
 import com.nesyou.swiftshare.common.resources.device_and_discovery
+import com.nesyou.swiftshare.common.resources.download_location
+import com.nesyou.swiftshare.common.resources.hotspot
 import com.nesyou.swiftshare.common.resources.ic_devices
 import com.nesyou.swiftshare.common.resources.ic_folder
 import com.nesyou.swiftshare.common.resources.ic_info
-import com.nesyou.swiftshare.common.resources.ic_time
 import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.common.resources.network_preferences
+import com.nesyou.swiftshare.common.resources.setup_hotspot
 import com.nesyou.swiftshare.common.resources.storage_and_downloads
+import com.nesyou.swiftshare.common.resources.visibility
+import com.nesyou.swiftshare.common.resources.visible_tp_everyone
+import com.nesyou.swiftshare.common.resources.wifi
 import com.nesyou.swiftshare.ui.navigation.SettingsScreen
 import com.nesyou.swiftshare.ui.settings.components.ProfileCard
 import com.nesyou.swiftshare.ui.settings.components.SettingRow
 import com.nesyou.swiftshare.ui.settings.components.SettingsSection
+import com.nesyou.swiftshare.ui.shared.LocalWifiSSID
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
 import com.slack.circuit.runtime.ui.Ui
@@ -89,8 +96,8 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                 title = stringResource(Res.string.device_and_discovery)
             ) {
                 SettingRow(
-                    title = "Visibility",
-                    subtitle = "Visible to everyone in range",
+                    title = stringResource(Res.string.visibility),
+                    subtitle = stringResource(Res.string.visible_tp_everyone),
                     trailing = {
                         Switch(
                             checked = state.settings?.isVisible ?: true,
@@ -106,20 +113,20 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                 title = stringResource(Res.string.network_preferences)
             ) {
                 SettingRow(
-                    title = "Default Transfer Mode",
-                    subtitle = "Wi-Fi / Hotspot (Fastest)",
-                    trailing = {
-                        TrailingIcon(
-                            Res.drawable.ic_time,
-                            rotateDown = true
+                    title = stringResource(Res.string.wifi),
+                    subtitle = LocalWifiSSID.current?.let {
+                        stringResource(
+                            Res.string.connected_to_,
+                            it
                         )
-                    },
+                    }
                 )
+
                 HorizontalDivider()
+
                 SettingRow(
-                    title = "Data Usage Limits",
-                    subtitle = "No limit on cellular data",
-                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                    title = stringResource(Res.string.hotspot),
+                    subtitle = stringResource(Res.string.setup_hotspot)
                 )
             }
 
@@ -129,9 +136,8 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                 title = stringResource(Res.string.storage_and_downloads)
             ) {
                 SettingRow(
-                    title = "Download Location",
+                    title = stringResource(Res.string.download_location),
                     subtitle = "/Internal Storage/NexusShare",
-                    trailing = { TrailingIcon(Res.drawable.ic_time) },
                 )
 
                 HorizontalDivider()
@@ -163,15 +169,17 @@ fun SettingsUi(state: SettingsState, modifier: Modifier = Modifier) {
                         )
                     },
                 )
+
                 HorizontalDivider()
+
                 SettingRow(
-                    title = "Legal & Privacy Policy",
-                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                    title = "Legal & Privacy Policy"
                 )
+
                 HorizontalDivider()
+
                 SettingRow(
-                    title = "Help & Support",
-                    trailing = { TrailingIcon(Res.drawable.ic_time) },
+                    title = "Help & Support"
                 )
             }
         }

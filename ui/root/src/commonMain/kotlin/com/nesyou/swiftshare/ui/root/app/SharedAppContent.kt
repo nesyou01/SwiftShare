@@ -9,10 +9,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import com.appxup.swiftshare.ui.core.theme.AppTheme
+import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.data.settings.repositories.SettingsRepository
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.nesyou.swiftshare.ui.root.utils.rememberCircuitNavigator
 import com.nesyou.swiftshare.ui.shared.LocalAppSettings
+import com.nesyou.swiftshare.ui.shared.LocalWifiSSID
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
 import com.slack.circuit.foundation.NavigableCircuitContent
@@ -25,7 +27,8 @@ import me.tatarka.inject.annotations.Inject
 class SharedAppContent(
     private val circuit: Circuit,
     private val imageLoader: ImageLoader,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val connectionRepository: ConnectionRepository
 ) : AppContent {
 
     @Composable
@@ -35,13 +38,18 @@ class SharedAppContent(
         val decoratorFactory = remember { GestureNavigationDecorationFactory() }
         val appSettings by remember(settingsRepository::getAppSettingsFlow)
             .collectAsStateWithLifecycle(null)
+        val wifiSSID by remember(connectionRepository::getConnectedWifiSSID)
+            .collectAsStateWithLifecycle(null)
 
         setSingletonImageLoaderFactory { imageLoader }
 
         AppTheme {
             Surface {
                 ContentWithOverlays {
-                    CompositionLocalProvider(LocalAppSettings provides appSettings) {
+                    CompositionLocalProvider(
+                        LocalAppSettings provides appSettings,
+                        LocalWifiSSID provides wifiSSID
+                    ) {
                         CircuitCompositionLocals(circuit) {
                             NavigableCircuitContent(
                                 navigator = navigator,

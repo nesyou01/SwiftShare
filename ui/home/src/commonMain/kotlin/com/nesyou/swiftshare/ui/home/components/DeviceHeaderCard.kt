@@ -25,14 +25,14 @@ import com.nesyou.swiftshare.common.resources.connected_
 import com.nesyou.swiftshare.common.resources.ic_check_filled
 import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.ui.shared.LocalAppSettings
-import com.nesyou.swiftshare.ui.shared.LocalWifiSSID
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun DeviceHeaderCard() {
+internal fun DeviceHeaderCard(
+    wifiSSID: String?
+) {
     val settings = LocalAppSettings.current
-    val wifiSSID = LocalWifiSSID.current
 
     Card(
         modifier = Modifier

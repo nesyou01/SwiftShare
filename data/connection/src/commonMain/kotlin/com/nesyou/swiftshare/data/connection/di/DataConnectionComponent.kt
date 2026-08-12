@@ -1,8 +1,10 @@
 package com.nesyou.swiftshare.data.connection.di
 
 import com.nesyou.swiftshare.data.connection.repositories.BroadcastRepository
+import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.data.connection.repositories.impl.BroadcastRepositoryImpl
+import com.nesyou.swiftshare.data.connection.repositories.impl.ConnectionRepositoryImpl
 import com.nesyou.swiftshare.data.connection.repositories.impl.DiscoveryRepositoryImpl
 import com.nesyou.swiftshare.data.connection.server.routing.AppRouting
 import com.nesyou.swiftshare.data.connection.server.routing.CommonRouting
@@ -17,6 +19,12 @@ interface DataConnectionComponent : PlatformDataConnectionComponent {
     @Provides
     @Singleton
     fun provideDiscoveryRepository(impl: DiscoveryRepositoryImpl): DiscoveryRepository = impl
+
+
+
+    @Provides
+    @Singleton
+    fun provideConnectionRepository(impl: ConnectionRepositoryImpl): ConnectionRepository = impl
 
 
     @Provides

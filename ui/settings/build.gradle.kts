@@ -16,6 +16,7 @@ kotlin {
                 implementation(projects.ui.shared)
 
                 api(projects.data.settings)
+                implementation(projects.data.connection)
             }
         }
     }
