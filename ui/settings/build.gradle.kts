@@ -13,7 +13,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                api(projects.ui.core)
+                implementation(projects.ui.shared)
 
                 api(projects.data.settings)
             }

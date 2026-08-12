@@ -13,9 +13,9 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                api(projects.ui.core)
+                implementation(projects.ui.shared)
 
-                implementation(projects.data.core)
+                implementation(projects.data.settings)
 
 
                 implementation(libs.haze.blur)

@@ -3,7 +3,7 @@ package com.nesyou.swiftshare.ui.settings.settings
 import androidx.compose.runtime.Composable
 import com.nesyou.swiftshare.data.settings.repositories.SettingsRepository
 import com.nesyou.swiftshare.ui.navigation.SettingsScreen
-import com.nesyou.swiftshare.ui.settings.LocalAppSettings
+import com.nesyou.swiftshare.ui.shared.LocalAppSettings
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter

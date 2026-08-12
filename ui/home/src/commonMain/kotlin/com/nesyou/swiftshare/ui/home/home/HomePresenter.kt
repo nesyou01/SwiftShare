@@ -13,7 +13,7 @@ import me.tatarka.inject.annotations.Inject
 
 @Inject
 class HomePresenter(
-    @Assisted private val navigator: Navigator,
+    @Assisted private val navigator: Navigator
 ) : Presenter<HomeState> {
 
     @Composable

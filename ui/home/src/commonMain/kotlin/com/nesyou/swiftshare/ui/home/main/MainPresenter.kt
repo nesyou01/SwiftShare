@@ -21,7 +21,7 @@ class MainPresenter(
 
     @Composable
     override fun present(): MainState {
-        var selectedIndex by rememberSaveable { mutableIntStateOf(3) }
+        var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
 
         return MainState(
             selectedIndex = selectedIndex

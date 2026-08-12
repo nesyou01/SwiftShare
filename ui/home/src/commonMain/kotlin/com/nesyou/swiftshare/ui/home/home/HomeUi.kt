@@ -1,66 +1,46 @@
 package com.nesyou.swiftshare.ui.home.home
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import com.appxup.swiftshare.ui.core.components.LocalBottomBarHeight
-import com.appxup.swiftshare.ui.core.theme.PREMIUM_BRUSH
 import com.appxup.swiftshare.ui.core.theme.PRIMARY_BRUSH
 import com.appxup.swiftshare.ui.core.theme.ScreenDefaultPaddingValues
 import com.appxup.swiftshare.ui.core.utils.EmptyWindowInsets
 import com.nesyou.swiftshare.common.resources.Res
-import com.nesyou.swiftshare.common.resources.go_premium_text
-import com.nesyou.swiftshare.common.resources.go_pro_to_remove_ads
-import com.nesyou.swiftshare.common.resources.ic_arrows_left_right
-import com.nesyou.swiftshare.common.resources.ic_badge_premium
-import com.nesyou.swiftshare.common.resources.ic_check_circle
-import com.nesyou.swiftshare.common.resources.ic_check_filled
 import com.nesyou.swiftshare.common.resources.ic_download_filled
 import com.nesyou.swiftshare.common.resources.ic_nearby
 import com.nesyou.swiftshare.common.resources.ic_network
 import com.nesyou.swiftshare.common.resources.ic_qr_code
-import com.nesyou.swiftshare.common.resources.ic_time
 import com.nesyou.swiftshare.common.resources.ic_upload_filled
-import com.nesyou.swiftshare.common.resources.ic_wifi
 import com.nesyou.swiftshare.common.resources.nearby_discovery
 import com.nesyou.swiftshare.common.resources.receive_files
 import com.nesyou.swiftshare.common.resources.recent_transfers
 import com.nesyou.swiftshare.common.resources.scan_qr_code
 import com.nesyou.swiftshare.common.resources.send_files
-import com.nesyou.swiftshare.common.resources.upgrade
 import com.nesyou.swiftshare.common.resources.view_history
 import com.nesyou.swiftshare.ui.home.components.ActionTile
+import com.nesyou.swiftshare.ui.home.components.DeviceHeaderCard
+import com.nesyou.swiftshare.ui.home.components.GoProBanner
+import com.nesyou.swiftshare.ui.home.components.SecondaryPillButton
+import com.nesyou.swiftshare.ui.home.components.TransferRow
 import com.nesyou.swiftshare.ui.navigation.HomeScreen
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.screen.Screen
@@ -68,7 +48,6 @@ import com.slack.circuit.runtime.ui.Ui
 import com.slack.circuit.runtime.ui.ui
 import me.tatarka.inject.annotations.Inject
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Inject
@@ -195,119 +174,6 @@ private val sampleTransfers = listOf(
     ),
 )
 
-
-@Composable
-private fun DeviceHeaderCard() {
-    Card(
-        modifier = Modifier
-            .padding(top = 15.dp)
-            .fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(contentAlignment = Alignment.BottomEnd) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.size(48.dp)
-                ) {}
-
-                Spacer(
-                    modifier = Modifier.size(11.0.dp)
-                        .background(
-                            MaterialTheme.colorScheme.tertiary,
-                            CircleShape
-                        ),
-                )
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "Nexus-Alpha",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-
-                    Spacer(modifier = Modifier.width(6.0.dp))
-
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_check_filled),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-
-                Spacer(Modifier.height(2.0.dp))
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_wifi),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(14.0.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-
-                    Text(
-                        text = "Connected: Office_5G_Home",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            Icon(
-                painter = painterResource(Res.drawable.ic_arrows_left_right),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.surfaceDim,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SecondaryPillButton(
-    modifier: Modifier = Modifier,
-    label: String,
-    icon: DrawableResource,
-) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        border = BorderStroke(2.0.dp, MaterialTheme.colorScheme.outlineVariant),
-        onClick = { },
-    ) {
-        Row(
-            modifier = Modifier.padding(vertical = 18.dp, horizontal = 12.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp)
-            )
-
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
 @Composable
 private fun RecentTransfersHeader() {
     Row(
@@ -330,162 +196,4 @@ private fun RecentTransfersHeader() {
         )
     }
 }
-
-@Composable
-private fun TransferRow(item: TransferItem) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp)
-        ) {
-            Surface(
-                shape = MaterialTheme.shapes.small,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.size(44.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                    Icon(
-                        painter = painterResource(item.icon),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = item.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                Spacer(Modifier.height(2.dp))
-
-                Text(
-                    text = item.meta,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Spacer(modifier = Modifier.width(14.dp))
-
-            Column(horizontalAlignment = Alignment.End) {
-                if (item.isDone) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_check_circle),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = item.status,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    }
-                } else {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            painter = painterResource(Res.drawable.ic_time),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = item.status,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-
-
-                if (item.time.isNotEmpty()) {
-                    Spacer(Modifier.height(2.dp))
-
-                    Text(
-                        text = item.time,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun GoProBanner() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(PREMIUM_BRUSH, MaterialTheme.shapes.large),
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Surface(
-                color = MaterialTheme.colorScheme.tertiaryContainer,
-                shape = MaterialTheme.shapes.small
-            ) {
-                Box(
-                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_badge_premium),
-                        contentDescription = null,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(14.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(Res.string.go_pro_to_remove_ads),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold
-                )
-
-                Spacer(Modifier.height(2.dp))
-
-                Text(
-                    text = stringResource(Res.string.go_premium_text),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Button(
-                onClick = { },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiary,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                ),
-                contentPadding = PaddingValues(horizontal = 22.dp, vertical = 0.dp)
-            ) {
-                Text(
-                    text = stringResource(Res.string.upgrade),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
-    }
-}
-
 

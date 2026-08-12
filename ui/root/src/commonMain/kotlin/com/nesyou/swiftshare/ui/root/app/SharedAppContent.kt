@@ -12,7 +12,7 @@ import com.appxup.swiftshare.ui.core.theme.AppTheme
 import com.nesyou.swiftshare.data.settings.repositories.SettingsRepository
 import com.nesyou.swiftshare.ui.navigation.MainScreen
 import com.nesyou.swiftshare.ui.root.utils.rememberCircuitNavigator
-import com.nesyou.swiftshare.ui.settings.LocalAppSettings
+import com.nesyou.swiftshare.ui.shared.LocalAppSettings
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
 import com.slack.circuit.foundation.NavigableCircuitContent
