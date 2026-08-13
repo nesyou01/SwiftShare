@@ -13,7 +13,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                api(projects.ui.core)
+                api(projects.ui.shared)
 
                 api(projects.data.media)
                 implementation(projects.data.connection)

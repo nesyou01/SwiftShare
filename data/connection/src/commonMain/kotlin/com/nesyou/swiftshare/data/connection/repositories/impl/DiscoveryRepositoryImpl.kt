@@ -4,6 +4,7 @@ import com.nesyou.swiftshare.common.domain.models.Device
 import com.nesyou.swiftshare.data.connection.contants.QRConstants
 import com.nesyou.swiftshare.data.connection.contants.ReceiveResultCodes
 import com.nesyou.swiftshare.data.connection.models.FullDeviceInfo
+import com.nesyou.swiftshare.data.connection.models.RequestResult
 import com.nesyou.swiftshare.data.connection.models.RequestSendData
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.data.connection.services.ShareDiscoveryService
@@ -65,7 +66,7 @@ class DiscoveryRepositoryImpl(
         }
 
 
-    override suspend fun sendRequest(device: Device): Boolean? =
+    override suspend fun sendRequest(device: Device): RequestResult =
         withContext(appDispatchers.io) {
             try {
                 val request = RequestSendData(
@@ -85,13 +86,13 @@ class DiscoveryRepositoryImpl(
                 }.status.value
 
                 when (code) {
-                    ReceiveResultCodes.ACCEPTED -> true
-                    ReceiveResultCodes.DENIED -> false
-                    else -> null
+                    ReceiveResultCodes.ACCEPTED -> RequestResult.Accepted
+                    ReceiveResultCodes.DENIED -> RequestResult.Denied
+                    else -> RequestResult.Timeout
                 }
             } catch (e: Exception) {
                 AppLogger.e(e)
-                null
+                RequestResult.Error(e)
             }
         }
 

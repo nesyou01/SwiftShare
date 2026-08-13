@@ -40,7 +40,7 @@ fun AppSnackbar(
         contentAlignment = Alignment.TopCenter,
         modifier = Modifier
             .statusBarsPadding()
-            .padding(top = 40.dp)
+            .padding(top = 75.dp)
             .fillMaxWidth()
     ) {
         Surface(

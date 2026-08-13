@@ -22,8 +22,11 @@
     <string name="qr_scanner">QR Scanner</string>
     <string name="cancel_request">Cancel Request</string>
     <string name="scanning">Scanning</string>
+    <string name="request_timeout">Request timed out</string>
     <string name="waiting_for_receiver">Waiting for receiver to accept...</string>
     <string name="unknown">Unknown</string>
+    <string name="something_went_wrong">Something went wrong, please try again.</string>
+    <string name="request_denied">Request Denied</string>
     <string name="visible_as">Visible as: %1$s</string>
     <string name="network">Network</string>
     <string name="device_visibility">Device Visibility</string>

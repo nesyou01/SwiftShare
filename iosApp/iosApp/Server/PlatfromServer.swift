@@ -92,9 +92,9 @@ class PlatformLocalServer: LocalServer {
                     let response = try self.runBlocking {
                         try await route.body.invoke(p1: data) as! CommonHttpResponse
                     }
-
+                    
                     return HTTPResponse(
-                        .ok,
+                        HTTPStatus(code: Int(response.statusCode.value), phrase: ""),
                         body: response.response.toData()
                     )
                 } catch {
