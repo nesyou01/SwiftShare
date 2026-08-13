@@ -43,9 +43,12 @@ class FilesPickerPresenter(
         val scope = rememberStableCoroutineScope()
         var selectedFileType by rememberRetained { mutableStateOf(FileType.ALL) }
         val media =
-            remember(selectedFileType) {
-                mediaRepository.getMediaByType(selectedFileType)
-            }.collectAsLazyPagingItems()
+            remember(selectedFileType, isPermissionsGranted) {
+                if (isPermissionsGranted == true)
+                    mediaRepository.getMediaByType(selectedFileType)
+                else
+                    null
+            }?.collectAsLazyPagingItems()
         val selectedMedia = rememberRetained { mutableStateListOf<StableMedia>() }
 
         BindEffect(permissionsController)

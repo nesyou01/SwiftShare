@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -144,7 +144,7 @@ private fun ActiveTransferTopBar(
     modifier: Modifier = Modifier,
     onBackClicked: () -> Unit
 ) {
-    TopAppBar(
+    CenterAlignedTopAppBar(
         navigationIcon = {
             BackIconButton(onClick = onBackClicked)
         },

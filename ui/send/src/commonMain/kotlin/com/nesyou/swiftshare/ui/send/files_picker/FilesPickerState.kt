@@ -10,7 +10,7 @@ import com.slack.circuit.runtime.CircuitUiState
 
 @Stable
 data class FilesPickerState(
-    val media: LazyPagingItems<StableMedia>,
+    val media: LazyPagingItems<StableMedia>?,
     val selectedFileType: FileType,
     val isPermissionsGranted: Boolean?,
     val selectedMedia: List<StableMedia>,

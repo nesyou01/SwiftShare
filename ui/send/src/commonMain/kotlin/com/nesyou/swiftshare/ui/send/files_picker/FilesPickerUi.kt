@@ -11,9 +11,9 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -109,7 +109,7 @@ private fun FilesPickerTopBar(
     onBackClicked: () -> Unit
 ) {
 
-    TopAppBar(
+    CenterAlignedTopAppBar(
         title = { Text(stringResource(Res.string.send)) },
         navigationIcon = {
             BackIconButton(
@@ -182,19 +182,21 @@ private fun FilesPickerUiPermissionsGranted(
             )
         }
 
-        items(
-            data.itemCount,
-            key = data.itemKey { it.id }
-        ) { i ->
-            val media = data[i]
+        if (data != null) {
+            items(
+                data.itemCount,
+                key = data.itemKey { it.id }
+            ) { i ->
+                val media = data[i]
 
-            if (media != null) {
-                MediaTile(
-                    media = media,
-                    isSelected = media in state.selectedMedia,
-                    onToggle = { eventSink(FilesPickerEvent.ToggleMediaSelect(media)) },
-                    modifier = Modifier.animateItem()
-                )
+                if (media != null) {
+                    MediaTile(
+                        media = media,
+                        isSelected = media in state.selectedMedia,
+                        onToggle = { eventSink(FilesPickerEvent.ToggleMediaSelect(media)) },
+                        modifier = Modifier.animateItem()
+                    )
+                }
             }
         }
     }

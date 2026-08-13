@@ -2,12 +2,12 @@ package com.nesyou.swiftshare.ui.home.main
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -102,7 +102,7 @@ fun MainUi(state: MainState, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MainTopBar(modifier: Modifier = Modifier) {
-    TopAppBar(
+    CenterAlignedTopAppBar(
         navigationIcon = {
             Icon(
                 painter = painterResource(Res.drawable.ic_network),
