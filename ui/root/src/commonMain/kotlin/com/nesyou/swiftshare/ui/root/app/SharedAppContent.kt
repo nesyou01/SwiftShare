@@ -1,5 +1,6 @@
 package com.nesyou.swiftshare.ui.root.app
 
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -8,6 +9,8 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
+import com.appxup.swiftshare.ui.core.components.AppSnackbarHost
+import com.appxup.swiftshare.ui.core.components.LocalSnackbarHostState
 import com.appxup.swiftshare.ui.core.theme.AppTheme
 import com.nesyou.swiftshare.data.connection.repositories.ConnectionRepository
 import com.nesyou.swiftshare.data.settings.repositories.SettingsRepository
@@ -36,6 +39,8 @@ class SharedAppContent(
         val navStack = rememberSaveableNavStack(MainScreen)
         val navigator = rememberCircuitNavigator(navStack)
         val decoratorFactory = remember { GestureNavigationDecorationFactory() }
+        val hostState = remember { SnackbarHostState() }
+
         val appSettings by remember(settingsRepository::getAppSettingsFlow)
             .collectAsStateWithLifecycle(null)
         val wifiSSID by remember(connectionRepository::getConnectedWifiSSID)
@@ -47,6 +52,7 @@ class SharedAppContent(
             Surface {
                 ContentWithOverlays {
                     CompositionLocalProvider(
+                        LocalSnackbarHostState provides hostState,
                         LocalAppSettings provides appSettings,
                         LocalWifiSSID provides wifiSSID
                     ) {
@@ -59,6 +65,10 @@ class SharedAppContent(
                         }
                     }
                 }
+
+                AppSnackbarHost(
+                    hostState = hostState
+                )
             }
         }
     }

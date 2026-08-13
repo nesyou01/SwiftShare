@@ -2,15 +2,18 @@ package com.nesyou.swiftshare.data.connection.repositories.impl
 
 import com.nesyou.swiftshare.common.domain.models.Device
 import com.nesyou.swiftshare.data.connection.contants.QRConstants
+import com.nesyou.swiftshare.data.connection.contants.ReceiveResultCodes
 import com.nesyou.swiftshare.data.connection.models.FullDeviceInfo
 import com.nesyou.swiftshare.data.connection.models.RequestSendData
 import com.nesyou.swiftshare.data.connection.repositories.DiscoveryRepository
 import com.nesyou.swiftshare.data.connection.services.ShareDiscoveryService
 import com.nesyou.swiftshare.data.connection.utils.Crypto
 import com.nesyou.swiftshare.data.core.AppDispatchers
+import com.nesyou.swiftshare.data.core.utils.AppLogger
 import com.nesyou.swiftshare.data.core.utils.currentDeviceType
 import com.nesyou.swiftshare.data.core.utils.deviceName
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.path
@@ -19,6 +22,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import me.tatarka.inject.annotations.Inject
+import kotlin.time.Duration.Companion.minutes
 
 @Inject
 class DiscoveryRepositoryImpl(
@@ -61,7 +65,7 @@ class DiscoveryRepositoryImpl(
         }
 
 
-    override suspend fun sendRequest(device: Device) {
+    override suspend fun sendRequest(device: Device): Boolean? =
         withContext(appDispatchers.io) {
             try {
                 val request = RequestSendData(
@@ -70,16 +74,25 @@ class DiscoveryRepositoryImpl(
                     fileName = "name hh"
                 )
 
-                httpClient.post(device.host) {
+                val code = httpClient.post(device.host) {
                     url {
                         path("request")
                     }
+                    timeout {
+                        requestTimeoutMillis = 1.minutes.inWholeMilliseconds
+                    }
                     setBody(request)
+                }.status.value
+
+                when (code) {
+                    ReceiveResultCodes.ACCEPTED -> true
+                    ReceiveResultCodes.DENIED -> false
+                    else -> null
                 }
             } catch (e: Exception) {
-
+                AppLogger.e(e)
+                null
             }
         }
-    }
 
 }

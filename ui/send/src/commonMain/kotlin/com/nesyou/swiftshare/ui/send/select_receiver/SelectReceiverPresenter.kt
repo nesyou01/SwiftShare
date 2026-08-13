@@ -69,7 +69,7 @@ class SelectReceiverPresenter(
         }
     }
 
-    private suspend fun sendToDevice(overlayHost: OverlayHost, device: Device?){
+    private suspend fun sendToDevice(overlayHost: OverlayHost, device: Device?) {
         if (device == null)
             return
 
@@ -82,8 +82,10 @@ class SelectReceiverPresenter(
                 this@parent.cancel()
             }
 
-            discoveryRepository.sendRequest(device)
+            val result = discoveryRepository.sendRequest(device)
             waitJob.cancel()
+
+
         }
     }
 }

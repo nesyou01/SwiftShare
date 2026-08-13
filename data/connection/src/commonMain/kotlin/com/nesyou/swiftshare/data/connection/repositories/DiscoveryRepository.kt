@@ -13,7 +13,12 @@ interface DiscoveryRepository {
 
     suspend fun getFullDeviceInfo(qrData: String): FullDeviceInfo?
 
-    suspend fun sendRequest(device: Device)
+
+    /**
+     *
+     * @return true on accepted null on timeout or internet issue false on refuse
+     */
+    suspend fun sendRequest(device: Device): Boolean?
 
     suspend fun cancelRequest(device: Device)
 

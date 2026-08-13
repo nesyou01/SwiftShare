@@ -41,10 +41,10 @@ class PairPresenter(
 
         LaunchedEffect(Unit) {
             code = broadcastRepository.startBroadcast()
-            try {
-                qrData = broadcastRepository.getQRData(code!!)
+            qrData = try {
+                broadcastRepository.getQRData(code!!)
             } catch (_: Exception) {
-                qrData = ""
+                ""
             }
         }
 

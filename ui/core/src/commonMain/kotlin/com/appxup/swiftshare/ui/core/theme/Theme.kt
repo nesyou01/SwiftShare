@@ -64,7 +64,7 @@ val DarkColorScheme = darkColorScheme(
     outlineVariant = Color(0xFF212C3B),
 
     inverseSurface = Color(0xFFE3E2E6),
-    inverseOnSurface = Color(0xFF002E69),
+    inverseOnSurface = Color(0xFF081425),
     inversePrimary = Color(0xFF0064D6),
     scrim = Color(0xFF000000),
 )
